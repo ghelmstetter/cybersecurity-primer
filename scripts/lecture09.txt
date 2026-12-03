@@ -276,7 +276,29 @@ A one-page report with these numbers, reviewed quarterly, will tell you more abo
 
 * * *
 
-Part Fifteen. In the Boardroom: A Ninety-Day Plan.
+Part Fifteen. Seven Common Mistakes.
+
+Before the plan, let me name seven mistakes I see small and medium-sized businesses make again and again. Avoiding them is often worth more than any new purchase.
+
+Mistake one: assuming the IT provider handles security. Many managed service providers are excellent at keeping computers running but offer only basic security, and their contracts often say so in the fine print. Read your agreement. Ask exactly which security services you're paying for, and which you're not.
+
+Mistake two: buying tools without anyone to run them. A company buys an endpoint detection product or a log collection system, installs it, and nobody ever looks at the alerts. A security tool that nobody watches is mostly an expense. Buy monitoring along with the tool, or don't buy the tool.
+
+Mistake three: exceptions that become permanent. "The owner finds multi-factor authentication annoying, so we turned it off for him." "That old server can't run the security software, so we left it out." "The vendor needed admin access for one project, two years ago." Every exception is a door, and attackers are very good at finding the open ones. Track exceptions, give each one an expiry date, and review them.
+
+Mistake four: backups that share fate with production. Backups on the same network, with the same administrator password, or synced so that encrypted files overwrite good copies. If an attacker who controls your network can reach your backups, you don't have backups; you have a second target.
+
+Mistake five: treating compliance as the finish line. Passing an audit or completing a questionnaire feels like success. But audits sample, questionnaires trust, and attackers don't care about either. Use compliance as a floor.
+
+Mistake six: no plan for the first hour. When an incident hits, companies without a plan lose precious time deciding who to call, arguing about whether to shut systems down, and calling the wrong firm, sometimes jeopardizing insurance coverage. One page, written in advance, prevents most of this.
+
+And mistake seven: security as a project instead of a habit. A company does a big security push after a scare, then goes quiet for three years while the environment drifts: new apps, new staff, new exceptions, old systems aging out of support. Security decays without attention. The quarterly review and dashboard we discussed earlier exist precisely to turn security into a habit.
+
+If you recognize your company in any of these, you're in good company. Almost every business does some of them. The point is to notice, and fix them one at a time.
+
+* * *
+
+Part Sixteen. In the Boardroom: A Ninety-Day Plan.
 
 Let me end with a concrete plan you could start on Monday.
 
@@ -290,7 +312,7 @@ That's it. Ninety days, mostly decisions and conversations rather than big techn
 
 * * *
 
-Part Sixteen. Lecture in Review.
+Part Seventeen. Lecture in Review.
 
 Here are the five big ideas from this lecture.
 
@@ -308,7 +330,7 @@ If you do one thing this week, ask for the dashboard numbers from this lecture, 
 
 * * *
 
-Part Seventeen. Words to Know.
+Part Eighteen. Words to Know.
 
 Let's review today's vocabulary.
 

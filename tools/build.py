@@ -268,7 +268,8 @@ def make_episode(n, report):
             listing.append(f"file '{p}'"); total += val; continue
         spoken += 1
         wav = os.path.join(tmp, f"{i:04d}.wav")
-        if os.path.exists(wav + ".ok"):  # resume after a timeout
+        okf = wav + ".ok"
+        if os.path.exists(okf) and open(okf, encoding="utf-8").read() == val:  # cached chunk, same text
             listing += [f"file '{wav}'", f"file '{gap}'"]; total += wav_seconds(wav) + 0.55; continue
         log(f"  lecture {n} chunk {spoken}/{nspeech} ({len(val)} chars)")
         best = None
@@ -284,7 +285,7 @@ def make_episode(n, report):
             if ok:
                 break
             log(f"    attempt {attempt} REJECTED ({reason})")
-        open(wav, "wb").write(best[1]); open(wav + ".ok", "w").close()
+        open(wav, "wb").write(best[1]); open(wav + ".ok", "w", encoding="utf-8").write(val)
         report.append(f"chunk {spoken}: {'OK' if best[3] else 'WARNING - best of 4 attempts still off'} "
                       f"({best[2]}) :: {val[:60]}...")
         listing += [f"file '{wav}'", f"file '{gap}'"]; total += best[4] + 0.55

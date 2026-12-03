@@ -224,7 +224,23 @@ Notice what's in this picture. Very little of it is technical, from your seat. I
 
 * * *
 
-Part Twelve. In the Boardroom.
+Part Twelve. Infostealers and the Home Computer Problem.
+
+I want to come back to infostealers, because they've quietly become one of the most important threats to businesses your size, and they exploit a boundary most companies don't manage: the line between work and home.
+
+Here's a typical story. An employee works from home a couple of days a week. Sometimes she checks her work email and logs into the company's cloud apps from the family computer, because it's convenient. Her teenager uses the same computer and downloads what he thinks is a free cheat tool for a video game. It's actually an infostealer. In a few seconds, it sweeps up every password saved in every browser on that computer, every session cookie, the family's cryptocurrency wallet if there is one, and a screenshot of the desktop. It sends the bundle, called a log, to the criminals, and then often deletes itself. Nobody notices anything.
+
+The log goes up for sale on a criminal marketplace, usually within days, for a few dollars. Buyers search the marketplace for logs containing logins to particular services: company email, remote access, cloud storage, customer relationship systems, payroll. A ransomware affiliate or an initial access broker buys the log with your company's logins in it. Because the log includes session cookies, the digital wristbands from Lecture Four, the buyer may be able to log in as your employee without a password or multi-factor prompt at all, at least until the session expires.
+
+That's how many of the Snowflake customer breaches we discussed in Lecture Four began: with infostealer infections on personal and contractor computers, sometimes years earlier.
+
+What can a business do about computers it doesn't own? More than you might think. First, decide whether company data may be accessed from personal computers at all, and if so, how. Many companies now allow email on personal phones, but require company-managed laptops for anything more. Second, use your identity system's conditional access features, which we discussed in Lecture Nine, so that sensitive applications can only be reached from company-managed, healthy devices. Third, keep sessions reasonably short, and require re-authentication for sensitive actions. Fourth, use phishing-resistant authentication and, where available, sessions bound to a specific device, which make stolen cookies much less useful. Fifth, discourage saving work passwords in browsers on personal machines; a company password manager is better. And sixth, consider a monitoring service that watches criminal marketplaces for logs containing your company's domain. Several security providers offer this, sometimes as part of a managed detection service, and it can warn you that an employee's credentials are circulating before anyone uses them.
+
+And tell your employees this story. Most people have no idea that a game cheat on the family computer can become a breach at work. Once they understand it, many will choose on their own to keep work on work devices.
+
+* * *
+
+Part Thirteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -252,7 +268,7 @@ And a human point. Ransomware attacks are traumatic for the people who live thro
 
 * * *
 
-Part Thirteen. Lecture in Review.
+Part Fourteen. Lecture in Review.
 
 Let me gather this lecture into five big ideas.
 
@@ -270,7 +286,7 @@ If you do one thing this week, find out who would notice, and how quickly, if ra
 
 * * *
 
-Part Fourteen. Words to Know.
+Part Fifteen. Words to Know.
 
 Let's review today's vocabulary.
 

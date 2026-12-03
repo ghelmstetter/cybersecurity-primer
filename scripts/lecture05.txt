@@ -224,7 +224,21 @@ There's also a broader shift underway in who bears responsibility. For decades, 
 
 * * *
 
-Part Fourteen. In the Boardroom.
+Part Fourteen. The Hidden Software in Your Building.
+
+When people think about patching, they picture laptops and servers. But some of the most neglected software in your business lives in devices nobody thinks of as computers.
+
+Walk through your office in your mind. The multifunction printer in the hallway runs an operating system, a web server, and often an email client, and it may store copies of every document it has scanned. The conference room display and video bar run software and connect to your network. The badge readers on your doors, the security cameras, the network video recorder, the smart thermostat, the uninterruptible power supply in the server closet, the Wi-Fi access points, the firewall itself: all of them run software, usually called firmware, and all of them can have vulnerabilities. In a warehouse or factory, add the barcode scanners, the label printers, the programmable controllers on the line, and the vendor's remote support box bolted to the wall.
+
+These devices share three problems. First, they rarely update themselves. Many require someone to log into an administration page, download a file, and install it by hand, which means it usually doesn't happen. Second, they often run for many years, long past the point where the manufacturer stops issuing fixes. And third, nobody owns them. The printer belongs to the office manager, the cameras to facilities, the thermostat to the landlord, and the firewall to the IT provider, but nobody owns the question of whether they're patched.
+
+Attackers know all of this. As we'll see in Lecture Eight, a Chinese state-sponsored group hijacked hundreds of old, unpatched small-office routers to disguise its operations. Ransomware crews have broken in through internet-exposed cameras and storage devices. And in our penetration testing lecture, you'll hear how an old printer with a default password can hand an attacker the keys to an entire network in an afternoon.
+
+The fixes are unglamorous but effective. Put these devices in your asset inventory, with an owner for each. Change every default password on the day a device is installed. Put devices on their own network segment, as we discussed in Lecture Two, so a compromised camera can't reach your accounting server. Turn on automatic firmware updates where the device offers them, and put a recurring reminder on someone's calendar where it doesn't. Never expose a device's administration page directly to the internet. And when you buy new equipment, ask the vendor two questions: how long will you provide security updates for this product, and how will we be notified when one is released? A cheap camera with no update commitment is not actually cheap.
+
+* * *
+
+Part Fifteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -252,7 +266,7 @@ And a final thought on culture. Patching is invisible when it works. Nobody gets
 
 * * *
 
-Part Fifteen. Lecture in Review.
+Part Sixteen. Lecture in Review.
 
 Here are the five big ideas from this lecture.
 
@@ -270,7 +284,7 @@ If you do one thing this week, ask your IT provider to walk you through exactly 
 
 * * *
 
-Part Sixteen. Words to Know.
+Part Seventeen. Words to Know.
 
 Let's review today's vocabulary.
 

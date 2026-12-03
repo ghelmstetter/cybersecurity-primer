@@ -234,7 +234,31 @@ There's a sobering flip side, which we'll take up in the next lecture. The same 
 
 * * *
 
-Part Fifteen. In the Boardroom.
+Part Fifteen. A Week of Testing, From Your Side.
+
+Let me walk you through what a penetration test actually feels like from the client's side, because knowing what to expect helps you get much more out of it.
+
+About three weeks before the test, there's a scoping call. The testing firm asks what you want tested, what you're worried about, and what's off limits. This is where you shape the value of the whole engagement. Tell them about your crown jewels and your real fears, like "we're worried someone could get from an employee laptop to the finance system," or "we want to know if our help desk can be talked into a password reset." A test aimed at your actual concerns is worth far more than a generic one. You'll then receive a statement of work and the rules of engagement, which you should read carefully and have signed by someone with clear authority, and you'll provide whatever access the testers need, perhaps an ordinary employee account and a laptop, or a list of your internet-facing addresses.
+
+The week before, you'll decide who needs to know. Usually your IT provider and your monitoring service are told, so they don't trigger a full incident response, unless testing detection is one of your goals, in which case only one or two people know, and they hold a code word that lets them quickly verify the testers if a real alarm goes off.
+
+During the test week, you may notice very little. Good testers are careful. They'll check in, often daily, with your designated contact. And if they find something critical, like an exposed system that real attackers could be exploiting right now, or evidence that someone is already inside, they'll call you immediately rather than waiting for the report. Take those calls seriously; some of the most valuable moments in a pen test are the ones that interrupt it.
+
+About one to two weeks after testing ends, you'll receive a draft report, followed by a readout meeting. Insist that the readout include both your technical people and your leadership. Ask the testers to walk you through the attack narrative, step by step. Ask which findings surprised them, and which three fixes would most reduce your risk. Ask what they would do next if they were a real attacker with more time. And ask what worked well, so you know which defenses to keep investing in.
+
+Then comes the part that's entirely up to you: remediation. Within a week of the readout, assign every critical and high finding an owner and a deadline. Within a month or two, request a retest of the fixes. And at your next quarterly review, check the list.
+
+One more tip from experienced buyers: keep the same scoping notes and compare reports year over year. The most useful measure of your security program isn't any single test. It's whether the testers have to work harder each year to get in, and whether your team notices them sooner.
+
+* * *
+
+Part Sixteen. The Cost of Not Knowing.
+
+It's worth putting the cost of testing in perspective. A focused penetration test for a business your size typically costs somewhere between a few thousand and the low tens of thousands of dollars. A single ransomware incident or fraudulent wire can cost many times that, before you count lost customers and management distraction. And attackers are, in effect, testing you for free, constantly, with automated tools. The only question is whether you see the results of that testing first, in a report, or last, in a ransom note.
+
+* * *
+
+Part Seventeen. In the Boardroom.
 
 Let's bring this home.
 
@@ -260,7 +284,7 @@ And one more, which requires some courage. When the report arrives, read the exe
 
 * * *
 
-Part Sixteen. Lecture in Review.
+Part Eighteen. Lecture in Review.
 
 Let me gather this lecture into five big ideas.
 
@@ -278,7 +302,7 @@ If you do one thing this week, find out when you were last tested by an independ
 
 * * *
 
-Part Seventeen. Words to Know.
+Part Nineteen. Words to Know.
 
 Let's review today's vocabulary.
 

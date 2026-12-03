@@ -178,7 +178,21 @@ What remains yours, even in the best future, is a short list: governing who and 
 
 * * *
 
-Part Ten. What Won't Change.
+Part Ten. What the Optimists and the Pessimists Each Get Wrong.
+
+Before we close, let me push back a little on both camps in this debate, because each has a blind spot worth naming.
+
+The optimists' blind spot is time. When optimists say that AI will make software secure by construction, that memory-safe languages will eliminate entire classes of bugs, and that proofs will replace patches, they're describing something real, but they tend to talk about it as if it will arrive everywhere at once. It won't. The world's software is replaced slowly. Banks still run code written decades ago. Factories run equipment for twenty years or more. Hospitals run devices that can't be updated without recertification. Small businesses run whatever they bought until it breaks. Every one of those systems will be searched by increasingly capable AI long before it's replaced. The optimistic future may well arrive, but the path to it runs through years in which the old and the new coexist, and the old is where the damage happens. Optimism about the destination doesn't excuse complacency about the journey.
+
+The pessimists' blind spot is adaptation. When pessimists extrapolate the current curve, attackers getting faster and cheaper, and conclude that defense is hopeless, they tend to hold the defenders still in their imagination. But defenders adapt too, and the history of every arms race we discussed shows it. When spam threatened email, filtering improved dramatically. When card fraud surged, the industry rebuilt the payment system around chips and real-time fraud scoring. When ransomware exploded, insurers forced better backups and authentication on millions of businesses within a few years, and ransom payment rates fell. The pessimists are right that the near term will be rough. They tend to be wrong that it stays that way, because the incentive to fix it is enormous and the resources available to fix it are larger still.
+
+And both camps sometimes share a third blind spot: they talk as if the outcome will be decided by technology alone. It won't. It will be decided by incentives, by who bears the cost of insecure products, by insurance markets, by procurement rules, by liability law, by international norms about state hacking and AI capabilities, and by millions of ordinary decisions in ordinary organizations about whether to patch, whether to verify, whether to replace that old router, whether to watch the alerts at three in the morning. Technology sets the range of possible outcomes. Choices pick the outcome.
+
+Which is, in the end, why I've spent fourteen lectures on fundamentals, vocabulary, and leadership questions rather than on any particular product. Your choices are part of how this turns out, for your company and, in a small way, for everyone your company connects to.
+
+* * *
+
+Part Eleven. What Won't Change.
 
 Amid all this change, I want to name some things that I'm confident won't change, because they're the anchors for your strategy.
 
@@ -194,7 +208,7 @@ And accountability will remain human. However much AI does, someone has to decid
 
 * * *
 
-Part Eleven. Leading Through the Transition.
+Part Twelve. Leading Through the Transition.
 
 So what does all this mean for how you lead? Let me offer seven principles for the dangerous decade.
 
@@ -214,7 +228,7 @@ And seven. Stay agile and stay informed. The ground will shift: in cryptography,
 
 * * *
 
-Part Twelve. The Course in Fourteen Sentences.
+Part Thirteen. The Course in Fourteen Sentences.
 
 Let me close the course by gathering it together. Here are our fourteen lectures, in fourteen sentences.
 
@@ -248,7 +262,37 @@ And fourteen. The arms race won't end, but it can stabilize into a managed equil
 
 * * *
 
-Part Thirteen. A Last Word.
+Part Fourteen. Questions to Keep Asking.
+
+Technology will change faster than any course can keep up with. So instead of more answers, let me leave you with a short set of questions that I think will stay useful for many years, whatever the next headline is.
+
+What are our crown jewels, and where do they live today? The answer changes as you adopt new systems, so ask it every year.
+
+If someone stole one of our employees' passwords this afternoon, what could they reach, and would anyone notice?
+
+If our main systems were unavailable tomorrow morning, how long until we're operating, and when did we last prove it?
+
+Who can move our money or change where it goes, and what stops a convincing impostor?
+
+Which outside companies and AI agents can act inside our systems, and what's the worst each could do if it were compromised or manipulated?
+
+What's still running here that no longer gets security updates?
+
+What would we do in the first hour of an incident, and who would we call?
+
+What have we learned from the incidents and near misses we've already had? Every company has them: the phishing email someone almost fell for, the vendor that was slow to notify, the backup that took longer to restore than expected. Organizations that treat these as free lessons, and change something each time, improve steadily. Those that treat them as embarrassments to forget repeat them.
+
+Which of our people know the most about these risks, and are they being heard? Often the person who understands your exposure best is a mid-level IT administrator, an alert finance clerk, or an engineer who keeps raising the same concern. Make sure their voices reach the leadership table, because they see the details you don't.
+
+And what are we assuming that we haven't checked? Every major incident in this course involved an assumption: that the old account was disabled, that the backups were separate, that the vendor was secure, that the voice on the call was real.
+
+And the leadership question underneath all of them: are we making these decisions deliberately, or are they being made for us by defaults, exceptions, and inattention?
+
+If you keep asking those questions, regularly and out loud, you'll be ahead of most organizations, whatever the arms race does next.
+
+* * *
+
+Part Fifteen. A Last Word.
 
 When we began, I said that by the end of this course, your nagging feeling that cybersecurity was a big risk you didn't fully understand would be replaced, not by fear or false confidence, but by fluency. I hope it has been.
 
@@ -260,7 +304,7 @@ So here is my final request. Don't let this be fourteen lectures you listened to
 
 * * *
 
-Part Fourteen. Words to Know.
+Part Sixteen. Words to Know.
 
 Let's review our final vocabulary.
 

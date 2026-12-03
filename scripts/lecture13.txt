@@ -184,7 +184,43 @@ And remember perspective. Your biggest cyber risks are still the ones we covered
 
 * * *
 
-Part Eleven. In the Boardroom.
+Part Eleven. Questions Business Leaders Ask.
+
+When I explain post-quantum cryptography to business leaders, the same questions come up again and again. Let me answer the most common ones directly.
+
+"Is my data being decrypted right now?" Almost certainly not, by quantum computers or by the new mathematical results. No cryptographically relevant quantum computer is publicly known to exist, and the twenty twenty-six AI results don't break any deployed system. The risk is to recorded data in the future, and to equipment and systems that can't be upgraded in time.
+
+"Should I re-encrypt my old backups and archives?" For data at rest, the encryption is usually symmetric, like AES, which quantum computers only weaken modestly. If your stored data uses AES with two hundred fifty-six bit keys, it's in good shape. If it uses shorter keys or older algorithms, plan to re-encrypt your most sensitive long-term archives as part of normal maintenance. The bigger quantum risk is to data captured in transit, which you can't go back and protect, so focus there.
+
+"Do I need to replace my VPN or firewall?" Not today, for that reason alone. But when you're replacing them anyway, which you should do before they reach end of life, choose products that support post-quantum key exchange or have a firm upgrade commitment. Ask your current vendor whether a firmware update will add it.
+
+"What about our website?" Your web hosting or content delivery provider will likely handle this for you; several major providers already support post-quantum key exchange. Ask whether it's enabled for your site, and make sure your site supports TLS one point three.
+
+"Are passwords and multi-factor authentication affected?" Passwords stored as salted hashes aren't meaningfully threatened by quantum computers. Passkeys and security keys use public-key signatures, so they'll eventually need post-quantum versions, and the industry groups behind them are working on it. Keep using them; they remain far stronger than the alternatives.
+
+"What about cryptocurrency?" Bitcoin and most other cryptocurrencies rely on elliptic-curve signatures, which Shor's algorithm would break. Coins whose public keys have already been revealed on the blockchain would be most exposed. The communities behind major cryptocurrencies are debating migration plans, and the twenty twenty-six news intensified those debates. If your business holds significant cryptocurrency, this is a real risk to monitor, and a conversation to have with your custodian. I'm not a financial advisor, and this isn't investment advice.
+
+"Is quantum key distribution the answer?" For almost every business, no. As we discussed, both the NSA and Britain's National Cyber Security Centre recommend post-quantum cryptography rather than relying on quantum key distribution for most purposes.
+
+"Will this cost a lot?" For most small and medium-sized businesses, the direct cost will be modest, because the migration will arrive through updates and normal replacement cycles. The expensive cases are long-lived equipment that can't be upgraded and custom software that has cryptography hard-coded into it. That's exactly why the inventory and procurement steps matter: they let you fold the migration into spending you'd make anyway, rather than facing a forced replacement later.
+
+* * *
+
+Part Twelve. A Post-Quantum Timeline for a Company Your Size.
+
+To make this concrete, here's how the post-quantum work might be spread over the next few years for a typical small or medium-sized business. Adjust it to your situation, and move faster if you're in a defense, government, health care, or critical infrastructure supply chain.
+
+In the first half of twenty twenty-seven: name an owner, build the first rough cryptographic inventory, identify data with a long shelf life, and send your critical vendors the roadmap questions. Add post-quantum and crypto-agility language to your procurement standards. Confirm TLS one point three on your websites and remote access.
+
+Through the rest of twenty twenty-seven and into twenty twenty-eight: turn on post-quantum and hybrid options wherever your vendors offer them, in web hosting, VPNs, and cloud services. Replace any end-of-life network equipment with products that support the new algorithms. If you develop software, update your cryptographic libraries and remove any hard-coded algorithm choices so they can be swapped.
+
+From twenty twenty-eight to twenty thirty: work through the long tail, the long-lived devices, embedded systems, and custom applications, and plan replacements for anything that can't be upgraded. Re-encrypt long-term archives that use older or shorter keys. By twenty thirty, aim to have your sensitive communications protected by post-quantum key exchange and a clear path for everything else, which lines up with the federal deadlines for high-value systems.
+
+And throughout, keep watching. If a significant new cryptanalytic result is announced, by a human or an AI, the organizations with an inventory, agile systems, and an owner will be able to respond in weeks. Everyone else will be starting from scratch.
+
+* * *
+
+Part Thirteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -208,7 +244,7 @@ Seven. Are we using TLS one point three and strong symmetric encryption, and ret
 
 * * *
 
-Part Twelve. Lecture in Review.
+Part Fourteen. Lecture in Review.
 
 Here are the five big ideas from this lecture.
 
@@ -226,7 +262,7 @@ If you do one thing this week, ask your three most important technology vendors 
 
 * * *
 
-Part Thirteen. Words to Know.
+Part Fifteen. Words to Know.
 
 Let's review today's vocabulary.
 

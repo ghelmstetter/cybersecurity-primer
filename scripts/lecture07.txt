@@ -232,7 +232,23 @@ And model the behavior. When employees see the chief executive patiently verifyi
 
 * * *
 
-Part Twelve. In the Boardroom.
+Part Twelve. A Reporting Culture: Two Fridays.
+
+Let me show you why the culture around reporting matters so much, with two versions of the same Friday afternoon.
+
+In the first version, a project manager named Rosa gets an email that appears to come from a client, with a link to a shared document. She clicks, enters her password on what looks like the normal login page, and the page shows an error. Something feels off. But it's four-thirty on a Friday, she's tired, and the last time someone in her department reported clicking a phishing link, the IT provider sent a stern company-wide email about "careless employees," and her manager made a joke about it in the next staff meeting. Rosa decides it was probably nothing. She closes the tab and goes home.
+
+Over the weekend, attackers use her password and a stolen session to log into her mailbox. They set up a hidden forwarding rule. They read her correspondence with three major clients. On Monday, they send invoices with changed bank details to two of those clients, from Rosa's real account. By the time the fraud surfaces two weeks later, one client has paid a hundred and forty thousand dollars to the criminals and is asking hard questions about whether your company can be trusted with its data.
+
+In the second version, everything is the same until the moment Rosa feels that something is off. In this company, she knows exactly what to do: click the report button, or call the help line, and say what happened. She knows nobody will be angry, because the chief executive has said so repeatedly, and because last month the company newsletter thanked an employee by name for reporting a convincing fake invoice. So she calls. Within ten minutes, IT has reset her password, revoked her sessions, checked her mailbox for new rules, and pulled the phishing email from everyone else's inbox, where it turns out four other people had received it. The total cost: half an hour of IT time and a slightly late start to Rosa's weekend.
+
+The difference between those two Fridays isn't technology, and it isn't Rosa's intelligence. It's whether reporting a mistake feels safe and expected. In security, the most valuable thing an employee can do after being fooled is to say so immediately, because every minute matters. That only happens in a culture where mistakes are treated as information rather than as failures.
+
+So as a leader, a few specific behaviors matter. Never shame people for being fooled, publicly or privately, and don't let others do it. Thank people who report, by name if they're comfortable with it. Share stories of good catches. When you yourself almost fall for something, say so. Make sure the reporting channel works after hours and on weekends. And measure what matters: not how many people clicked a simulated phishing email, but how many reported it, and how fast.
+
+* * *
+
+Part Thirteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -260,7 +276,7 @@ Nine. Do we monitor for look-alike domains, suspicious inbox rules, and unusual 
 
 * * *
 
-Part Thirteen. Lecture in Review.
+Part Fourteen. Lecture in Review.
 
 Here are the five big ideas from this lecture.
 
@@ -278,7 +294,7 @@ If you do one thing this week, put in writing that any change to a vendor's or e
 
 * * *
 
-Part Fourteen. Words to Know.
+Part Fifteen. Words to Know.
 
 Let's review today's vocabulary.
 

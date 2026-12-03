@@ -224,7 +224,51 @@ And remember the limits. AI can reduce alert fatigue, but it can also create fal
 
 * * *
 
-Part Fourteen. In the Boardroom.
+Part Fourteen. An AI Policy You Could Adopt Tomorrow.
+
+Policies can sound abstract, so let me read you a short, plain-language AI acceptable use policy of the kind a company your size could adapt. Treat it as a starting point for a conversation with your leadership team and your lawyer, not as legal advice.
+
+Our company encourages everyone to use AI tools to work better and faster, safely. Here's how.
+
+Approved tools. Use the AI tools the company provides, signed in with your company account. These have business agreements that protect our data. If you'd like to use a different AI tool for work, ask IT first; we'll say yes whenever we safely can.
+
+What you may share. In approved tools, you may use internal and confidential company information to do your job. Never put the following into any AI tool unless IT has specifically approved that use: passwords, access keys, or security codes; customers' or employees' government identification numbers, bank or card numbers, or health information; and information we're legally or contractually required to keep restricted. Never put any company or customer information into personal AI accounts.
+
+You're responsible for the output. AI makes mistakes, sometimes confidently. Check facts, numbers, names, and citations before relying on them. Review anything AI helps you write before it goes to a customer, partner, or regulator. You're accountable for what you send, however it was drafted.
+
+Agents and connections. Don't connect AI tools to company email, files, calendars, or systems, or let an AI take actions on your behalf, unless IT has approved that connection. AI agents that can send messages, move money, change records, or delete data must have a human approve those actions.
+
+Watch for manipulation. Text in emails, documents, and web pages can contain hidden instructions aimed at AI tools. If an AI tool does something you didn't ask for, stop and report it to IT.
+
+Deepfakes. Voices, videos, and messages can be faked. Follow our verification procedures for any request involving money, access, or sensitive information, no matter who it appears to come from.
+
+Questions and mistakes. If you're unsure, ask. If you think you've shared something you shouldn't have, tell IT right away. You won't be in trouble for reporting promptly.
+
+That's the whole thing, short enough to read in two minutes. Notice what it does. It says yes to AI by default, which reduces shadow AI. It draws a few bright lines around the most sensitive data. It puts humans in charge of consequential actions. It warns about prompt injection and deepfakes in plain language. And it ends by making it safe to report mistakes, which, as we've seen throughout this course, is one of the most valuable security behaviors there is.
+
+Pair the policy with two practical commitments from leadership: provide good approved tools, so following the policy is the easy path, and revisit the policy every six months, because the technology is changing that fast.
+
+* * *
+
+Part Fifteen. Before You Switch On an AI Feature.
+
+Almost every software product your business uses is adding AI features, often switched on by default in an update. Before you turn one on, or decide to leave it on, run through five quick questions with whoever administers that product.
+
+One: what can it see? Does the AI feature read only the document in front of the user, or can it search across all of the company's email, files, chats, and records? Broad access makes features more useful and mistakes more costly. Check that it respects existing permissions, so an employee can't use the AI to surface documents they couldn't open directly.
+
+Two: what can it do? Can it only draft and suggest, or can it send, change, delete, share, or purchase? Features that act on their own deserve the agent design rules we discussed: least privilege and human approval for consequential actions.
+
+Three: what outside content does it read? If it processes incoming email, shared documents from outside the company, or web pages, it's exposed to prompt injection. Ask the vendor what it has done to defend against that, and whether the feature can be prevented from sending data outward.
+
+Four: where does our data go? Is it processed by the vendor or a third-party AI provider, is it retained, and is it used for training? Check the business terms, not the consumer ones.
+
+And five: can we see and undo what it did? Are the AI's actions logged? Can an administrator review them, and turn the feature off quickly for one user or everyone?
+
+If the answers are reassuring, enable the feature and tell employees how to use it well. If they're not, leave it off until they are, or enable it for a small pilot group first. Either way, you've made a decision rather than letting a software update make it for you.
+
+* * *
+
+Part Sixteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -250,7 +294,7 @@ Eight. Use AI to help your team with the fundamentals, through approved tools, a
 
 * * *
 
-Part Fifteen. Lecture in Review.
+Part Seventeen. Lecture in Review.
 
 Let me pull this lecture together into five big ideas.
 
@@ -268,7 +312,7 @@ If you do one thing this week, pick one AI agent or AI feature your company uses
 
 * * *
 
-Part Sixteen. Words to Know.
+Part Eighteen. Words to Know.
 
 Let's review today's vocabulary.
 

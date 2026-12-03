@@ -204,7 +204,45 @@ If your company builds software with AI help, a few practices go a long way. Kee
 
 * * *
 
-Part Fourteen. In the Boardroom.
+Part Fourteen. A Day Inside an AI-Assisted Criminal Operation.
+
+To make all of this concrete, let me describe a day inside a small criminal operation in the near future. This is a composite, built from techniques that security researchers and AI companies have documented, but assembled into one picture so you can see how the pieces fit.
+
+The crew is four people. A few years ago, an operation of this kind would have needed fifteen or twenty: people to research targets, write phishing messages in several languages, develop and test exploits, manage infrastructure, handle negotiations. Now most of that work is done by AI agents running on rented computers, using a mix of commercial models accessed through stolen accounts and openly downloadable models with their safety training stripped out.
+
+Morning. A reconnaissance agent works through a list of thousands of mid-sized companies in manufacturing and professional services. For each one, it reads the company website, job postings, and executive profiles on professional networking sites, identifies the finance and IT staff, checks breach databases and infostealer logs for leaked credentials, and scans the company's internet-facing systems for known vulnerabilities. By mid-morning, it has produced a ranked list of a few hundred promising targets, each with a short dossier: likely revenue, likely cyber insurance, key people, and the most promising way in.
+
+Late morning. For targets with an unpatched edge device, an exploitation agent tries the relevant exploit, some of them written with AI help within days of a vulnerability's disclosure. For targets with leaked credentials and no multi-factor authentication, an agent simply logs in. For the rest, a social engineering agent writes personalized phishing emails and text messages in flawless, natural language, referencing real projects and real colleagues, and a voice agent places calls to help desks, using a cloned voice built from an executive's conference talk on a video site.
+
+Afternoon. Wherever the crew gets a foothold, an agent explores the network, living off the land with built-in administrative tools, maps the systems, finds the backups, and identifies the most sensitive data. It summarizes each victim for the humans: here's what we have, here's what they'd pay to protect, here's how much time we likely have before someone notices. The four humans spend their day making decisions: which victims to pursue, when to strike, how much to demand. One of them handles negotiations, with an AI assistant drafting messages in the victim's language.
+
+Now, notice three things about this picture.
+
+First, almost every step depends on a weakness this course has already covered: unpatched edge devices, leaked passwords without multi-factor authentication, help desks that can be talked into resets, flat networks, reachable backups, and nobody watching at night. The AI makes the crew faster and cheaper. It doesn't give them new doors.
+
+Second, scale changes the target list. When reconnaissance and phishing are nearly free, the crew can afford to go after businesses that were once too small to bother with. Your company's size is even less protection than it used to be.
+
+And third, the operation is noisy at machine speed. Thousands of logins, scans, and calls create patterns that good monitoring can catch, and AI-powered defense, which is the subject of the next lecture, is built to catch exactly that kind of pattern quickly. The crew is betting that you're not watching. Your job is to make that a losing bet.
+
+* * *
+
+Part Fifteen. Reading AI Threat Headlines.
+
+You're going to see a steady stream of alarming headlines about AI and cybersecurity. Some will describe genuine shifts; many will be marketing or speculation. Here are five questions that help you tell the difference.
+
+First, who is the source, and what are they selling? A report from an AI company describing an attack it detected and disrupted on its own platform, or from a government agency, or from an incident response firm describing cases it actually handled, carries more weight than a survey commissioned by a vendor whose product happens to solve the problem it describes.
+
+Second, did it actually happen, or could it happen? Many stories describe what researchers demonstrated in a lab, or what a model could theoretically do. Those matter, because lab capabilities tend to reach the real world eventually. But "researchers showed an AI agent can be tricked into leaking data" is different from "attackers stole data from companies this way."
+
+Third, what was the AI actually doing? Writing a phishing email is not the same as running an intrusion. Ask whether the AI was an assistant to human attackers, or doing the work itself, and how much.
+
+Fourth, would our existing defenses have stopped it? Most of the time, the answer is that an AI-enabled attack still needed a stolen password without multi-factor authentication, an unpatched system, an unverified payment request, or an over-permissioned agent. If your fundamentals cover that weakness, the headline is a reason for confidence, not panic.
+
+And fifth, what's the one change this implies for us, if any? Sometimes the answer is "nothing new; keep doing the basics." Sometimes it's specific: verify voice requests, restrict which AI connectors employees can install, patch a particular product this week. Turning each headline into either "no action" or "one action" is how a leadership team stays informed without being whipsawed.
+
+* * *
+
+Part Sixteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -228,7 +266,7 @@ Seven. Given that AI is accelerating vulnerability discovery, how fast are we pa
 
 * * *
 
-Part Fifteen. Lecture in Review.
+Part Seventeen. Lecture in Review.
 
 Here are the five big ideas from this lecture.
 
@@ -246,7 +284,7 @@ If you do one thing this week, ask which AI tools and agents have access to your
 
 * * *
 
-Part Sixteen. Words to Know.
+Part Eighteen. Words to Know.
 
 Let's review today's vocabulary.
 

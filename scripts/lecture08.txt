@@ -238,7 +238,31 @@ There's a balance to strike here. You don't want a culture of suspicion, where e
 
 * * *
 
-Part Fourteen. In the Boardroom.
+Part Fourteen. A Vendor Contract Checklist.
+
+Let's make third-party risk concrete with a checklist of contract terms. When you sign or renew an agreement with a vendor that holds your data or has access to your systems, ask your lawyer to look for these provisions. You won't get all of them from every vendor, especially large software-as-a-service providers with standard terms, but knowing what to ask for puts you in a much stronger position.
+
+First, security incident notification. The vendor must notify you of any security incident affecting your data or systems within a specific time, commonly between twenty-four and seventy-two hours of discovery, and must cooperate with your investigation. Without this clause, you may learn about a breach of your customers' data from the news.
+
+Second, security standards. The vendor commits to maintaining reasonable security controls, ideally named specifically: multi-factor authentication for its staff, encryption of your data in transit and at rest, prompt patching, background checks for staff with access, and an independent audit such as a SOC two report, provided to you each year.
+
+Third, access limits. The vendor's staff may access your systems or data only as needed to provide the service, using individual accounts protected by multi-factor authentication, never shared logins, and the vendor will tell you who has access.
+
+Fourth, subcontractors. The vendor must tell you which other companies it shares your data with, and must hold them to equivalent security terms. Remember the MOVEit victims who had never heard of MOVEit; their data was exposed through vendors' vendors.
+
+Fifth, data location and use. Where your data is stored and processed, and what the vendor may do with it. For AI-enabled services in particular, whether your data may be used to train models.
+
+Sixth, data return and deletion. When the relationship ends, the vendor returns your data in a usable format and deletes its copies, with written confirmation, within a set period.
+
+Seventh, insurance and liability. The vendor carries cyber insurance at an appropriate level, and the contract addresses who pays if the vendor's security failure causes you losses. Many standard contracts cap the vendor's liability at a small multiple of the fees you pay, which may be far below what a breach would cost you. That may not be negotiable, but you should know it, so you can decide whether your own insurance needs to cover the gap.
+
+And eighth, the right to ask. You may send reasonable security questionnaires, receive evidence of controls, and, for your most critical vendors, conduct or commission an assessment.
+
+For small vendors, like a local IT provider or a specialized software firm, many of these terms are negotiable, and a vendor's willingness to agree to them tells you a lot about its security maturity. For the giants, you'll mostly be reading their standard terms and their trust center documentation. Either way, the exercise forces the right conversation before something goes wrong, rather than after.
+
+* * *
+
+Part Fifteen. In the Boardroom.
 
 Let's bring this home.
 
@@ -264,7 +288,7 @@ Eight. If our most important cloud provider were unavailable or compromised for 
 
 * * *
 
-Part Fifteen. Lecture in Review.
+Part Sixteen. Lecture in Review.
 
 Let me pull this lecture together into five big ideas.
 
@@ -282,7 +306,7 @@ If you do one thing this week, list your ten most critical vendors and mark whic
 
 * * *
 
-Part Sixteen. Words to Know.
+Part Seventeen. Words to Know.
 
 Let's review today's vocabulary.
 
