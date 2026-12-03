@@ -7,7 +7,7 @@ A 14-lecture spoken course in cybersecurity for CEOs of small and medium-sized b
 - `data/glossary.json`: the 252 course terms, with the lecture each is taught in
 - `guides/`: companion PDFs (one per lecture, plus the Course Guide and Glossary), published next to the audio
 - `tools/build.py`: Gemini TTS (gemini-3.8-flash-tts, voice Charon) + Whisper QA + RSS feed
-- `.github/workflows/build.yml`: runs on push and voices up to 3 lectures per run. It publishes to gh-pages and queues itself again until all 14 are done
+- `.github/workflows/build.yml`: runs on push and daily at 1:30 am Mountain. Gemini Tier 1 allows only 100 TTS requests per day, so each run uses at most 80 per key, caches finished chunks, publishes what's done, and continues the next day. Optional extra secrets `GEMINI_API_KEY_2` / `GEMINI_API_KEY_3` (keys from *other* Google Cloud projects, which have their own daily quota) speed this up.
 
 ## One-time setup
 1. Create this repo on GitHub (e.g. `ghelmstetter/cybersecurity-primer`) and push these files to `main`.

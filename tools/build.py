@@ -11,7 +11,8 @@ Layout:
   site/                     checkout of gh-pages (what gets published)
     episodes/lectureNN.mp3, guides/*.pdf, qa/lectureNN.txt, feed.xml, cover.png
 
-Env: GEMINI_API_KEY, TTS_MODEL, TTS_VOICE, TTS_STYLE, MAX_LECTURES (per run), REDO (e.g. "3,7"),
+Env: GEMINI_API_KEY (+ optional GEMINI_API_KEY_2/_3 from other Google projects, each with its own daily quota),
+     MAX_REQUESTS (per key per run, default 80), CHUNK_CHARS (default 1600), TTS_MODEL, TTS_VOICE, TTS_STYLE, MAX_LECTURES (per run), REDO (e.g. "3,7"),
      FAKE_TTS=1 (local test: silent audio, no API), BASE_URL.
 """
 import base64, datetime as dt, email.utils, glob, html, json, os, re, shutil, struct, subprocess, sys, time
@@ -26,9 +27,19 @@ MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts")
 VOICE = os.environ.get("TTS_VOICE", "Charon")
 STYLE = os.environ.get("TTS_STYLE", "Warm, clear, authoritative university lecturer speaking to business leaders. "
                        "Measured, unhurried lecture pace with natural pauses between ideas.")
-MAX_LECTURES = int(os.environ.get("MAX_LECTURES", "3") or 3)
+MAX_LECTURES = int(os.environ.get("MAX_LECTURES", "14") or 14)
 FAKE = os.environ.get("FAKE_TTS") == "1"
-API_KEY = os.environ.get("GEMINI_API_KEY", "")
+API_KEYS = [k for k in (os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_API_KEY_2", ""),
+                        os.environ.get("GEMINI_API_KEY_3", "")) if k]
+API_KEY = API_KEYS[0] if API_KEYS else ""
+MAX_REQUESTS = int(os.environ.get("MAX_REQUESTS", "80") or 80)  # per key per run; Tier 1 allows 100/day/model
+CHUNK_CHARS = int(os.environ.get("CHUNK_CHARS", "1600") or 1600)
+_used = {}   # key index -> requests made this run
+_dead = set()  # keys whose daily quota is exhausted
+
+
+class QuotaExhausted(Exception):
+    pass
 WPM = float(os.environ.get("EXPECTED_WPM", "150"))
 TITLE = "Locks, Keys, and Machines That Think"
 FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
@@ -49,29 +60,40 @@ def apply_pronunciation(text):
     return re.sub(r"\.\.(?!\.)", ".", text)  # "D.N.S.." at sentence end -> "D.N.S."
 
 
-def segments(text, limit=900):
-    """Yield ('speech', chunk) and ('pause', seconds). One paragraph per request (long requests caused repeats)."""
+def segments(text, limit=None):
+    """('speech', chunk) / ('pause', seconds). Paragraphs are packed into chunks of up to `limit` characters
+    (fewer requests; Tier 1 allows 100/day). Whisper QA catches the occasional repeat."""
+    limit = limit or CHUNK_CHARS
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    out = []
+    out, cur = [], ""
+    def flush():
+        nonlocal cur
+        if cur:
+            out.append(("speech", cur)); cur = ""
     for p in paras:
         if p == "* * *":
-            out.append(("pause", 1.6)); continue
-        if len(p) <= limit:
-            out.append(("speech", p)); continue
-        buf = ""
-        for s in re.split(r"(?<=[.!?])\s+", p):
-            if buf and len(buf) + len(s) + 1 > limit:
-                out.append(("speech", buf.strip())); buf = ""
-            buf += s + " "
-        if buf.strip():
-            out.append(("speech", buf.strip()))
+            flush(); out.append(("pause", 1.6)); continue
+        pieces = [p]
+        if len(p) > limit:
+            pieces, buf = [], ""
+            for s in re.split(r"(?<=[.!?])\s+", p):
+                if buf and len(buf) + len(s) + 1 > limit:
+                    pieces.append(buf.strip()); buf = ""
+                buf += s + " "
+            if buf.strip():
+                pieces.append(buf.strip())
+        for piece in pieces:
+            if cur and len(cur) + len(piece) + 2 > limit:
+                flush()
+            cur = (cur + "\n\n" + piece).strip()
+    flush()
     return out
 
 
 # ---------- Gemini TTS (same request shapes as the AI News Digest) ----------
-def post(url, body):
+def post(url, body, key):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY})
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.loads(r.read())
 
@@ -120,16 +142,26 @@ def tts(text):
         }),
     ]
     errors = []
+    live = [i for i in range(len(API_KEYS)) if i not in _dead and _used.get(i, 0) < MAX_REQUESTS]
+    if not live:
+        raise QuotaExhausted("request budget for this run is used up")
+    ki = min(live, key=lambda i: _used.get(i, 0))
+    key = API_KEYS[ki]
     for name, url, body in attempts:
         for attempt in range(4):
             try:
-                audio = find_audio(post(url, body))
+                _used[ki] = _used.get(ki, 0) + 1
+                audio = find_audio(post(url, body, key))
                 if not audio:
                     raise RuntimeError("response contained no audio")
                 return audio if audio[:4] == b"RIFF" else pcm_to_wav(audio)
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors="replace")[:500]
                 errors.append(f"{name}: HTTP {e.code} {msg}")
+                if e.code == 429 and ("per day" in msg or "per_day" in msg):
+                    _dead.add(ki)
+                    log(f"    key {ki + 1}: daily quota reached")
+                    return tts(text)  # try another key, or raise QuotaExhausted
                 if e.code in (429, 500, 502, 503, 504):
                     time.sleep(15 * (attempt + 1)); continue
                 break
@@ -322,11 +354,15 @@ def main():
             continue
         if made >= MAX_LECTURES:
             break
-        if not API_KEY and not FAKE:
+        if not API_KEYS and not FAKE:
             sys.exit("GEMINI_API_KEY secret is not set")
         log(f"Generating lecture {n}")
         report = []
-        make_episode(n, report)
+        try:
+            make_episode(n, report)
+        except QuotaExhausted as e:
+            log(f"Stopping for today ({e}); finished chunks are cached for the next run.")
+            break
         open(os.path.join(QA_DIR, f"lecture{n:02d}.txt"), "w").write("\n".join(report) + "\n")
         if redo:
             done[str(n)] = str(int(done.get(str(n), "1")) + 1)
@@ -336,7 +372,7 @@ def main():
     build_feed()
     remaining = [n for n in range(1, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
     open(os.path.join(ROOT, ".remaining"), "w").write(" ".join(map(str, remaining)))
-    log(f"Done: {made} new lecture(s); remaining: {remaining or 'none'}; feed at {BASE_URL}/feed.xml")
+    log(f"Done: {made} new lecture(s); requests used: {sum(_used.values())}; remaining: {remaining or 'none'}; feed at {BASE_URL}/feed.xml")
 
 
 if __name__ == "__main__":
