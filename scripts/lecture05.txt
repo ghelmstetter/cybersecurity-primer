@@ -1,0 +1,317 @@
+Lecture Five. How Software Breaks.
+
+Welcome back. So far in this course, we've learned to think like attackers, followed packets across the internet, opened up the toolbox of cryptography, and seen how identity became the new perimeter. Today we turn to the thing all of those depend on: software. The programs on your computers, the apps on your phones, the code inside your firewall, your printer, your website, and the cloud services you rent.
+
+All software has flaws. That's not pessimism; it's a fact of engineering. The question is which flaws become dangerous, how attackers find and use them, and what you can do about it. And here's the headline, which I'll keep coming back to: the most important thing your company can do about software flaws is also the least glamorous. Keep things updated. Know what you have. Replace what's no longer supported. By the end of this lecture, I want you to understand exactly why that advice matters so much, and why it's getting more urgent, not less, in the age of artificial intelligence.
+
+Let's start with a message typed into a video game.
+
+* * *
+
+Part One. A Chat Message That Shook the Internet.
+
+In early December of twenty twenty-one, players of the hugely popular video game Minecraft discovered something strange. If you typed a particular string of characters into the game's chat window, you could make the game's servers, and sometimes other players' computers, reach out to a server you controlled and run code of your choosing.
+
+The problem wasn't really in Minecraft. It was in a small, free, open-source software component called Log4j. Log4j does something extremely boring. It writes log entries, the records of events that we discussed in Lecture Two. A program uses Log4j to note things like "user logged in" or "error occurred." Log4j had been around for years, it was maintained by volunteers under the Apache Software Foundation, and it was embedded in an astonishing range of software: business applications, cloud services, network equipment, industrial systems, and thousands of commercial products whose makers had simply included it as a building block.
+
+The flaw was this. Log4j had a little-known feature where, if the text it was asked to log contained a special instruction, it would follow that instruction, including fetching and running code from another server. So if an attacker could get any piece of text they controlled into a log, say, by typing it in a chat box, or putting it in a username field, or sending it in the header of a web request, a vulnerable server would obey. The vulnerability was nicknamed Log4Shell. It was rated ten out of ten for severity, the maximum.
+
+Within hours of the flaw becoming public, attackers were scanning the entire internet for vulnerable systems. Within days, security firms were reporting millions of exploitation attempts. Criminals used it to install cryptocurrency mining software, ransomware gangs used it to break into networks, and nation-state groups were seen using it for espionage. The director of the United States Cybersecurity and Infrastructure Security Agency, known as CISA, publicly described it as among the most serious vulnerabilities she'd seen in her career.
+
+And here's the part that's most instructive for a business leader. The fix for Log4j itself came out quickly. The hard part was finding it. Because Log4j was buried inside other software, often several layers deep, most organizations had no idea where they were running it. Security teams spent weeks, sometimes months, asking every vendor, "Is Log4j in your product?" and searching their own systems. Many companies discovered that they didn't have an accurate list of what software they were running at all.
+
+Hold onto that lesson. You can't patch what you don't know you have.
+
+* * *
+
+Part Two. Why All Software Has Bugs.
+
+Let's step back. Why is software so full of flaws?
+
+Start with scale. A modern operating system contains tens of millions of lines of code. A web browser, tens of millions. A typical business application, hundreds of thousands or millions. Each line was written by a human being, often under deadline pressure, and every line interacts with others in ways that are hard to predict. Studies of software quality have long found that even carefully written code contains defects at some rate per thousand lines. Multiply any reasonable rate by tens of millions of lines, and you get thousands of bugs.
+
+Next, complexity and interaction. Most bugs aren't in any single line; they're in how pieces fit together. A function that was perfectly safe when it was written becomes dangerous when someone else uses it in a way the original author never imagined, exactly as with Log4j's obscure feature.
+
+Then, dependencies. Modern software is assembled more than it's written. A developer building a new application might write a few thousand lines of their own code and pull in hundreds of components written by others, each of which pulls in components of its own. It's common for the majority of the code in a commercial product to come from open-source components maintained by people the product's maker has never met. That's enormously efficient. It's also why a flaw in one small component can ripple through thousands of products.
+
+And finally, incentives. Software companies are rewarded for shipping features quickly. Security is invisible when it works, and for most of software history, the costs of insecurity fell on customers rather than on the companies that wrote the code. That's slowly changing, as we'll discuss near the end of this lecture and in Lecture Fourteen.
+
+So the starting assumption has to be: every piece of software you run has undiscovered flaws, and some of them are security flaws. The question is how quickly they're found, by whom, and how quickly they're fixed.
+
+* * *
+
+Part Three. Bug, Vulnerability, Exploit.
+
+Let's get our vocabulary straight, because these three words are often used interchangeably, and they shouldn't be.
+
+A bug is any mistake in software. Most bugs are just annoyances. A button that doesn't work. A report with the wrong total. A crash when you do something unusual.
+
+A vulnerability is a bug, or a design flaw, or a misconfiguration, that has security consequences. It's a weakness that an attacker could use to violate confidentiality, integrity, or availability. Not all bugs are vulnerabilities. But some very innocent-looking bugs turn out to be.
+
+An exploit is the code or technique that actually takes advantage of a vulnerability. If the vulnerability is a broken lock, the exploit is the tool for opening it. When a vulnerability is first discovered, researchers often create a simple demonstration called a proof of concept, showing that the flaw is real. Turning a proof of concept into a reliable, practical attack tool is sometimes called weaponization.
+
+This distinction matters for prioritizing. There are tens of thousands of new vulnerabilities published every year. Many will never have a practical exploit. Some will have exploits that are widely available, even built into automated attack tools. When your IT provider is deciding what to fix first, the key question isn't just "how bad is this vulnerability in theory?" It's "is anyone actually exploiting it?"
+
+* * *
+
+Part Four. A Field Guide to Software Flaws.
+
+Let me give you a quick tour of the main kinds of vulnerabilities. You won't need to recognize them in code, but you'll hear these names in security advisories and vendor conversations, and knowing what they mean will make you a much more fluent participant.
+
+First, memory bugs, and the most famous one, the buffer overflow. Inside a computer, programs set aside chunks of memory to hold data, like a glass set aside to hold water. A buffer overflow happens when a program pours more data into a buffer than it can hold, and the excess spills into neighboring memory. If the neighboring memory holds instructions about what the program should do next, an attacker can carefully craft the overflowing data so that it overwrites those instructions with their own. Suddenly the program is running the attacker's code. Heartbleed, which we discussed in Lecture Three, was a cousin of this: a memory bug that let attackers read beyond where they should.
+
+Memory bugs are so common that a few years ago both Microsoft and Google reported that roughly seventy percent of the serious security bugs in their products were memory safety problems. That's led to a big push, including from the NSA and CISA, for software makers to adopt memory-safe programming languages, newer languages designed so that these kinds of bugs are prevented by the language itself rather than relying on programmers to be perfect. Memory safety is a phrase you'll hear more and more, and it's one of the genuinely hopeful developments in software security. We'll come back to it in our final lecture.
+
+Second, injection flaws, and the most famous one, SQL injection. Most business applications store their data in databases, and they talk to those databases using a language often abbreviated SQL. Imagine a website with a search box. You type a product name, and behind the scenes, the website builds a database command that says, roughly, "find products whose name is" followed by whatever you typed. Now suppose the website doesn't check what you typed. An attacker types something that isn't a product name, but a fragment of a database command, something like "nothing, and also, show me the entire customer table." If the website pastes that text directly into its command, the database obeys. That's SQL injection. It's one of the oldest web vulnerabilities, it's entirely preventable with well-known programming practices, and it's still found regularly. There's a famous programmer's cartoon about a mother who named her son with a database command in his name, so that when the school entered him into its system, it deleted all the student records. The lesson is that software should never trust input from users.
+
+Third, cross-site scripting, usually abbreviated XSS. This is a cousin of injection, aimed at websites. If a website displays something users have entered, like a comment or a profile name, without cleaning it up, an attacker can enter a snippet of code instead of text. When other people view the page, their browsers run that code, believing it came from the trusted website. The attacker's code can steal session tokens, the digital wristbands from last lecture, or perform actions as the victim.
+
+Fourth, broken access control. This is a flaw in authorization, and it's often embarrassingly simple. Imagine you log into a website and view your invoice, and the web address ends with "invoice number one thousand forty-two." You change the number to one thousand forty-three, and the website shows you someone else's invoice. The site checked that you were logged in, but not whether this particular invoice was yours. Flaws like this have exposed millions of records at major companies. Broken access control regularly tops lists of the most common serious web application flaws.
+
+Fifth, misconfiguration. Not every vulnerability is a coding error. Some are setting errors. A cloud storage folder set to public. A database exposed to the internet with no password. A default administrator password that was never changed, as with the cameras in our Mirai story. A debugging feature left switched on in production. Misconfigurations are among the most common causes of real-world breaches, especially in the cloud, and we'll come back to them in Lecture Eight.
+
+Now, two terms that describe how bad a vulnerability is, in terms of what an attacker gains.
+
+Remote code execution, usually abbreviated RCE, means an attacker can run their own commands on your system from somewhere else, over a network, often without logging in. This is the worst category. Log4Shell was a remote code execution vulnerability. When you see RCE in a security advisory for something you run, especially something facing the internet, it means drop everything.
+
+Privilege escalation means turning limited access into greater access, typically from an ordinary user to an administrator. Remember from last lecture that attackers often get in with an ordinary account. Privilege escalation vulnerabilities are how they climb from there to control of the whole system. Attackers commonly chain these together: one vulnerability to get in, another to escalate.
+
+* * *
+
+Part Five. Zero-Days and the Market for Flaws.
+
+Now let's talk about one of the most famous terms in cybersecurity: the zero-day.
+
+A zero-day vulnerability is a flaw that's unknown to the software's maker, or at least for which no fix exists yet. The name comes from the idea that the vendor has had zero days to fix it. An attack using such a flaw is called a zero-day exploit or zero-day attack. Because there's no patch, even a perfectly updated system is vulnerable. That's what makes zero-days so valuable.
+
+And they are valuable, in a very literal sense. There's a market for zero-days. On one side are software makers and bug bounty programs, which pay researchers to report flaws so they can be fixed; we'll discuss those in Lecture Ten. On the other side are brokers who buy zero-days and resell them, often to government agencies for intelligence and law enforcement purposes. For the most prized targets, like a chain of flaws that can silently take over a fully updated smartphone, publicly posted price lists from such brokers have offered payouts in the millions of dollars.
+
+Those top-tier exploits are often used by commercial spyware companies, which sell surveillance tools to governments. Investigations by researchers at organizations like the University of Toronto's Citizen Lab have documented cases where such tools were used against journalists, activists, and politicians. Some of the most advanced exploits require no action at all from the victim. The target doesn't click anything, doesn't open anything; a specially crafted message arrives, and the phone is compromised. These are called zero-click attacks, and they're the most sophisticated, and most expensive, attacks in existence.
+
+Now, here's the important perspective for your business. You are very unlikely to be the target of a multimillion-dollar zero-click exploit. Those are reserved for high-value intelligence targets. The vulnerabilities that actually hurt businesses like yours are overwhelmingly not zero-days. They're the opposite.
+
+Security people sometimes use the term n-day for a vulnerability that's already public, with a patch available, that hasn't yet been applied. The "n" just means some number of days have passed since the fix came out. And n-days are where most of the damage is done. The fix exists. It just hasn't been installed.
+
+* * *
+
+Part Six. The Language of Vulnerability Announcements.
+
+When a vulnerability becomes public, it enters a global system of identification and scoring. You'll see these terms in emails from your vendors, in news stories, and in reports from your IT provider, so let's decode them.
+
+Each publicly known vulnerability gets a unique catalog number called a CVE, which stands for Common Vulnerabilities and Exposures. It looks like the letters C-V-E, followed by a year and a number. Log4Shell, for example, has one. The CVE number lets everyone, vendors, security tools, researchers, and your IT provider, refer to the exact same flaw without confusion.
+
+Most CVEs also get a severity score from zero to ten, using a system called CVSS. A score of nine or above is labeled critical. Log4Shell scored ten. But here's a subtlety. CVSS measures how bad a vulnerability could be in theory, not how likely it is to be exploited. Many organizations used to patch strictly by CVSS score, and found they were drowning, because a large share of all vulnerabilities score high.
+
+That's why one of the most useful resources in the world for prioritizing is a list maintained by CISA called the Known Exploited Vulnerabilities catalog, usually abbreviated KEV. It lists vulnerabilities that CISA has evidence are actually being exploited by attackers in the real world. It's much shorter than the full list of CVEs, and it's essentially a list of "fix these first." United States federal agencies are required to patch items on the KEV list within set deadlines. Many private companies use it the same way. If your IT provider isn't using the KEV list, or something similar, to prioritize, ask them why not.
+
+* * *
+
+Part Seven. The Shrinking Window.
+
+Here's a trend you need to understand, because it changes the math of patching.
+
+When a vendor releases a security fix, it effectively announces to the world that a vulnerability exists. Attackers can examine the fix, work out what it changed, and figure out how to exploit the systems that haven't installed it yet. This creates a race between defenders installing the patch and attackers building and launching exploits.
+
+For years, that race gave defenders weeks or months. Not anymore. Security firms that track exploitation report that the time between a vulnerability becoming public and attackers exploiting it has shrunk dramatically, often to days, and for the most attractive targets, to hours. And some vulnerabilities are exploited as zero-days, before any fix exists.
+
+Verizon's two thousand twenty-six Data Breach Investigations Report found that exploiting vulnerabilities had become the single most common way attackers first got in, accounting for nearly a third of breaches where the entry point was known, overtaking stolen credentials. The report highlighted, in particular, devices at the edge of the network, like VPNs, firewalls, and file transfer systems, the internet-facing equipment we talked about in Lecture Two.
+
+Let me give you an example of that. In twenty twenty-three, a ransomware and extortion group called Cl0p found a zero-day vulnerability in a widely used file transfer product called MOVEit, which businesses use to send large files securely to partners. Rather than attack one victim at a time, the group exploited it across the internet within a short window, stealing data from thousands of organizations, including government agencies, banks, universities, and the many companies that used MOVEit through a service provider. Data on tens of millions of people was taken. The group then extorted the victims over months. Many victims had never heard of MOVEit; they were affected because a vendor or partner used it.
+
+And now artificial intelligence is accelerating both sides of the race. As we'll discuss in Lectures Eleven and Twelve, AI systems in twenty twenty-six became capable of finding serious vulnerabilities at a rate no human team can match. When Anthropic launched an initiative called Project Glasswing in April of this year, giving a powerful model to dozens of major software makers to find flaws in their own code, partners reported finding more than ten thousand high or critical severity vulnerabilities within about a month. That's wonderful for defense, because those flaws get fixed. But it also means a flood of patches, and it means attackers with similar tools can find flaws faster too. Anthropic itself noted that the bottleneck is shifting from finding vulnerabilities to verifying, disclosing, and patching them.
+
+For you, the implication is simple and stark. The time you have to install critical updates, especially on internet-facing systems, is shrinking toward zero. Patching on a leisurely monthly schedule is no longer adequate for your most exposed systems.
+
+* * *
+
+Part Eight. Equifax: The Patch That Wasn't.
+
+Let me tell you about the breach that, more than any other, shows what happens when patching fails.
+
+Equifax is one of the three major consumer credit reporting agencies in the United States. In March of twenty seventeen, a critical vulnerability was announced in a widely used piece of web software called Apache Struts, which Equifax used in an online system where consumers could dispute items on their credit reports. A fix was released the same day. The United States government's computer emergency team notified organizations, and Equifax's own security team circulated an internal alert telling staff to apply the patch.
+
+It wasn't applied to the dispute portal. Equifax's internal scan to find vulnerable systems didn't catch it. A few months later, attackers found the unpatched system, broke in, and spent about two and a half months inside Equifax's network, moving between databases and quietly extracting data. They took the names, Social Security numbers, birth dates, and addresses of about one hundred forty-seven million Americans, nearly half the adult population of the country, plus driver's license and credit card numbers for some.
+
+How did Equifax not notice for so long? According to the congressional investigation that followed, one important reason was that a device Equifax used to inspect encrypted network traffic for signs of data theft had an expired digital certificate, and had expired many months before. Because of that, it had stopped inspecting the traffic, and nobody had noticed. When someone finally renewed the certificate in late July, the device immediately flagged suspicious traffic, and the breach was discovered.
+
+The consequences were enormous. The chief executive, the chief information officer, and the chief security officer left the company. Equifax agreed to a settlement with federal and state regulators that could reach seven hundred million dollars, and spent well over a billion dollars on cleanup and security upgrades. Attribution investigations eventually led the United States to charge members of the Chinese military with the hack.
+
+Notice how ordinary the failures were. A patch not applied. An inventory scan that missed a system. A certificate that expired. No zero-days. No movie-style hacking. Just the routine maintenance that didn't happen. That's the lesson of Equifax, and it's the lesson of this lecture.
+
+* * *
+
+Part Nine. Patch Management for the Real World.
+
+So let's talk about what good patch management looks like in a business your size.
+
+Patch management is the ongoing process of finding, testing, and installing updates across the business. It sounds simple. In practice, it has several hard parts.
+
+The first hard part is knowing what you have. This is called asset inventory. You need an up-to-date list of every device, every operating system, every application, and ideally the components inside them. Not just computers and servers, but firewalls, VPN devices, Wi-Fi equipment, printers, cameras, phones, and cloud services. The Log4Shell and Equifax stories both show that you can't patch what you don't know about. If your IT provider can't produce this list fairly quickly, building it is your first priority.
+
+The second hard part is prioritizing. You can't fix everything at once. A sensible order is: first, anything on the Known Exploited Vulnerabilities list, or anything rated critical with remote code execution, on systems that face the internet. Those should be patched in days, sometimes hours. Then critical issues on internal systems. Then everything else on a regular schedule.
+
+The third hard part is the fear of breaking things. Updates occasionally cause problems; a patch might conflict with a business application, and your IT team doesn't want to be blamed for an outage. That fear is legitimate. But it's often used as a reason to delay updates indefinitely. The answer is a process: test critical updates quickly on a few machines, then roll out broadly, and have a way to roll back if something goes wrong. For most ordinary computers and applications, simply turning on automatic updates is the right answer. The risk of an update causing a problem is real but small. The risk of being unpatched is larger and growing.
+
+There's a cautionary tale here too, and in fairness I should tell it. In July of twenty twenty-four, a faulty update to security software from the company CrowdStrike crashed roughly eight and a half million Windows computers around the world, grounding flights, disrupting hospitals, and taking down businesses for a day or more. It wasn't an attack; it was a mistake. But it reminded everyone that updates themselves carry risk, and that vendors need careful testing and staged rollouts. The lesson isn't "don't update." It's "make sure your critical systems can recover from bad days, whatever causes them," which is a theme we'll pick up with backups in Lecture Nine.
+
+The fourth hard part is the long tail: things that don't update themselves. Firmware on network equipment. Software on factory equipment. Applications installed years ago by someone who has since left. Plugins on your website. These are often where the oldest, most dangerous vulnerabilities live.
+
+* * *
+
+Part Ten. How Flaws Get Found.
+
+It's worth pausing on a question we've skipped. Who actually finds all these vulnerabilities, and how?
+
+Some are found by the software makers themselves, through code review and testing. Larger vendors have internal security teams whose job is to attack their own products before release.
+
+Many are found by independent security researchers. Some work for security companies, some for universities, some for government agencies, and some are independent hunters who earn a living, or a reputation, by finding flaws and reporting them, often through bug bounty programs that pay rewards. We'll meet them properly in Lecture Ten. A large share of the vulnerabilities fixed every month by the big software makers are credited to outside researchers.
+
+Some, unfortunately, are found first by attackers, and only discovered by defenders when the attacks are noticed. Those are the zero-days exploited in the wild.
+
+How do researchers find flaws? One way is simply careful reading, combing through code or reverse engineering a product to understand how it works and where it might break. Another is a technique with a delightful name: fuzzing. Fuzzing means automatically throwing enormous amounts of random, malformed, or unexpected input at a program, millions of variations, and watching for crashes or strange behavior. A crash often signals a memory bug that might be exploitable. Large companies run fuzzing systems continuously against widely used open-source software, and they've found thousands of bugs this way.
+
+And now there's a third way, which is changing the field faster than anything in decades: artificial intelligence. Since about twenty twenty-four, AI models have been able to read code, reason about how it might fail, write test inputs, and even confirm a flaw by building a working exploit. In twenty twenty-five, the United States military research agency DARPA ran a competition called the AI Cyber Challenge, in which teams built AI systems that automatically found and fixed vulnerabilities in real open-source software. And in twenty twenty-six, as I mentioned, models like Anthropic's Mythos Preview began finding vulnerabilities in code that had been reviewed by humans and tested by automated tools for decades. Anthropic reported, for example, finding a flaw that had sat unnoticed for twenty-seven years in OpenBSD, an operating system famous for its focus on security.
+
+Think about what that means. For the entire history of software, the number of flaws anyone could find was limited by the number of skilled human researchers, and there have never been nearly enough of them. That limit is disappearing. In the long run, that could be the best thing that ever happened to software security, because flaws can be found and fixed before products ship. In the short run, it means a flood of newly discovered vulnerabilities, a flood of patches, and attackers with similar tools hunting in the same code. Lectures Eleven, Twelve, and Fourteen are largely about how that race plays out.
+
+* * *
+
+Part Eleven. From Inbox to Fixed: One Critical Advisory.
+
+Let's make patch management concrete with a scenario. I want you to be able to picture what a good response looks like, so you can tell whether your company has one.
+
+It's a Tuesday afternoon. A major vendor whose VPN devices you use publishes a security advisory. A vulnerability in the device allows remote code execution without logging in. It's rated nine point eight out of ten. The vendor says it's aware of limited exploitation in the wild. By evening, CISA has added it to the Known Exploited Vulnerabilities list.
+
+In a company with good practices, here's what happens next.
+
+Within hours, someone notices. Either your IT provider subscribes to the vendor's security alerts, or their monitoring tools flag it, or both. Because they have an asset inventory, they know within minutes that you have two of these devices, and which software version each is running. They confirm both are affected.
+
+That evening, they check the vendor's guidance. Is a patch available? If yes, they schedule installation that night or the next morning, accepting a short outage of remote access, and they notify you and your staff. If no patch is available yet, they apply whatever temporary workaround the vendor recommends, perhaps disabling the vulnerable feature, or restricting who can reach the device.
+
+Because the vulnerability was being exploited before the fix, they also check whether your devices were already compromised. The vendor or CISA often publishes signs to look for, the indicators of compromise we'll define in Lecture Nine. They review the device logs, which, because you followed the advice from Lecture Two, exist and go back far enough to be useful.
+
+Within a day or two, the patch is installed, the check for compromise is done, and your IT provider sends you a short note: what happened, what was done, and whether anything suspicious was found.
+
+Now picture the alternative, which is unfortunately common. Nobody subscribes to the vendor's alerts. Nobody has a current inventory, so nobody is sure which VPN devices you have or what versions they're running. The advisory sits unread. Three weeks later, a ransomware affiliate's automated scanner finds your device, and you find out about the vulnerability from a ransom note.
+
+The difference between those two stories isn't money or genius. It's process: subscriptions to alerts, an inventory, a clear owner, a willingness to accept a brief planned outage to avoid a long unplanned one, and logs to check. Ask your IT provider to walk you through how they would handle exactly this scenario. Their answer will tell you a great deal.
+
+* * *
+
+Part Twelve. End of Life: When the Fixes Stop.
+
+Here's a related problem that catches many small and medium-sized businesses.
+
+All software and hardware eventually reaches what's called end of life, sometimes abbreviated EOL, meaning the vendor stops providing security updates. After that date, any newly discovered vulnerability will never be fixed. The product becomes a permanent, growing liability.
+
+A very concrete example: Microsoft ended free security support for Windows 10 in October of twenty twenty-five. Organizations still running it need to either upgrade, or pay for a limited period of extended security updates, or accept running an operating system that no longer gets fixes. If your company still has Windows 10 computers, ask your IT provider which of those three you're doing, and when the transition will be done. The same is true for old server operating systems, old versions of business software, old firewalls and VPN devices, and old phones.
+
+End of life is sneaky because the equipment keeps working perfectly. Nothing breaks. There's no warning light. The printer still prints, the server still serves. It just quietly stops getting protection. Many of the worst incidents at small businesses involve an old server or device that "still works fine," running in a closet, unpatched for years. Budget for replacements before end-of-life dates, not after.
+
+* * *
+
+Part Thirteen. The Software You Buy and Build.
+
+Finally, let's talk about your role as a customer and, perhaps, as a builder of software.
+
+If your company develops software, whether a customer-facing app, a website, or internal tools, then everything in this lecture applies to you as a producer. Your developers should follow secure coding practices, check user input, keep the components they use updated, use well-maintained libraries rather than writing their own security code, and have their work reviewed. Increasingly, they'll use AI coding tools, which can be very productive, but which also generate code that needs the same review, because AI-written code can contain vulnerabilities too. A respected industry resource called the OWASP Top Ten, published by a nonprofit focused on web application security, lists the most common serious web flaws and is a good starting point for any development team.
+
+If you buy software, which every company does, you have more leverage than you think. Here are questions to ask vendors, especially for systems that hold sensitive data or face the internet. How do you find and fix vulnerabilities in your product, and how quickly? How will you notify us of security issues and updates? How long will this version be supported? Do you test your product with outside security researchers? Can you provide a list of the third-party components inside your product?
+
+That last item has a name: a software bill of materials, or SBOM. It's exactly what it sounds like, an ingredients list for software. If every vendor had been able to produce one during Log4Shell, the frantic search for where Log4j was hiding would have been much easier. United States federal policy has pushed vendors toward providing them, and they're becoming more common.
+
+There's also a broader shift underway in who bears responsibility. For decades, software makers shipped products with insecure default settings and left it to customers to lock them down. In twenty twenty-four, CISA launched a voluntary Secure by Design pledge, signed by many major software companies, committing to things like eliminating default passwords, making multi-factor authentication the default, and reducing entire classes of vulnerabilities. The idea that software should be secure out of the box, rather than requiring every customer to become a security expert, is one of the most important long-term shifts in the field. We'll come back to it in our final lecture, because it's central to the question of whether defenders can ever get ahead.
+
+* * *
+
+Part Fourteen. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture: the overwhelming majority of the damage done by software flaws comes from vulnerabilities that already have fixes. Patching is not an IT chore. It's one of the most important risk controls in your business. And the window for doing it is shrinking.
+
+Here are your questions.
+
+One. Do we have a complete, current inventory of our devices, software, and cloud services, including network equipment and the gadgets? If not, when will we?
+
+Two. How quickly are critical security updates installed on our internet-facing systems? The right answer is measured in days, not weeks. How quickly on everything else?
+
+Three. Are we using the Known Exploited Vulnerabilities list, or something like it, to prioritize?
+
+Four. Are automatic updates turned on for computers, phones, browsers, and common applications?
+
+Five. What do we run that is past end of life, or will be within the next eighteen months? What's the replacement plan and budget?
+
+Six. Who is responsible for updating the things that don't update themselves: firmware, network devices, website plugins, factory equipment?
+
+Seven. If a Log4Shell-style vulnerability were announced tomorrow, how long would it take us to know whether we're affected? And do our key vendors tell us promptly when they are?
+
+Eight. For the software we buy, are we asking vendors about their security practices, support lifetimes, and component lists? For the software we build, who reviews it for security?
+
+And a final thought on culture. Patching is invisible when it works. Nobody gets thanked for the breach that didn't happen. So recognize the people who do this work well. Ask about patching metrics in your regular management reviews, the same way you'd ask about receivables. What gets measured gets done.
+
+* * *
+
+Part Fifteen. Lecture in Review.
+
+Here are the five big ideas from this lecture.
+
+First, all software has flaws. Some bugs are vulnerabilities, and some vulnerabilities get turned into exploits. The question is how fast they're found and fixed.
+
+Second, the damage done to businesses like yours comes overwhelmingly from known vulnerabilities with fixes available, not from exotic zero-days. Equifax was a missed patch, a missed scan, and an expired certificate.
+
+Third, the window between disclosure and exploitation is shrinking toward zero, especially for internet-facing equipment like VPNs and firewalls, and AI is accelerating both discovery and exploitation. Critical fixes on exposed systems need to happen in days, not weeks.
+
+Fourth, you can't patch what you don't know you have. An accurate inventory of devices, software, and components is the foundation of patch management, and the reason Log4Shell was so painful.
+
+And fifth, end-of-life systems are permanent, growing liabilities that keep working perfectly right up until they're exploited. Budget for replacement before the support ends.
+
+If you do one thing this week, ask your IT provider to walk you through exactly what would happen if a critical VPN vulnerability were announced tomorrow afternoon. Their answer will tell you a great deal.
+
+* * *
+
+Part Sixteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Bug. Any mistake in software.
+
+Vulnerability. A weakness, in code, design, or configuration, that an attacker could use.
+
+Exploit. Code or a technique that takes advantage of a vulnerability.
+
+Buffer overflow. A memory bug where data spills past its container and can overwrite instructions.
+
+Memory safety. Programming languages and techniques that prevent memory bugs by design.
+
+SQL injection. Slipping database commands into an input field so the database obeys the attacker.
+
+Cross-site scripting, or XSS. Planting malicious code on a trusted website so it runs in visitors' browsers.
+
+Misconfiguration. A weakness caused by settings rather than code, like a public storage folder or a default password.
+
+Remote code execution, or RCE. A flaw that lets an attacker run their own commands on your system from afar. The worst kind.
+
+Privilege escalation. Turning limited access into administrator-level control.
+
+Zero-day. A vulnerability unknown to the vendor, with no fix available.
+
+Zero-click attack. An attack that compromises a device without the victim doing anything.
+
+N-day. A known vulnerability with a fix available that hasn't been applied.
+
+CVE. The public catalog number assigned to each known vulnerability.
+
+CVSS. A zero to ten severity score for vulnerabilities.
+
+Known Exploited Vulnerabilities catalog, or KEV. CISA's list of vulnerabilities actively being exploited. A fix-these-first list.
+
+Patch. A software update that fixes a bug or vulnerability.
+
+Patch management. The ongoing process of finding, testing, and installing updates across the business.
+
+End of life, or EOL. Software or hardware that no longer receives security updates from its vendor.
+
+Next time, we'll meet the criminals who exploit all these weaknesses, and the business they've built. We'll trace the evolution from viruses and worms to modern ransomware, a franchise industry with developers, affiliates, brokers, negotiators, and help desks. We'll look at the attack that turned a tool used by IT providers into a ransomware delivery system for over a thousand businesses in a single afternoon. And we'll face one of the hardest decisions a chief executive can ever make: whether to pay.
+
+Thank you for listening. I'll see you in Lecture Six.

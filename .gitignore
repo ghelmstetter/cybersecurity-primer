@@ -1,0 +1,4 @@
+site/
+.parts*/
+.remaining
+__pycache__/

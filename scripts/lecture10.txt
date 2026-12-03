@@ -1,0 +1,327 @@
+Lecture Ten. Hiring the Burglars: Penetration Testing and Red Teams.
+
+Welcome back. Last time, we built a security program: frameworks, layered defenses, zero trust, backups, detection, incident response, insurance, compliance, and a ninety-day plan. Today we ask the obvious next question. How do you know any of it actually works?
+
+You can read your IT provider's reports. You can check boxes on an insurance application. You can trust that the settings are right. Or you can do what the most security-conscious organizations in the world do: hire skilled, ethical hackers to attack you, with permission, and tell you exactly how they got in. That's called penetration testing, and in this lecture we'll cover what it is, the different kinds of tests, how to scope and buy one, what to do with the results, how it differs from red teaming and bug bounties, and how artificial intelligence is changing the economics of the whole field.
+
+Let's start with two men arrested in a courthouse in the middle of the night.
+
+* * *
+
+Part One. Arrested for Doing Their Jobs.
+
+Shortly after midnight on September eleventh, twenty nineteen, sheriff's deputies arrived at the Dallas County courthouse in Adel, Iowa, responding to an alarm. Inside, they found two men. The men explained that they were security professionals, employees of a cybersecurity firm called Coalfire, and that they'd been hired by the State of Iowa's court administration to test the physical security of court buildings. That meant trying to get in, including after hours, to see whether the buildings, and the sensitive records and computer systems inside, could be accessed by an intruder. They had a contract. They had an authorization letter.
+
+The deputies initially seemed inclined to accept the explanation. Then the county sheriff arrived. He took the position that the state court administration had no authority to authorize a break-in at a building owned by the county. The two testers, Gary DeMercurio and Justin Wynn, were arrested, jailed, and charged with burglary, felonies that could have carried years in prison.
+
+The case became a cause célèbre in the security industry. It took months for the charges to be dropped. A review commissioned by the Iowa courts found that the contract and its scope had been ambiguous, including about whether physical break-ins were really intended, and about who had authority over which buildings. The testers later sued the sheriff and eventually reached a settlement with the county.
+
+I tell this story first, not because it's typical, but because it illustrates in the most vivid possible way the thing that separates a penetration tester from a criminal. The techniques are often identical. Picking a lock. Sending a phishing email. Exploiting a vulnerability. Logging in with a guessed password. The only difference is authorization: clear, written permission from someone who actually has the authority to give it, with a precisely defined scope. In the United States, accessing a computer without authorization is a federal crime under the Computer Fraud and Abuse Act, and many states have similar laws. A penetration test without proper authorization isn't a test. It's a crime.
+
+Keep that in mind as we go, because the most important document in any penetration test isn't the final report. It's the agreement at the beginning.
+
+* * *
+
+Part Two. What Penetration Testing Is.
+
+Penetration testing, usually called a pen test, is an authorized, simulated attack on your systems by ethical hackers, to find and demonstrate weaknesses before criminals do. The people who do it are called penetration testers, pen testers, or ethical hackers, the white hats we met in Lecture One.
+
+The key word in that definition is demonstrate. A pen test doesn't just list possible weaknesses. Testers actually try to exploit them, chaining weaknesses together the way a real attacker would, to show what an attacker could actually achieve. "This server is missing an update" is a finding. "Using the missing update on this server, we gained access to the network, found an administrator password saved in a script, used it to take control of the entire domain, and accessed the payroll database, all within four hours" is a penetration test result. The second statement is far more persuasive to a leadership team, and far more useful for deciding what to fix.
+
+Why would you invite attackers in? For several reasons. To find weaknesses that automated tools and internal staff miss. To test assumptions: maybe everyone believes the guest Wi-Fi is separated from the business network, and the pen test shows it isn't. To validate that controls work in practice: does your endpoint detection actually catch the testers, and does your monitoring service actually call you? To meet requirements from regulators, customers, insurers, or standards like PCI DSS, which requires regular penetration testing for organizations that handle card data. And, frankly, to get a reality check. Security people have a saying: "Everyone has a plan until they get punched in the mouth." A pen test is a controlled punch.
+
+* * *
+
+Part Three. The Spectrum: From Scans to Red Teams.
+
+People use the term "pen test" loosely, and vendors sometimes sell much less than a real pen test under that name. So let's lay out the spectrum of security testing, from lightest to most intense. This vocabulary will protect you from buying the wrong thing.
+
+At the lightest end is a vulnerability scan. A scan is an automated sweep using software that checks your systems against a database of known vulnerabilities: missing patches, outdated software, common misconfigurations, weak settings. Scans are broad, fast, and cheap. They can and should run frequently, monthly, weekly, or continuously. But they're shallow. They report what might be vulnerable; they don't try to exploit anything, they can produce false alarms, and they miss anything that requires human judgment, like a flaw in how a business process works.
+
+Next is a vulnerability assessment. This is a review, often combining scanning with human analysis, that identifies and ranks weaknesses, removes false alarms, and recommends fixes, but generally without actively exploiting them. It answers, "What weaknesses do we have, and which matter most?"
+
+Then the penetration test. Human testers, often supported by automated tools, actively try to break in and see how far they can get, within an agreed scope and time frame, typically one to three weeks. It answers, "What could an attacker actually do?"
+
+And at the most intense end is the red team engagement. A red team emulates a specific, realistic adversary, say, a ransomware affiliate, or a particular nation-state group, over a longer period, often weeks or months. The goal isn't to find every vulnerability. It's to achieve a specific objective, like "reach the finance system and initiate a payment" or "obtain the design files for product X," while evading detection. A red team tests not just your technology, but your people, processes, and above all, your ability to detect and respond. Very few people in the organization know the exercise is happening.
+
+Tying these together is vulnerability management: the ongoing cycle of finding, prioritizing, fixing, and verifying the fixes for weaknesses. Scans feed it continuously. Assessments and pen tests feed it periodically. And the fixes feed back into the patch management process we discussed in Lecture Five.
+
+For most small and medium-sized businesses, the right mix is continuous or frequent vulnerability scanning, plus a human penetration test at least annually and after major changes. Full red team engagements are usually reserved for larger or higher-risk organizations, though some providers offer scaled-down versions.
+
+* * *
+
+Part Four. Kinds of Penetration Tests.
+
+Penetration tests come in different flavors, depending on what's being tested. Here are the main ones.
+
+An external network test attacks you from the internet, the way an outside attacker would. Testers look at everything you have exposed: your website, email, VPN or remote access, firewalls, file transfer systems, and anything else reachable from outside. This is where the edge devices we discussed in Lecture Five get tested.
+
+An internal network test assumes an attacker has already gotten inside, for example, by compromising one employee's laptop through phishing, and asks how far they could go from there. This is the "assume breach" principle from zero trust, put to the test. Internal tests are often eye-opening, because many networks that look solid from outside are soft and flat on the inside. Testers frequently go from an ordinary employee account to full administrative control in a matter of hours.
+
+A web application test examines a specific website or web application, like your customer portal, online store, or a software product you sell. Testers look for the kinds of flaws we discussed in Lecture Five: injection, cross-site scripting, broken access control, and flaws in business logic, like being able to apply a discount twice or view another customer's orders.
+
+A cloud configuration review or test examines your cloud environments and software-as-a-service settings for misconfigurations, overly broad permissions, exposed storage, and weak identity controls.
+
+A wireless test examines your Wi-Fi: whether outsiders can connect, whether the guest network is truly separated, and whether rogue access points could trick your devices into connecting.
+
+Social engineering tests attack your people, with permission. These might include simulated phishing campaigns, phone calls to your help desk trying to get a password reset, the vishing we discussed in Lecture Seven, or physical tests, where testers try to walk into your office by tailgating behind employees, posing as delivery people or technicians, or picking locks, to see whether they can reach computers, network ports, or sensitive documents. Physical tests, as our courthouse story shows, require especially careful authorization.
+
+There are also specialized tests for mobile apps, for operational technology, where testers must be extremely careful not to disrupt physical processes, and, increasingly, for AI applications, testing whether a chatbot or AI agent can be manipulated through techniques like prompt injection, which we'll explore in the next two lectures.
+
+* * *
+
+Part Five. Black Box, White Box, Gray Box.
+
+Another dimension of a pen test is how much the testers know before they start.
+
+In black box testing, testers start with no inside knowledge, just your company's name, perhaps, the way a real outside attacker would. It's realistic, but it's also inefficient. Testers spend much of their limited time on reconnaissance that you could have simply told them, and they may miss important systems they never discovered.
+
+In white box testing, sometimes called clear box testing, testers get full inside knowledge: network diagrams, system lists, credentials, even source code for applications. It's the most thorough approach for finding weaknesses, because testers can examine everything, but it's less realistic about how an outsider would approach you.
+
+Gray box testing is in between. Testers get partial knowledge, for example, a list of in-scope systems and an ordinary employee account, but not administrator access or full documentation. For most businesses, gray box testing offers the best value, because it focuses the testers' time on finding real weaknesses rather than rediscovering what you already know, while preserving realism.
+
+A good way to think about it: you're paying for a limited number of expert hours. Don't make them spend those hours finding out things you could tell them in five minutes. Real attackers have unlimited time; your testers don't. Giving them some knowledge helps compensate.
+
+* * *
+
+Part Six. Scope and Rules of Engagement.
+
+Let's return to the lesson of the courthouse. Before any testing begins, you and the testing firm must agree in writing on two things: the scope and the rules of engagement.
+
+The scope defines exactly what testers may and may not touch. Which systems, network ranges, applications, buildings, and people are in bounds? Which are explicitly out of bounds? For example, you might include your corporate network and website but exclude a fragile manufacturing system, or exclude your payroll provider's systems, which you don't own.
+
+That last point matters a lot. You can only authorize testing of systems you own or have the right to authorize. If your website is hosted by a provider, or your email runs in a major cloud service, or your IT provider manages certain systems, you may need their permission, or need to follow their published policies for security testing. Most major cloud providers publish rules about what customers may test without asking, and what requires notice. Your testers should know these rules, and your contract should make sure the right permissions are in place. The Iowa case was, at its heart, a question of whether the party authorizing the test had the authority to do so.
+
+The rules of engagement are the agreed conditions for the test. When will testing happen? During business hours, or after hours? What techniques are allowed? Can testers attempt denial of service, which might disrupt operations, or not? Usually not. Are social engineering and physical tests included, and if so, which employees may be targeted? Who are the emergency contacts on both sides, reachable around the clock? What happens if testers find evidence that a real attacker is already in your network? That happens more often than you'd think, and the rules should say testing stops and incident response begins. What happens if a test accidentally causes an outage? How will testers handle any sensitive data they encounter? And how will the findings be protected, since a pen test report is essentially a map of how to break into your company?
+
+Penetration testers often carry an authorization letter, sometimes jokingly called a "get out of jail free" letter, signed by someone with clear authority, describing the engagement and giving contact numbers to verify it. If you're doing any physical testing, make sure that letter exists, that the right people at the right level have signed it, and that someone with authority is reachable by phone at all hours. And consider whether local security staff, building owners, or even law enforcement should be informed in advance.
+
+* * *
+
+Part Seven. How a Penetration Test Unfolds.
+
+Let's walk through the phases of a typical test. You'll notice they mirror the anatomy of the ransomware attack from Lecture Six, which is the whole point.
+
+Phase one: planning. Scoping, rules of engagement, authorization, logistics, and a kickoff meeting.
+
+Phase two: reconnaissance, often called recon. Testers gather information. Much of it comes from public sources, a practice called open-source intelligence, or OSINT. Your website, employee profiles on professional networking sites, job postings that reveal what software you use, domain registration records, leaked credentials from old breaches, and public records of your internet-facing systems. Business leaders are often startled by how much testers learn without touching a single one of the company's systems. Real attackers do exactly the same.
+
+Phase three: scanning and enumeration. Testers map the systems in scope: which machines are alive, which ports are open, which services and versions are running, which user accounts exist, and where the likely weaknesses are.
+
+Phase four: exploitation. Testers try to actually use the weaknesses they've found to gain access: exploiting an unpatched system, guessing or spraying passwords, abusing a misconfiguration, or succeeding with a phishing email.
+
+Phase five: post-exploitation. Once in, testers do what attackers do. They escalate privileges, move laterally, harvest credentials, and work toward the agreed objectives, often called the crown jewels: domain administrator access, the finance system, the customer database, the design files. Throughout, they document every step, with screenshots and evidence, and they take care not to damage anything.
+
+Phase six: reporting. Testers write up what they found, how they did it, how serious each finding is, and how to fix it. They usually present the results in a meeting with both technical staff and leadership.
+
+And, if you're doing it right, phase seven: remediation and retesting, which we'll discuss in a moment.
+
+Testers often map what they did to a public knowledge base called MITRE ATT&CK. MITRE is a nonprofit research organization, and ATT&CK is its encyclopedia of real-world attacker tactics and techniques, organized by stage of attack, built from observing actual intrusions. Defenders use the same framework to check which attacker techniques they can detect. When a pen test report or a security vendor refers to "ATT&CK techniques," that's what they mean, and it's a useful common language between attackers, testers, and defenders.
+
+* * *
+
+Part Eight. Four Hours to the Kingdom: A Scenario.
+
+Let me tell you how a typical internal penetration test often goes. This is a composite, but security testers will tell you it's depressingly familiar.
+
+The client is a professional services firm with a hundred and twenty employees. The testers are given an ordinary employee laptop and account, simulating an employee who fell for a phishing email. Gray box.
+
+Hour one. The testers map the internal network. It's flat: no segmentation. From the employee laptop, they can see every server, every printer, and the security camera system. They notice a multifunction printer with its web administration page accessible. They try the manufacturer's default administrator password. It works. In the printer's settings, they find that it's configured to save scans to employees' folders on the file server, and that it uses a service account to do it. The printer reveals the service account's credentials.
+
+Hour two. The testers check what that service account can do. It turns out someone, years ago, to make the scanning work without hassle, gave it administrator rights across the network. That's a violation of least privilege, and a very common one.
+
+Hour three. Using the service account, the testers log into several servers, including one where an administrator recently logged in. They extract cached credentials from memory, a standard attacker technique, and obtain the password hash for a domain administrator account.
+
+Hour four. With domain administrator rights, the testers can now control every computer and account in the company. They demonstrate access to the partners' email, the document management system with client files, and the backup server, where they confirm they could have deleted the backups.
+
+Nobody noticed. The company's antivirus didn't flag anything, because the testers used legitimate administrative tools. There was no monitoring service.
+
+Now think about what that report tells the leadership team. Not "you have thirty-seven medium-severity vulnerabilities." It tells a story: a default printer password, an over-privileged service account, poor credential hygiene, no segmentation, and no detection add up to complete compromise in an afternoon. And it points to fixes in priority order: change default passwords and inventory devices, fix the service account's privileges, separate administrator accounts, segment the network, protect the backups, and add endpoint detection with monitoring. Every item on that list is something we've discussed in this course. A pen test makes the abstract concrete.
+
+* * *
+
+Part Nine. Reading the Report.
+
+A good penetration test report has a predictable structure, and knowing it helps you get value from it.
+
+It starts with an executive summary, written for leadership, explaining in plain language what was tested, the overall risk picture, the most important findings, and what should be done first. This is the part you, as chief executive, must read carefully. If the executive summary is full of jargon you can't follow, ask the testers to explain it, and consider whether they're the right firm.
+
+Next, often, an attack narrative: the story of how the testers moved from their starting point to their objectives, like the scenario I just described. This is the most valuable part for understanding your real risk, because it shows how small weaknesses chain together.
+
+Then, detailed findings. Each finding describes a specific weakness, its severity, usually rated critical, high, medium, low, or informational, the evidence, what an attacker could do with it, and specific recommendations for fixing it. Severity ratings should reflect your context, not just generic scores. A medium-severity flaw on a system holding your crown jewels may deserve more urgency than a high-severity flaw on an isolated test machine.
+
+And finally, appendices with technical details your IT team will need.
+
+A few things to watch for. Be wary of reports that are mostly automated scanner output with a cover page, a sign that you bought a scan dressed as a pen test. Look for findings about how weaknesses chain together, not just a list. Look for positive findings too: a good report tells you what worked, like "your endpoint detection blocked our first two attempts," because that's equally useful information.
+
+And treat the report as highly sensitive. It's a detailed guide to breaking into your company. Limit who receives it, store it securely, and make sure your contract requires the testing firm to protect it, too.
+
+* * *
+
+Part Ten. Remediation and Retesting.
+
+Here's an uncomfortable truth about penetration testing: many organizations pay for a test, receive the report, and then don't fix much. A year later, the next test finds the same problems. That's money spent on knowledge you didn't use.
+
+The report is the beginning, not the end. Remediation means fixing the weaknesses the test revealed, and it needs to be managed like any other project. Assign each finding an owner and a deadline, based on severity: critical findings within days or a couple of weeks, high within a month or so, and so on. Track progress in your regular security review. And for findings you decide not to fix, perhaps because of cost or operational constraints, document the decision and any compensating controls in your risk register, so it's a conscious acceptance, not neglect.
+
+Look for root causes, not just symptoms. In our scenario, changing the printer's default password fixes one finding. But the root cause is that nobody inventories devices and changes default passwords as a matter of routine. Fix the process, and you prevent the next ten findings like it.
+
+Then retest. Most testing firms will verify fixes for critical and high findings, sometimes included in the original price, sometimes for a modest additional fee. Retesting matters because fixes sometimes don't work as intended, or are applied to one system and not others.
+
+* * *
+
+Part Eleven. Red, Blue, and Purple.
+
+Let's come back to the team colors, because you'll hear them constantly.
+
+The red team is the attackers, the people emulating adversaries. The term comes from military war-gaming, where the opposing force was traditionally red.
+
+The blue team is the defenders: your IT staff, your monitoring service, your security operations center, the people responsible for detecting and responding.
+
+In a traditional red team engagement, the two sides don't coordinate. The red team attacks; the blue team tries to notice and respond, often without knowing the exercise is happening. Afterward, everyone compares notes: what did the red team do, and what did the blue team see? The most valuable insights are often the gaps. "We were inside for nine days, and you never noticed. Here's exactly what we did each day; why didn't your tools flag it?"
+
+A purple team, blending red and blue, is a more collaborative approach. Attackers and defenders work together in real time. The red team executes a specific technique, say, a common credential-theft method from the MITRE ATT&CK framework, and the blue team checks immediately whether their tools detected it. If not, they adjust detection rules on the spot and try again. Purple teaming is less about proving whether an attacker could get in, and more about systematically improving detection. For organizations with a managed detection and response provider, a purple team exercise is a great way to verify that the service actually catches what it claims to.
+
+A related defensive technique is the honeypot: a decoy system, account, or file, designed to look valuable, that no legitimate user should ever touch. A fake server called "finance backups," a fake administrator account, or a document named "passwords." If anyone accesses it, that's a high-confidence alarm that an intruder is present. Honeypots and related deception technologies are inexpensive, generate very few false alarms, and are particularly good at catching attackers who are living off the land, since even careful attackers can't tell which juicy-looking targets are traps.
+
+And one more term: a sandbox, an isolated environment for safely running suspicious files or code to see what they do, without risking real systems. Security tools often use sandboxes to analyze email attachments, and testers and analysts use them to study malware.
+
+* * *
+
+Part Twelve. Bug Bounties and Responsible Disclosure.
+
+There's another way to get outside hackers to find your weaknesses, and it's become a major part of the security ecosystem: invite the whole world to look, and reward them for reporting what they find.
+
+A bug bounty program pays outside researchers for responsibly reporting vulnerabilities in your products or systems. Major technology companies run large bug bounty programs, paying from a few hundred dollars for minor issues to hundreds of thousands, and in some cases more, for critical flaws. Platforms exist that help companies run these programs and connect them with large communities of researchers.
+
+Underpinning bug bounties is the practice of responsible disclosure, also called coordinated vulnerability disclosure. When a researcher finds a vulnerability, they report it privately to the vendor and give the vendor a reasonable amount of time to fix it, commonly around ninety days, before going public. We saw a famous example in Lecture Two, when Dan Kaminsky coordinated a simultaneous fix across vendors for the DNS flaw he'd found. The publication after the fix matters too. It lets everyone learn and pushes vendors to actually fix problems rather than ignore them.
+
+For most small and medium-sized businesses, a full bug bounty program is more than you need. Bounties can attract a flood of low-quality reports, and you need staff to triage and respond to them. But there's a lighter-weight step every business with a significant online presence should consider: a vulnerability disclosure policy. This is a simple public statement, usually on your website, that says, essentially: "If you find a security problem in our systems, here's how to tell us, here's what we promise in return, and we won't take legal action against you for good-faith research within these guidelines." Many organizations also publish a small file on their website, called security dot t-x-t, that tells researchers whom to contact.
+
+Here's why this matters. Security researchers stumble on problems all the time. Without a clear channel, a well-meaning researcher's email may land in a sales inbox and be ignored, or, worse, a company may react to a good-faith report by threatening legal action, which happens more than it should and which poisons the relationship with the very people trying to help. The right response to a researcher who reports a vulnerability is: thank you, we're looking into it, and we'll keep you updated. Then fix it. Make sure whoever monitors your general contact addresses knows how to route such reports to the right people.
+
+* * *
+
+Part Thirteen. Buying a Penetration Test.
+
+Let's get practical about buying.
+
+How much does it cost? It varies widely by scope, depth, and the firm's reputation. As a rough guide, industry pricing surveys in twenty twenty-six put typical penetration tests for small and medium-sized businesses somewhere in the range of a few thousand dollars to around twenty-five thousand dollars per engagement, with larger, multi-part, or red team engagements costing considerably more. A focused external test or a single web application test is at the lower end; a combined external, internal, and social engineering test is higher. Be wary of offers far below that range; they're often automated scans relabeled as pen tests.
+
+How do you choose a firm? Ask for a sample report, with client details removed, and judge whether it's clear, specific, and useful. Ask about their methodology. Ask who will actually do the testing, and what their experience and credentials are; respected certifications for penetration testers include the OSCP, which requires passing a grueling hands-on hacking exam, and CREST accreditation, common in the United Kingdom and internationally. Ask for references from companies of your size and industry. Confirm that the firm carries professional liability insurance. And ask how they protect your data and the report.
+
+Be cautious about one potential conflict of interest. If your IT provider offers to pen test the systems it manages, it's grading its own homework. An independent firm is usually better for an objective view, though there's nothing wrong with your provider running regular vulnerability scans.
+
+How often? At least annually for most businesses, plus after major changes: a new office, a new major application, a significant cloud migration, a merger or acquisition. Many organizations rotate testing firms every few years to get fresh eyes, because different testers find different things.
+
+And prepare your organization. Decide who internally needs to know. For most tests, your IT provider and monitoring service should be informed, so they don't mistake the testers for real attackers and call in the incident response team, unless detection is part of what you're testing. If it is, agree on how the testers can be quickly verified, so a real alert doesn't become a real crisis. Remember Iowa.
+
+* * *
+
+Part Fourteen. AI Joins the Testing Team.
+
+Now let's look at how artificial intelligence is changing penetration testing, because the change is happening fast and affects your buying decisions.
+
+For years, automated tools could scan for known vulnerabilities, but genuine penetration testing, chaining weaknesses together, adapting to what you find, exploiting business logic, required human expertise. That expertise is scarce and expensive, which is why most small businesses test at most once a year, leaving the other three hundred sixty-four days untested.
+
+Over the last couple of years, a new category has emerged: autonomous or AI-driven penetration testing. These platforms use AI agents that plan, execute, and adapt an attack, carrying out reconnaissance, attempting exploits, escalating privileges, and moving laterally, much like a human tester, but at machine speed and much lower cost per test. Some can run continuously, re-testing every time your environment changes. Investment has poured in: one autonomous testing startup, XBOW, which drew attention by topping the leaderboard of a major bug bounty platform, reportedly reached a valuation of over a billion dollars in early twenty twenty-six. Another provider reported running more than a hundred seventy thousand autonomous penetration tests in customer environments.
+
+But the picture is more nuanced than the marketing. A twenty twenty-six industry survey by the testing firm Cobalt found that the share of organizations willing to rely primarily on AI-driven penetration testing actually fell sharply from the year before, as early adopters ran into limits: unpredictable costs, findings that needed human verification, and gaps in exactly the areas where humans excel, like business logic flaws, creative chaining, and social engineering. The emerging consensus among practitioners is a hybrid model: automated and AI-driven testing for breadth, frequency, and continuous coverage, combined with periodic human-led testing for depth, creativity, and judgment.
+
+For a small or medium-sized business, that suggests a practical approach. Consider continuous automated testing or frequent scanning to catch new exposures as they appear, which matters more and more as the window between disclosure and exploitation shrinks. And keep an annual human-led test, focused on your crown jewels, your people, and the creative attack paths machines still miss.
+
+There's a sobering flip side, which we'll take up in the next lecture. The same kinds of AI tools are available to attackers. Security researchers have documented criminal groups using open-source AI penetration testing frameworks, built for defenders, to automate real attacks at scale. Some of the tools defenders use to test themselves are the very tools attackers now use against them. Which means the gap between what a pen test finds and what a real attacker will find is shrinking, and the case for testing yourself before someone else does is stronger than ever.
+
+* * *
+
+Part Fifteen. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture: you don't really know your security until someone tries to break it. Authorized testing, done well and followed by real remediation, turns abstract risk into concrete, prioritized action.
+
+Here are your questions and actions.
+
+One. When were we last penetration tested by an independent firm? What was in scope? Were the critical and high findings fixed, and were the fixes retested?
+
+Two. Do we run vulnerability scans regularly, and who acts on the results?
+
+Three. For our next test, what should be in scope? At minimum, consider an external test, an internal test from an ordinary employee's account, and a social engineering component focused on payments and the help desk. If you have a customer-facing application, include it.
+
+Four. Are our scope and rules of engagement in writing, signed by someone with authority, and do we have permission from the providers who host any in-scope systems?
+
+Five. Do we want to test detection as well as prevention? If we have a monitoring service, should we run a purple team exercise to check what it actually catches?
+
+Six. Do we have a vulnerability disclosure policy, and does whoever reads our public inboxes know what to do with a researcher's report?
+
+Seven. How are we thinking about AI-driven continuous testing alongside human testing?
+
+And one more, which requires some courage. When the report arrives, read the executive summary and the attack narrative yourself. Then ask your team for a remediation plan with owners and dates, and review progress in your quarterly security meeting. The value of a pen test is entirely in what you do afterward.
+
+* * *
+
+Part Sixteen. Lecture in Review.
+
+Let me gather this lecture into five big ideas.
+
+First, the only difference between a penetration tester and a criminal is authorization. Clear, written scope and rules of engagement, signed by someone with the authority to sign them, come before anything else.
+
+Second, know what you're buying. A vulnerability scan is broad and shallow; a penetration test demonstrates what an attacker could actually achieve; a red team tests whether you'd notice and respond.
+
+Third, the most valuable part of a pen test report is the attack narrative, which shows how small, ordinary weaknesses, a default password, an over-privileged account, a flat network, chain together into complete compromise.
+
+Fourth, the value of testing lies entirely in remediation. Assign owners and deadlines, fix root causes, and retest.
+
+And fifth, testing is becoming continuous and partly automated, as AI-driven tools spread, but human testers remain essential for creativity, business logic, and social engineering. Attackers now use similar tools, which makes testing yourself first more important than ever.
+
+If you do one thing this week, find out when you were last tested by an independent firm, what was in scope, and whether the critical findings were fixed and retested.
+
+* * *
+
+Part Seventeen. Words to Know.
+
+Let's review today's vocabulary.
+
+Penetration testing, or pen test. An authorized, simulated attack by ethical hackers to find and demonstrate weaknesses before criminals do.
+
+Vulnerability scan. An automated sweep for known weaknesses. Broad but shallow.
+
+Vulnerability assessment. A review that identifies and ranks weaknesses without exploiting them.
+
+Vulnerability management. The ongoing cycle of finding, prioritizing, fixing, and verifying fixes for weaknesses.
+
+Black box, white box, and gray box testing. Testing with no inside knowledge, full inside knowledge, or partial knowledge.
+
+Scope. The written boundaries of what testers may and may not touch.
+
+Rules of engagement. The agreed conditions of a test: timing, methods, contacts, and stop conditions.
+
+Reconnaissance, or recon. The information-gathering phase of an attack or test. Open-source intelligence, or OSINT, is information gathered from public sources.
+
+Exploitation. Actually using a vulnerability to gain access.
+
+Post-exploitation. What happens after initial access: escalating privileges, moving laterally, and reaching the crown jewels.
+
+Remediation. Fixing the weaknesses a test revealed.
+
+MITRE ATT&CK. A public encyclopedia of real attacker tactics and techniques, used by testers and defenders alike.
+
+Red team. Testers who emulate a real adversary to test detection and response.
+
+Blue team. The defenders.
+
+Purple team. Red and blue teams working together in real time to improve detection.
+
+Honeypot. A decoy system or file that lures attackers so defenders can detect them.
+
+Sandbox. An isolated environment for safely running suspicious files or code.
+
+Bug bounty. A program that pays outside researchers for responsibly reporting vulnerabilities.
+
+Responsible disclosure, also called coordinated vulnerability disclosure. Reporting a vulnerability privately and giving the vendor time to fix it before going public.
+
+Vulnerability disclosure policy. A public statement explaining how researchers can report security problems to you, and what you promise in return.
+
+We've now covered the full arc of traditional cybersecurity, from foundations to defense to testing. Starting next time, we turn to the era we're living in right now: artificial intelligence. In Lecture Eleven, we'll examine AI as a weapon and as a target. How attackers use AI today, from flawless phishing and deepfakes to AI agents that carry out multi-stage attacks on their own, and how AI systems themselves can be hacked, through prompt injection, data poisoning, and poisoned supply chains. We'll look closely at the first documented large-scale cyberattack carried out largely by AI.
+
+Thank you for listening. I'll see you in Lecture Eleven.

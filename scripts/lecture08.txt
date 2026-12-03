@@ -1,0 +1,325 @@
+Lecture Eight. Nation-States, Supply Chains, and the Cloud.
+
+Welcome back. So far in this course, most of the attackers we've met have been criminals, motivated by money and behaving, in a grim way, like rational businesses. Today we meet a different kind of adversary: governments. Intelligence services and militaries with large budgets, deep patience, and objectives that go far beyond a ransom payment.
+
+You might reasonably ask why the chief executive of a small or medium-sized business should care about nation-state hacking. It's a fair question, and I'll answer it directly in this lecture. The short version is that nation-states increasingly reach their targets through the companies that serve them, the suppliers, the software makers, the IT providers, and the cloud services. That's called the supply chain, and you're part of someone's supply chain, and someone else is part of yours. We'll also talk about the cloud, where most businesses now keep their most important data, and why moving to the cloud changes your security responsibilities rather than eliminating them.
+
+Let's start with a half-second delay.
+
+* * *
+
+Part One. Half a Second.
+
+In March of twenty twenty-four, a software engineer at Microsoft named Andres Freund was doing something unglamorous. He was running performance tests on a database system, on his own time, using a test version of a popular Linux operating system. And he noticed something odd. Logging into the test machine remotely, using a standard secure login tool called SSH, was taking about half a second longer than it should. The login process was also using more processing power than it should.
+
+Half a second. Most people would never notice. Most people who noticed would shrug. Freund didn't shrug. He dug in. He traced the slowdown to a small, widely used compression library called XZ Utils, a piece of free, open-source software used to shrink files, which is included in many Linux systems. And there, buried in the library, hidden in files that looked like test data, he found a backdoor. A carefully engineered, obfuscated piece of code that, under the right conditions, would allow someone holding a specific secret key to remotely run commands on any affected computer through that secure login service, without logging in at all.
+
+Linux runs a large share of the world's servers. Had this backdoor made it into the stable, widely deployed versions of major Linux distributions, which it was weeks or months away from doing, whoever created it could have had a skeleton key to a vast number of servers around the world.
+
+The most chilling part of the story is how the backdoor got there. It wasn't a hack in the usual sense. XZ Utils was maintained essentially by one volunteer, who, by his own account, was dealing with burnout and personal challenges. Starting around two thousand twenty-one, a contributor using the name Jia Tan began submitting helpful improvements. Over many months, Jia Tan became a trusted contributor. Meanwhile, other accounts, which now appear to have been sock puppets, posted messages pressuring the exhausted maintainer to hand over more responsibility, complaining about slow progress. Eventually, Jia Tan became a co-maintainer, with the authority to publish new versions. And after more than two years of patient trust-building, Jia Tan inserted the backdoor.
+
+Nobody knows for certain who Jia Tan really was. The patience, sophistication, and resources involved led many security experts to suspect a state intelligence service. And the operation was caught only because one engineer was curious about half a second.
+
+This is the world of nation-state cyber operations: patient, resourceful, and willing to compromise the foundations that everyone else builds on.
+
+* * *
+
+Part Two. Advanced Persistent Threats.
+
+The security industry has a term for skilled, well-resourced attackers who break in quietly and stay for a long time: advanced persistent threat, abbreviated APT. Advanced, because they have sophisticated tools and skills, sometimes including zero-day exploits. Persistent, because they're patient and determined; if one approach fails, they try another, and once inside, they aim to remain undetected for months or years. And threat, because they're organized and directed, usually by or on behalf of a government.
+
+The term is sometimes also applied to the most sophisticated criminal groups, but it's most strongly associated with nation-state actors, hacking groups that work for, or on behalf of, a government.
+
+Security companies track these groups and give them names, which can be confusing because each company uses its own naming system. You'll hear numbered names, like APT twenty-nine. You'll hear animal-themed names, like Fancy Bear and Cozy Bear for Russian groups, or Panda for Chinese groups. And Microsoft uses a weather-themed system, which you'll see a lot in the news: groups linked to China are named Typhoon, Russia is Blizzard, Iran is Sandstorm, and North Korea is Sleet. So when you hear "Volt Typhoon," you can immediately infer the group is assessed to be Chinese.
+
+What do nation-states want? Broadly, five things.
+
+Espionage: stealing secrets for intelligence purposes, from government plans to diplomatic communications to the personal information of officials.
+
+Intellectual property: stealing designs, research, manufacturing processes, and business strategy to benefit their own industries. Chinese state-linked groups in particular have been accused for many years of large-scale theft of Western intellectual property.
+
+Pre-positioning: quietly gaining access to critical systems, like power grids, water utilities, pipelines, and telecommunications, so they could be disrupted in a future conflict. We'll see a major example shortly.
+
+Disruption and sabotage: actually damaging systems, as with Stuxnet and NotPetya.
+
+And revenue: North Korea stands out here, stealing billions of dollars, largely in cryptocurrency, to fund the regime, and placing operatives in remote jobs at Western companies, as we discussed last lecture.
+
+One more term: attribution, which means determining who's behind an attack. Attribution is notoriously hard. Attackers use stolen infrastructure, route their activity through other countries, borrow each other's tools, and sometimes deliberately plant false clues. When governments publicly attribute an attack to another country, it's usually based on a combination of technical evidence and intelligence they can't fully disclose. As a business leader, you'll rarely need to know who attacked you to respond effectively. But you should treat confident, instant attributions in early news coverage with some skepticism.
+
+* * *
+
+Part Three. Stuxnet: Code That Broke Machines.
+
+Let's look at the operation that announced the arrival of cyberweapons.
+
+In twenty ten, a small antivirus company in Belarus was asked to look at computers in Iran that kept rebooting. What researchers around the world eventually uncovered was the most sophisticated piece of malware ever seen at that time. It was named Stuxnet.
+
+Stuxnet was designed for one target: the uranium enrichment facility at Natanz in Iran, where thousands of centrifuges spun at enormous speeds to enrich uranium. Those centrifuges were controlled by specialized industrial computers called programmable logic controllers, or PLCs, made by the German company Siemens. Stuxnet searched for a very specific configuration of these controllers. On any other system, it did essentially nothing. When it found the right one, it subtly changed the speed of the centrifuges, speeding them up and slowing them down in ways that caused physical stress and damage over time. And, remarkably, while it did this, it replayed recordings of normal sensor readings to the operators' screens, so everything looked fine. Iran's engineers saw centrifuges failing at unusual rates and couldn't understand why.
+
+Stuxnet used several zero-day vulnerabilities, an extraordinary number for a single piece of malware, given how valuable zero-days are. It spread via USB drives, which mattered because the Natanz facility was air-gapped, meaning not connected to the internet. Someone, knowingly or not, carried it in. Eventually, it escaped beyond Natanz and spread to computers around the world, which is how it was discovered.
+
+No government has officially claimed Stuxnet. But extensive reporting, including books based on interviews with officials, has attributed it to a joint operation by the United States and Israel.
+
+Stuxnet taught the world three lessons that matter to us. First, cyberattacks can cause physical destruction. Second, air gaps, disconnecting a system from the internet, help but aren't absolute; USB drives, laptops, maintenance contractors, and supply chains can all bridge them. And third, Stuxnet was an integrity attack. It didn't steal anything or lock anything up. It changed what machines did while lying to the humans watching them. As we said in Lecture One, integrity attacks may be the scariest of all.
+
+* * *
+
+Part Four. When Computers Run the Physical World.
+
+Stuxnet introduces a category of technology that's often overlooked in security discussions: operational technology, abbreviated OT. Operational technology means the computers that run physical processes: factory production lines, building heating and cooling systems, water treatment, electrical grids, pipelines, medical devices, warehouse robotics. You'll also hear the term industrial control systems, or ICS, for the specialized equipment that controls industrial processes.
+
+Operational technology has very different priorities from office IT. In the office, confidentiality often comes first. On a factory floor or in a water plant, availability and safety come first: the process must keep running, and it must not hurt anyone. That leads to some challenging security realities. Equipment often runs for decades. Updating it may require shutting down production, which is expensive, so it often isn't updated. Some of it runs operating systems that went end of life many years ago. And it was frequently designed on the assumption that it would never be connected to anything outside the plant, an assumption that has quietly become false as companies connect equipment to networks for remote monitoring and efficiency.
+
+Nation-states have targeted operational technology repeatedly. In December of twenty fifteen, a Russian military intelligence group known as Sandworm caused a power outage affecting hundreds of thousands of people in western Ukraine, the first confirmed cyberattack to take down a power grid. They did it again in twenty sixteen with more sophisticated, automated malware. These attacks were widely seen as demonstrations of capability, a warning of what could be done elsewhere.
+
+Why should a small or medium-sized business care? If you're a manufacturer, a food processor, a distributor with automated warehouses, or anyone with equipment on a floor that's controlled by computers, you have operational technology. And remember Colonial Pipeline: the ransomware hit only office systems, but the company shut down operations because it couldn't be sure the infection hadn't spread and couldn't run the business without its office systems. The lesson is the one from Lecture Two: segmentation. Your operational technology should be on its own network, separated from office systems and the internet, with tightly controlled, monitored connections, and remote access for equipment vendors should be limited, protected with strong authentication, and turned off when not in use.
+
+* * *
+
+Part Five. SolarWinds: Poison in the Update.
+
+Now let's look at the attack that made supply chain risk a boardroom topic around the world.
+
+In December of twenty twenty, the security firm FireEye, one of the most respected incident response companies in the world, announced that it had itself been breached, and that its own tools for simulating attacks had been stolen. In investigating its breach, FireEye traced the intrusion to a surprising source: a routine software update for a network monitoring product called Orion, made by a Texas company called SolarWinds. Orion was widely used by large companies and government agencies to monitor their networks. It ran with high privileges, because monitoring requires broad visibility.
+
+Here's what had happened. Attackers had broken into SolarWinds' own systems and inserted malicious code into the process that built the Orion software. The resulting updates, released between March and June of twenty twenty, carried a backdoor. And they were properly digitally signed by SolarWinds, because the signing happened after the malicious code was inserted. Remember from Lecture Three: a digital signature proves who signed something, not that it's good. Customers installed the updates because they trusted the vendor and the signatures checked out.
+
+About eighteen thousand organizations installed the compromised updates. But the attackers were disciplined. The backdoor lay dormant for about two weeks after installation, then quietly reached out to the attackers' servers. From the thousands of infected organizations, the attackers selected a much smaller number, reportedly around a hundred, for deeper intrusion. They included several United States government departments, among them the Treasury, Commerce, and Homeland Security, as well as major technology and security companies. The attackers moved carefully, used each victim's own legitimate tools, and in some cases remained inside for many months.
+
+The United States government attributed the operation to Russia's foreign intelligence service, the SVR, the group often called APT twenty-nine or Cozy Bear.
+
+And how was it caught? Reportedly, in part, because a FireEye security staffer noticed that a new device had been registered for multi-factor authentication on an employee's account, and the employee confirmed it wasn't theirs. A single anomaly, noticed and investigated, unraveled one of the most sophisticated espionage operations in history. That's the value of monitoring identity events, which we discussed in Lecture Four, and the value of a culture where people follow up on small oddities.
+
+* * *
+
+Part Six. The Many Faces of Supply Chain Attacks.
+
+A supply chain attack, broadly, means compromising something you trust, a vendor, a product, a service provider, or a software component, in order to reach you, or to reach many victims at once. It's attractive to attackers for the same reason Kaseya was attractive to ransomware gangs: compromise one supplier, and you potentially reach all of its customers. Verizon's twenty twenty-six data found that nearly half of breaches involved a third party in some way.
+
+Let me sketch the main varieties, because each requires a slightly different kind of vigilance.
+
+Poisoned software updates, as with SolarWinds, and NotPetya, which spread through a Ukrainian accounting program's update mechanism. In twenty twenty-three, a business phone software company called 3CX had its desktop application compromised by North Korean attackers, and the investigation found something remarkable: 3CX itself had been compromised through another poisoned software product that one of its employees had installed. A supply chain attack that came through a supply chain attack.
+
+Compromised open-source components, as with XZ Utils. Attackers also publish malicious packages to the public repositories that developers use to download building blocks, often with names nearly identical to popular legitimate packages, typosquatting for programmers, hoping developers will install the wrong one by mistake. And they sometimes take over legitimate packages by stealing a maintainer's credentials.
+
+Managed service providers, as with Kaseya. An IT provider with administrator access to many clients is a supply chain all by itself.
+
+Software-as-a-service integrations. This is a newer and fast-growing category. Modern businesses connect their cloud applications to each other, granting tokens, like the OAuth tokens we discussed in Lecture Four, that let one service access data in another. If an attacker compromises one widely used integration, they can use its tokens to pull data from the systems of many customers, with no password and no MFA prompt. In twenty twenty-five, for example, attackers stole tokens associated with a popular sales chat integration and used them to extract data from the customer relationship management systems of hundreds of organizations.
+
+And hardware: compromised components, firmware, or devices. This category is harder for a business your size to evaluate, but it's one reason governments have restricted the use of equipment from certain foreign vendors in sensitive networks.
+
+The common thread is trust. Every supplier you rely on is extending your attack surface. You can't eliminate that, because modern business runs on suppliers. But you can manage it, and we'll get practical about how in a few minutes.
+
+* * *
+
+Part Seven. Living Off the Land, and Volt Typhoon.
+
+Now let's talk about one of the most concerning campaigns of the current era, and a technique that defines how sophisticated attackers operate today.
+
+Traditionally, attackers brought their own tools: malware that defenders could identify and block. Increasingly, sophisticated attackers do something else. They use the tools already present on the victim's systems: the administrative utilities built into Windows, the scripting tools IT staff use every day, the remote management software already installed. This is called living off the land. When attackers live off the land, their activity looks very much like ordinary IT administration. There's no malware file to detect. You may also hear the term LOLBins, short for living-off-the-land binaries, meaning the built-in programs that attackers abuse.
+
+In twenty twenty-three and twenty twenty-four, the United States government and its allies published a series of warnings about a Chinese state-sponsored group called Volt Typhoon. According to CISA, the NSA, the FBI, and partner agencies, Volt Typhoon had gained access to the networks of critical infrastructure organizations in the United States, including communications, energy, water, and transportation, and in some cases had maintained that access for years. What made this especially alarming was the assessed purpose. The agencies said the group didn't appear to be primarily stealing information. Instead, it appeared to be pre-positioning, establishing access that could be used to disrupt or destroy critical services in the event of a future crisis or conflict, for example, one involving Taiwan.
+
+Volt Typhoon relied heavily on living off the land, which made it extremely hard to detect. And to hide where its activity was coming from, it routed its traffic through hundreds of hijacked small office and home office routers, many of them end-of-life devices that no longer received security updates. In early twenty twenty-four, the FBI conducted a court-authorized operation to remove the malware from many of those routers.
+
+Stop and think about that detail. The routers Volt Typhoon hijacked belonged to small businesses and individuals. Old, unpatched devices in ordinary offices became the infrastructure for a nation-state operation targeting critical infrastructure. That's one very direct answer to the question of why nation-state threats matter to small businesses. Your old equipment can become someone else's weapon.
+
+Around the same time, a related Chinese group called Salt Typhoon was found to have penetrated major telecommunications companies in the United States and many other countries, reportedly accessing call records, and in some cases the systems used for court-authorized wiretaps. United States officials described it as one of the most significant espionage campaigns in the country's history, and warned that it was continuing to expand to telecommunications providers and other organizations in dozens of countries.
+
+* * *
+
+Part Eight. Why Nation-States Care About Your Business.
+
+Let me pull together the direct answer to the question I posed at the start of this lecture.
+
+First, you may be a stepping stone. If you supply products or services to a large company, a government agency, a defense contractor, a utility, or a hospital system, you may have network connections, accounts, shared data, or trusted email relationships with them. Breaking into you may be the easiest route to them. This is exactly what happened to Target through its heating contractor, and it's how sophisticated attackers think.
+
+Second, your equipment may be infrastructure. As Volt Typhoon showed, old routers, cameras, and servers at small businesses get hijacked and used to disguise the origins of attacks on others.
+
+Third, you may hold valuable intellectual property. Small and medium-sized companies are often the most innovative in their industries, in advanced manufacturing, biotechnology, aerospace components, agricultural technology, materials science, and software. If you hold designs, formulas, or processes that matter to a strategic industry, a foreign intelligence service may be interested, regardless of your size.
+
+Fourth, you may be required to defend against them. If you do business with the United States Department of Defense, you're part of what's called the defense industrial base, and you're subject to a certification program called CMMC, the Cybersecurity Maturity Model Certification, which requires contractors handling certain kinds of sensitive information to meet specific security standards, verified by assessment. Similar requirements are spreading to other federal contracts. We'll touch on compliance in the next lecture.
+
+And fifth, you may be collateral damage. NotPetya was aimed at Ukraine and hit Maersk and Merck. When nation-states use destructive tools, they don't always control where they spread.
+
+The good news is that the fundamentals still apply. Multi-factor authentication, patching, replacing end-of-life equipment, segmentation, least privilege, logging, and monitoring all make nation-state operations harder, and they make it more likely that you'll notice something, like the extra MFA device at FireEye, or the half-second delay in XZ Utils. You won't stop the world's best intelligence services if they truly want you. But you can make sure you're not the easy path, and you can raise the odds of detection.
+
+* * *
+
+Part Nine. The Cloud: Someone Else's Computer.
+
+Let's shift to a topic that touches every business: the cloud.
+
+Cloud computing means renting computing power, storage, and software from a provider over the internet, instead of owning and running it yourself. There's a joke in the security world that "the cloud is just someone else's computer." It's simplistic, but it captures something important: your data is still on a computer somewhere, and someone has to secure it.
+
+The cloud comes in a few flavors. Infrastructure as a service means renting raw computing and storage from providers like Amazon Web Services, Microsoft Azure, or Google Cloud, on which your team or vendor builds systems. Platform as a service provides more of the building blocks pre-assembled. And software as a service, abbreviated SaaS, means using complete applications through a web browser, run entirely by the vendor: your email, file sharing, accounting, customer relationship management, payroll, and project management. Most small and medium-sized businesses today are heavily dependent on software as a service, often using dozens of applications.
+
+Is the cloud more secure than running your own servers? For most small and medium-sized businesses, the honest answer is that the major cloud providers secure their infrastructure far better than you could secure a server closet, with physical security, redundant power, constant patching, and huge security teams. Moving to reputable cloud services is, for most smaller businesses, a security upgrade.
+
+But, and this is crucial, it's not a transfer of all responsibility. Every major cloud provider operates under what's called the shared responsibility model. The provider is responsible for security of the cloud: the physical data centers, the hardware, the core infrastructure, and the underlying software. You are responsible for security in the cloud: who has accounts, how they authenticate, what permissions they have, how your storage and services are configured, what data you put there, and how you monitor it. The exact line varies by type of service. With software as a service, the provider handles more. With infrastructure as a service, you handle more. But there's always a part that's yours.
+
+And the part that's yours is where most cloud breaches happen. Industry research consistently finds that the overwhelming majority of cloud security failures are the customer's misconfiguration or compromised accounts, not failures of the provider's infrastructure.
+
+* * *
+
+Part Ten. What Goes Wrong in the Cloud.
+
+Let me give you the most common cloud failure patterns, so you can ask about them.
+
+First, misconfiguration. A storage location set to public, so anyone on the internet can read it. Many of the largest data exposures in history happened exactly this way: millions of records sitting in cloud storage with no password, found by researchers or criminals scanning for open storage. Or a database exposed to the internet with weak or no authentication. Or overly broad permissions that let any user, or any application, access everything.
+
+In twenty nineteen, a former employee of a cloud provider exploited a misconfigured firewall in the cloud environment of the bank Capital One to obtain credentials and access data on more than a hundred million credit card applicants and customers. The cloud provider's infrastructure wasn't the problem; the configuration of Capital One's own environment was. Regulators fined the bank eighty million dollars.
+
+Second, compromised accounts. As we discussed in Lecture Four, cloud services are accessed by logging in, so stolen credentials without multi-factor authentication give attackers direct access. The Snowflake incidents of twenty twenty-four were exactly this: no breach of the provider, just customers' accounts accessed with stolen passwords and no second factor.
+
+Third, sprawl. Software as a service is so easy to adopt that departments and individuals sign up for tools without IT knowing, using company data. This is sometimes called shadow IT, and with AI tools, which we'll discuss in Lecture Eleven, it's become shadow AI. Each unknown service is data you're not protecting and access you can't revoke when someone leaves.
+
+Fourth, over-connected integrations, as we discussed in the supply chain section: applications granted broad, permanent access to each other, which become attack paths.
+
+And fifth, to be fair to customers, provider failures do happen too. In twenty twenty-three, a Chinese state-linked group called Storm-zero-five-five-eight obtained a Microsoft cryptographic signing key and used it to forge authentication tokens, giving it access to the email accounts of senior United States officials, including a cabinet secretary. A federal review board later issued a scathing report describing a cascade of security failures at Microsoft. The lesson isn't to avoid the cloud. It's that you should choose providers with strong security track records, enable the security features they offer, keep logs, and plan for the possibility that even a major provider has a bad day.
+
+The practical cloud checklist for a business your size is short. Enforce multi-factor authentication on every cloud account, especially administrators. Turn on the security features and logging your providers offer, many of which are included but not enabled by default. Review sharing settings, so that documents and storage aren't public unless they're meant to be. Know what software-as-a-service applications your company uses, and what data each holds. Review and prune the connections between applications. And for your most critical providers, understand what happens if they go down, which brings us to managing third-party risk.
+
+* * *
+
+Part Eleven. Managing Third-Party Risk Without Drowning.
+
+Third-party risk, sometimes called vendor risk, is the security risk your suppliers and service providers bring into your business. Large enterprises have entire teams that send hundred-question security questionnaires to every vendor. You don't have that capacity, and you don't need it. Here's a proportionate approach for a business your size.
+
+Step one: make a list. Write down your significant vendors and service providers, especially anyone who has access to your systems, holds your data, or would stop your business if they went down. For most small and medium-sized businesses, that list includes your IT provider, your email and file-sharing provider, your accounting and payroll providers, your banks, your payment processor, your key software applications, and any vendor with remote access to your equipment.
+
+Step two: sort them by risk. A vendor with administrator access to your network, like your IT provider, or one that holds your most sensitive data, like your payroll provider, is high risk. Your office coffee delivery service is not. Focus your energy on the top tier.
+
+Step three: ask the right questions of your top tier. Not a hundred questions; a handful of good ones. Do you require multi-factor authentication for your own staff, especially for any access to our systems or data? How quickly do you patch? How do you protect our data, and who on your side can access it? How quickly will you notify us if you have a security incident that affects us? Do you have an independent security audit? For many software-as-a-service providers, the answer to that last question is a report called a SOC two, an independent auditor's assessment of the provider's security controls. You can ask for it, and even if you don't read every page, its existence and the auditor's conclusions tell you something.
+
+Step four: put it in the contract. Your agreements with critical vendors should specify how quickly they must notify you of a security incident, often within a few days at most, what security practices they commit to, what insurance they carry, and what happens to your data when the relationship ends.
+
+Step five: control their access. Vendors who need access to your systems should get only what they need, protected by multi-factor authentication, preferably turned on only when needed and logged. Remember the Target heating contractor.
+
+Step six: offboard vendors as carefully as employees. When a relationship ends, revoke their access, recover or confirm deletion of your data, and cancel the integrations.
+
+And step seven: think about concentration. If one provider handles your email, files, identity, and backups, an outage or compromise there could take everything down at once. That doesn't mean you shouldn't consolidate; consolidation often improves security. It means you should know where your single points of failure are and have a plan for them, especially a backup of critical data that's independent of your main provider.
+
+* * *
+
+Part Twelve. A Stepping Stone: A Scenario.
+
+Let me make the stepping-stone idea concrete with a scenario. It's a composite, but every element in it has happened in real incidents.
+
+Imagine a precision machining company with a hundred and sixty employees. It makes specialized components, and one of its customers is a large aerospace manufacturer that builds parts for military aircraft. The machining company exchanges technical drawings with the aerospace company through a shared file portal, and its engineers correspond daily with the aerospace company's engineers by email.
+
+A foreign intelligence service wants the aerospace company's designs. The aerospace company has a large, skilled security team, and direct attacks have failed. So the intelligence service looks at the aerospace company's suppliers, and finds the machining company.
+
+The machining company's internet-facing firewall is several years old and missed a critical update last spring. The attackers exploit it and get in quietly. They don't deploy ransomware. They don't steal money. They don't do anything noisy at all. They use the company's own administrative tools, living off the land. They find the email account of an engineer who works closely with the aerospace customer, and they read. For months.
+
+Then, one day, the aerospace company's engineer receives an email from the machining company's engineer. It's from his real account, in his usual style, replying in an existing email thread about a real part, attaching an updated drawing. The attachment, however, carries malware designed for the aerospace company's environment. Because it comes from a long-trusted supplier, in a real conversation, it gets opened.
+
+Meanwhile, back at the machining company, the attackers have also downloaded every drawing the aerospace company ever shared through the portal, which turns out to be a valuable haul in itself.
+
+Nobody at the machining company notices any of this. There's no ransom note, no outage, no obvious symptom. The intrusion is eventually discovered by the aerospace company's security team, who trace the malicious email back to the supplier, and call the machining company's chief executive to say: "We believe you've been compromised by a nation-state actor, and you've been used to attack us." That's a very bad phone call to receive. It may involve federal investigators. It may jeopardize the customer relationship, and with it, a large share of the company's revenue. And if the machining company had contractual obligations to protect the customer's technical data, there may be legal consequences.
+
+Now, what would have helped? An updated firewall, or one replaced before it fell behind. Multi-factor authentication on email. Endpoint detection that might have spotted administrative tools being used in unusual ways. Logs, kept long enough for investigators to reconstruct what happened. Segmentation so that compromising one system didn't expose the drawing archive. And, for a company in the defense supply chain, meeting the security requirements its contracts and the CMMC program require, which exist precisely because of scenarios like this one.
+
+The key insight is that the machining company's chief executive might have reasonably thought, "We're a small machine shop, nobody's after us." In a narrow sense, that was true. Nobody was after them. They were after their customer. And that turned out to be no protection at all.
+
+* * *
+
+Part Thirteen. Insiders, Revisited.
+
+Before we leave the topic of trust, let me return briefly to a threat we introduced in Lecture One, because it connects to both nation-states and supply chains: the insider threat.
+
+Some nation-state operations rely on insiders, people recruited, coerced, or planted inside target organizations. The North Korean remote IT workers we discussed in the last lecture are a form of planted insider. There have also been many prosecutions of employees who stole trade secrets from their employers, sometimes on behalf of foreign companies or governments, typically by downloading large amounts of data before leaving for a new job.
+
+But for most businesses, the insider threat is less dramatic and more common. A departing salesperson takes the customer list. An unhappy employee deletes files on their way out. A well-meaning employee uploads confidential documents to a personal cloud account, or to a public AI tool, to work on them from home. An administrator with broad access makes a careless change that exposes data.
+
+The defenses are mostly ones you've already heard. Least privilege, so that no one has access to far more than they need. Prompt removal of access when people leave. Logging and monitoring that can spot unusual activity, like an employee downloading thousands of files in their last week. Clear policies about what can be taken, shared, or uploaded where. And, as a human matter, a workplace where people who see something concerning feel safe reporting it.
+
+There's a balance to strike here. You don't want a culture of suspicion, where every employee is treated as a potential spy. The vast majority of your people are trustworthy. Good insider controls are like good financial controls: they protect honest people as much as they deter dishonest ones, because they make it easy to show that nothing went wrong.
+
+* * *
+
+Part Fourteen. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture: in a connected economy, your security depends on others, and others' security depends on you. Nation-states exploit that interdependence, and so do criminals. You manage it through visibility, proportionate scrutiny of your most important suppliers, strong controls on their access, and fundamentals that make you a hard target and a fast detector.
+
+Here are your questions.
+
+One. Are we part of a sensitive supply chain? Do we serve defense, government, critical infrastructure, health care, or large enterprises whose attackers might come through us? If so, what security requirements do our contracts impose, and are we meeting them?
+
+Two. Do we hold intellectual property that a competitor or foreign state would value? Where is it, and who can access it?
+
+Three. Do we have operational technology, any computers controlling physical equipment? Is it segmented from office systems, and how is vendor remote access to it controlled?
+
+Four. Do we have end-of-life routers, firewalls, or other internet-facing equipment that could be hijacked? What's the replacement plan?
+
+Five. Do we have a list of our critical vendors, sorted by risk? Have we asked our top-tier vendors the key security questions, and are notification and security commitments in their contracts?
+
+Six. For each major cloud service, are multi-factor authentication, logging, and the provider's security features turned on? Who reviews sharing settings and app integrations?
+
+Seven. What software-as-a-service applications does our company actually use, including ones departments signed up for on their own?
+
+Eight. If our most important cloud provider were unavailable or compromised for a week, what would we do? Do we have an independent copy of our critical data?
+
+* * *
+
+Part Fifteen. Lecture in Review.
+
+Let me pull this lecture together into five big ideas.
+
+First, nation-states are patient, well-resourced, and increasingly reach their targets through the companies that serve them. You can be a stepping stone, a source of intellectual property, or collateral damage, regardless of your size.
+
+Second, supply chain attacks exploit trust: poisoned updates, compromised open-source components, IT providers, and software integrations. Nearly half of breaches now involve a third party.
+
+Third, sophisticated attackers live off the land, using your own tools so they blend in, and they hijack old, unpatched equipment at small businesses to disguise their operations. Your end-of-life router can become someone else's weapon.
+
+Fourth, the cloud is usually more secure than running your own servers, but under the shared responsibility model, your accounts, configurations, and data are still yours to protect, and that's where most cloud breaches happen.
+
+And fifth, third-party risk can be managed proportionately: list your vendors, focus on the critical few, ask a handful of good questions, put commitments in contracts, and control and remove their access carefully.
+
+If you do one thing this week, list your ten most critical vendors and mark which ones have access to your systems or hold your most sensitive data. That list is where vendor risk management begins.
+
+* * *
+
+Part Sixteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Advanced persistent threat, or APT. A skilled, well-funded group, often state-backed, that breaks in quietly and stays for a long time.
+
+Nation-state actor. A hacking group working for, or on behalf of, a government.
+
+Espionage. Stealing secrets for intelligence purposes.
+
+Attribution. Determining who's behind an attack. Notoriously difficult.
+
+Operational technology, or OT, and industrial control systems, or ICS. Computers that run physical processes, from factories to power grids.
+
+Critical infrastructure. Systems so vital that their failure would harm national security, the economy, or public safety.
+
+Supply chain attack. Compromising a trusted vendor, product, or component to reach its customers.
+
+Living off the land. Attackers using a victim's own built-in tools so their activity blends in. The abused built-in programs are sometimes called LOLBins.
+
+Pre-positioning. Gaining hidden access to systems in order to disrupt them in a future conflict.
+
+Cloud computing. Renting computing, storage, and software from a provider over the internet.
+
+Software as a service, or SaaS. Applications used through a browser and run entirely by a vendor.
+
+Shared responsibility model. The rule that the cloud provider secures the infrastructure, and the customer secures their own accounts, data, and configuration.
+
+Shadow IT. Technology adopted by employees or departments without IT's knowledge.
+
+Third-party risk, or vendor risk. The security risk your suppliers and service providers bring into your business.
+
+Managed service provider, or MSP. An outside company that runs IT for a business.
+
+SOC two. An independent auditor's report on a service provider's security controls.
+
+CMMC, the Cybersecurity Maturity Model Certification. The security standard required of many United States defense contractors.
+
+Over the past five lectures, we've built up a detailed picture of how attacks work: through software flaws, malware, people, and trusted partners. Next time, we turn decisively to defense. We'll talk about how to run a security program as a chief executive: the frameworks that organize the work, the layered controls that matter most, zero trust, backups that actually survive ransomware, incident response plans, the outsourced services that let a small company have a security operations center, cyber insurance, compliance, and how to decide what to spend. If you take only one lecture's advice to your next leadership meeting, it should probably be Lecture Nine.
+
+Thank you for listening. I'll see you in Lecture Nine.

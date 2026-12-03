@@ -1,0 +1,365 @@
+Lecture Nine. Defense in Depth: Running a Security Program as a Chief Executive.
+
+Welcome back. For eight lectures, we've studied how attacks work: through the network, through cryptographic and identity weaknesses, through software flaws, malware, people, and trusted partners. If you've been listening carefully, you might be feeling a little overwhelmed. There are so many ways in. How can a company without a dedicated security team possibly cover all of them?
+
+Today's lecture is the answer. It's the most practical lecture in this course, and if you only take one lecture's worth of advice to your next leadership meeting, take this one. We're going to talk about how to run a security program: the frameworks that organize the work, the layered defenses that matter most, the modern idea called zero trust, backups that actually survive ransomware, how to detect attacks when you don't have your own security team, how to plan for incidents, how cyber insurance works, how compliance fits in, how to staff and budget all of this, and what to measure.
+
+Let me start with a tale of two companies.
+
+* * *
+
+Part One. Same Night, Different Mornings.
+
+This story is a composite, but every detail is drawn from real incidents.
+
+Two companies in the same city. Both are family-owned distributors with about two hundred employees and similar revenue. Both use the same kind of remote access system. And one Saturday night, the same ransomware affiliate gets into both, using the same stolen credentials technique and the same vulnerability.
+
+At the first company, the attackers spend the night moving through the network. At three in the morning, they try to use administrator credentials to log into the backup server. The company's endpoint detection software flags the unusual behavior: an administrator account, logging in from a strange machine, at an unusual hour, trying to delete backup copies. An analyst at the company's outsourced monitoring service sees the alert within minutes, recognizes the pattern, and uses the software to isolate the affected computers from the network. The analyst calls the company's IT lead, who's listed as the emergency contact. The IT lead calls the chief executive, and they activate the incident response plan they'd rehearsed six months earlier in a two-hour tabletop exercise. By Monday morning, a handful of machines have been rebuilt, the stolen credentials have been reset, the vulnerability has been patched, and the business is running normally. The incident cost them a weekend and some outside expert fees, which their cyber insurance mostly covered.
+
+At the second company, nobody is watching. The attackers spend Saturday night and all of Sunday inside. They find the backup server, which is connected to the same network and uses the same administrator password, and they wipe it. They copy two hundred gigabytes of customer and employee data. At four in the morning on Monday, they launch the ransomware. Staff arrive to find every computer displaying a ransom note. The company has no incident response plan and no one to call. It takes a day to find an incident response firm with availability. It takes three days to discover the backups are gone. The ransom demand is one point two million dollars. Their cyber insurance application, it turns out, had said they used multi-factor authentication on remote access, which was only partly true, and the insurer is now raising questions about coverage. Operations are crippled for three weeks. Some customers leave for good. Eighteen months later, the company is sold at a steep discount.
+
+Same attackers. Same night. Same initial break-in. The difference wasn't luck, and it wasn't money, exactly. The first company didn't spend dramatically more than the second. The difference was a program: a handful of the right controls, someone watching, protected backups, a plan, and a rehearsal. That's what this lecture is about.
+
+* * *
+
+Part Two. Security Is a Business Risk with an Owner.
+
+Let's start at the top. The first job of a security program is governance: deciding who owns security, how decisions get made, and how the business knows whether it's working.
+
+For a company your size, here's the fundamental principle. Security is a business risk, like financial risk, legal risk, or operational risk. It needs an executive owner. Your IT provider or IT manager is responsible for running much of the technical work. But they can't decide how much risk the business is willing to accept, how much to spend, or which disruptions to operations are acceptable in exchange for better security. Those are business decisions. And ultimately, if something goes badly wrong, customers, regulators, and courts will look at the leadership, not at the IT contractor.
+
+So, someone on your leadership team should own cybersecurity. In many small and medium-sized businesses, that's the chief executive, the chief financial officer, or the chief operating officer. That person should get a regular report, at least quarterly, on the state of security. Security should appear on the agenda of leadership meetings, and of board meetings, if you have a board. And there should be a written, short, plain-language policy that says what the company's security expectations are.
+
+Larger companies have a dedicated executive for this, called the chief information security officer, or CISO. You probably can't justify a full-time one. But you can rent part of one. A virtual CISO, or vCISO, is an experienced security leader who works for you part-time, often a few days a month, through a consulting firm. A good virtual CISO can build your program, translate technical findings into business terms, advise your leadership, and keep your IT provider accountable. For many companies in the range of fifty to five hundred employees, it's one of the highest-value investments available.
+
+* * *
+
+Part Three. Frameworks: Organizing the Work.
+
+You don't need to invent a security program from scratch. Smart people have built frameworks, structured ways to organize security work, and two of them are especially useful for businesses your size.
+
+The first is the NIST Cybersecurity Framework, usually called the CSF. It was created by the United States National Institute of Standards and Technology, originally for critical infrastructure, but it's now used by organizations of every size around the world. Its current version, two point oh, released in twenty twenty-four, organizes all of security into six functions. I'd encourage you to memorize them, because they give you a vocabulary for discussing your whole program.
+
+Govern: establishing the strategy, roles, policies, and oversight for managing cybersecurity risk. That's what we just discussed.
+
+Identify: understanding what you have and what your risks are. Your inventory of devices, software, data, and vendors, and your assessment of what matters most. Your crown jewels and threat model from Lecture One.
+
+Protect: putting safeguards in place. Multi-factor authentication, patching, encryption, least privilege, training, backups, segmentation.
+
+Detect: finding attacks when they happen. Logging, monitoring, endpoint detection.
+
+Respond: taking action when an incident is detected. Your incident response plan.
+
+And Recover: restoring operations and learning from what happened. Backups, business continuity, and improvement.
+
+Govern, Identify, Protect, Detect, Respond, Recover. A useful exercise is to ask, for each function, "How would we rate ourselves, on a scale of one to five?" Most small businesses find they've invested mainly in Protect, a little in Identify, and very little in Detect, Respond, and Recover. The two companies in our opening story differed almost entirely in Detect, Respond, and Recover.
+
+The second framework is called the CIS Controls, published by a nonprofit called the Center for Internet Security. Where the NIST framework tells you what categories to cover, the CIS Controls are a prioritized, practical list of specific things to do. And helpfully, they're divided into implementation groups. The first group, which CIS describes as essential cyber hygiene, is a set of a few dozen safeguards designed specifically for smaller organizations with limited resources. If you want a concrete checklist to hand your IT provider, the first implementation group of the CIS Controls is an excellent starting point.
+
+* * *
+
+Part Four. Risk Management in Practice.
+
+We talked about risk management conceptually in Lecture One. Let's make it a practice.
+
+The simplest tool is a risk register: a list, usually a spreadsheet, of your major cybersecurity risks. For each risk, write a short description, like "ransomware disrupts operations," "vendor payment fraud," "customer data exposed through a cloud misconfiguration," or "key employee's email account taken over." Estimate how likely it is and how bad the impact would be, even roughly, as low, medium, or high. Note what controls you have in place. And record your decision: reduce, transfer, avoid, or accept.
+
+The register should be short, perhaps ten to twenty items, and reviewed by leadership a few times a year. Its value isn't precision. It's that it forces explicit decisions. "We are accepting the risk that our old manufacturing software can't be patched, because replacing it would cost four hundred thousand dollars, and we're mitigating it by isolating that system on its own network." That's a defensible, documented business decision. Compare that to discovering, after an incident, that nobody ever knew the risk existed.
+
+You'll also hear the term risk appetite: how much risk the organization is willing to accept in pursuit of its goals. A company handling medical records or defense information should have a low appetite for data exposure. A startup racing to launch a product might accept more operational risk. There's no universally right answer, but leadership should articulate one, because it guides hundreds of smaller decisions.
+
+* * *
+
+Part Five. Defense in Depth.
+
+The principle that should shape your whole program is one we introduced in Lecture One: defense in depth. Layer multiple, independent defenses so that when one fails, and one will fail, others catch the attack.
+
+Let me show you what that looks like by tracing a single common attack, a phishing email, through layered defenses.
+
+Layer one: email filtering blocks most phishing messages before they reach inboxes.
+
+Layer two: one gets through. Training and a culture of reporting mean many employees recognize it and click the report button, which lets IT pull the message from every inbox.
+
+Layer three: one employee clicks and enters their password on a fake page. Phishing-resistant multi-factor authentication means the stolen password is useless.
+
+Layer four: suppose the authentication was a weaker kind and the attacker gets in. Conditional access rules notice the login is from an unusual location and device and block it, or demand reauthentication.
+
+Layer five: suppose the attacker gets past that too and lands on a laptop. Endpoint detection and response notices suspicious behavior and isolates the machine.
+
+Layer six: suppose the attacker evades that. Least privilege and segmentation mean the compromised account can't reach much.
+
+Layer seven: suppose they escalate anyway. Monitoring by a security operations center spots administrator accounts behaving strangely.
+
+Layer eight: suppose they launch ransomware. Immutable backups mean you restore rather than pay.
+
+Each layer is imperfect. But for an attack to succeed, it has to beat all of them, and every layer it has to beat raises its cost and its chance of being noticed. That's how ordinary businesses defend against capable attackers. Not with one perfect wall, but with many imperfect ones.
+
+* * *
+
+Part Six. Zero Trust.
+
+You will hear the phrase "zero trust" constantly from vendors, often as a product feature. It's actually not a product. It's a design philosophy, and a good one, so let me explain what it really means.
+
+Recall the castle-and-moat model from Lecture Two. A hard perimeter, with everything inside trusted. Zero trust rejects that model. Its motto is "never trust, always verify." Every user, every device, and every request is verified before being granted access, regardless of whether it comes from inside or outside the network. Being on the office Wi-Fi, or connected through the VPN, earns you nothing by itself.
+
+Zero trust rests on three principles, which are worth knowing because they come up in vendor conversations and in government guidance.
+
+First, verify explicitly. Every access request is checked using all available signals: who the user is, how strongly they authenticated, whether their device is a known, company-managed, updated machine, where they're connecting from, and whether anything about the request is unusual.
+
+Second, use least privilege access. Grant only the access needed, only for as long as needed. Our old friend from Lecture Four.
+
+Third, assume breach. Design as though an attacker is already inside. Segment so that a compromise in one place can't spread. Encrypt internal traffic. Monitor everything.
+
+For a business your size, zero trust isn't a massive transformation project. It's a direction. Practically, it looks like this. Identity becomes the main control point: strong, phishing-resistant authentication through a central identity provider, as we discussed with single sign-on. Device health becomes part of the decision: access to sensitive applications is allowed only from company-managed devices that are updated and running endpoint protection. And access is granted to specific applications, rather than to the whole network. In practice, many companies are replacing traditional VPNs, which put a remote user onto the entire network, with zero trust network access, often abbreviated ZTNA, which connects a user only to the specific applications they're authorized to use. You may also hear the acronym SASE, pronounced "sassy," which stands for secure access service edge, a category of cloud services that bundles zero trust network access with other network security functions.
+
+You don't need to memorize the product categories. What you need to know is this: when a vendor says "zero trust," ask them which of those three principles their product actually helps with, and how. And when your IT provider designs remote access, the question to ask is, "If this remote user's account were compromised, what could the attacker reach?" The zero trust answer is: as little as possible.
+
+* * *
+
+Part Seven. Backups That Survive.
+
+Now let's spend real time on backups, because they're the single most important control for surviving ransomware, and they're the control most often found to have failed at the worst moment.
+
+A backup is a copy of your data kept so you can restore it if the original is lost, corrupted, or encrypted. Simple enough. But modern attackers target backups specifically, as we've seen, so a backup strategy has to be designed with an attacker in mind, not just a hardware failure.
+
+The classic guideline is called the three-two-one rule. Keep at least three copies of your important data, on at least two different types of storage, with at least one copy offsite. Modern versions add two more numbers, making it three-two-one-one-zero. The extra one means at least one copy should be offline or immutable. And the zero means zero errors when you test restoring.
+
+Let me explain those last two, because they're what separate surviving backups from doomed ones.
+
+Immutable means the backup cannot be changed or deleted, by anyone, including an administrator, for a set period of time, say thirty days. Many modern backup systems and cloud storage services offer this feature. Why does it matter? Because, in a ransomware attack, the attackers often have administrator credentials. If your backups can be deleted by an administrator, they can be deleted by the attackers. An immutable backup survives even when the attackers control everything else. Offline backups, physically disconnected copies, achieve the same goal in an older way.
+
+Equally important: the credentials to manage your backups should be separate from your normal administrator credentials, protected with strong multi-factor authentication. In our opening story, the second company's backup server used the same administrator password as everything else. That's a common and fatal mistake.
+
+And then there's testing. A backup you haven't restored from is a hope, not a plan. Many organizations discover during an incident that their backups were incomplete, corrupted, missing critical systems, or that restoring them takes far longer than anyone imagined. Test restores regularly, at least a few times a year, and at least once a year, test restoring a complete critical system, not just a single file, and time how long it takes.
+
+Two terms will help you have that conversation. Your recovery time objective, or RTO, is how quickly a system needs to be back up after a disruption. Your recovery point objective, or RPO, is how much data you can afford to lose, measured in time. If you back up once a night, your recovery point is up to a day of lost work. For each critical system, leadership should decide these numbers, and IT should confirm whether the current backups can meet them. Often, that conversation reveals a gap. For example, the business assumed the order system could be restored in four hours, but the backup design would actually take three days.
+
+One more trap: software as a service. Many companies assume that because their email and files are in a major cloud service, they're backed up. The provider does protect against its own hardware failures. But if an attacker or an employee deletes or encrypts your data, or a misconfigured sync wipes a folder, the provider's protections may not let you recover everything, especially after retention periods expire. Many companies use a separate, third-party backup service for their cloud email and files. Ask about it.
+
+Backups are part of a broader discipline called business continuity and disaster recovery: planning how the business keeps operating during a disruption, and how it restores systems afterward. Continuity includes the manual workarounds we discussed in Lecture Six: how you'll take orders, pay people, and serve customers if your systems are down for a week.
+
+* * *
+
+Part Eight. Detection: Who's Watching?
+
+The difference between our two companies came down to this question: when the attackers were inside, was anyone watching?
+
+Let's build the vocabulary of detection.
+
+It starts with logging, which we discussed in Lecture Two: recording events across your systems, logins, network connections, file access, administrative changes, so that attacks can be detected and investigated.
+
+The next layer is endpoint detection and response, or EDR, which we covered in Lecture Six: software on every computer and server that watches behavior and can isolate a compromised device. A related term is XDR, extended detection and response, which combines signals from endpoints, email, network, cloud, and identity systems into a single view, because attacks often look suspicious only when you connect the dots across systems.
+
+Larger organizations collect logs from everywhere into a system called a SIEM, which stands for security information and event management. A SIEM correlates events and raises alerts when patterns look like attacks. It's powerful, but it requires skilled people to tune and monitor it.
+
+Those people typically work in a security operations center, or SOC, the team that monitors for threats and responds to them, ideally around the clock. In a large company, the SOC is a room full of analysts working in shifts. Defenders in a SOC look for indicators of compromise, or IOCs, the clues that a system has been breached: a known malicious file, a connection to a known attacker server, a suspicious login pattern. They consume threat intelligence, information about current attackers, their tools, and their targets, to know what to look for. And the best teams do threat hunting, proactively searching their systems for attackers who may have slipped past the automated alarms.
+
+Now, here's the reality for a business your size: you can't build a round-the-clock security operations center. It would require at least five or six skilled analysts just to cover every hour of every day, and they're expensive and scarce. Fortunately, you don't have to. You can rent one.
+
+Managed detection and response, or MDR, is an outsourced service in which a provider's security operations center monitors your endpoint detection and other tools around the clock, investigates alerts, and takes action, like isolating a compromised machine, when it finds an attack. MDR is, in effect, the small business's security operations center, and it's typically priced per device per month, in a range that's realistic for companies with dozens to hundreds of employees. You'll also hear the broader term managed security service provider, or MSSP, a firm that provides ongoing security services, which might include monitoring, firewall management, vulnerability scanning, and more.
+
+A crucial distinction: your managed service provider, the IT company that keeps your computers running, is not necessarily a managed security service provider. Some IT providers offer strong security services; many offer only basic ones. When you ask, "Who's watching for attacks at three in the morning on a Sunday?", make sure the answer is a specific team with a specific response time, not "our tools send us emails."
+
+If I had to name the single biggest gap at most small and medium-sized businesses, it would be this one. Many have invested in protection. Very few have anyone watching. For many companies, adding EDR with an MDR service is the single most valuable step after multi-factor authentication and protected backups.
+
+* * *
+
+Part Nine. Incident Response: The Plan.
+
+Incident response is the planned process for detecting, containing, eliminating, and recovering from an attack. We sketched the first six hours of a ransomware incident in Lecture Six. Now let's talk about building the plan.
+
+An incident response plan is a written playbook for who does what when an incident happens. It doesn't need to be long. In fact, a short plan that people have actually read and rehearsed beats a long one sitting in a binder. A good plan for a company your size covers a handful of things.
+
+Who's on the response team, with contact information, including personal phone numbers, because company systems may be down. Typically, you or another executive, IT, finance, legal, human resources, communications, and the outside experts.
+
+Who has authority to make major decisions, like shutting down systems, engaging outside firms, notifying authorities, and considering ransom demands.
+
+Who to call outside the company: your incident response firm, your cyber insurance carrier's claims line, your breach lawyer, the FBI, and your IT provider's emergency contact. Ideally, you'll have an incident response retainer, a pre-negotiated agreement with an incident response firm, so that you're not shopping for help in the middle of a crisis. Check your cyber insurance policy first, because many policies specify approved firms.
+
+How you'll communicate if email and chat are compromised.
+
+The basic steps for the most likely scenarios: ransomware, business email compromise and fraudulent payment, a compromised email account, a lost or stolen laptop, and a data exposure.
+
+And how you'll handle notifications. Almost every United States state, and many countries, have breach notification laws requiring you to notify affected individuals, and sometimes regulators, when certain personal information is breached, often within specific deadlines. Your lawyer handles the legal analysis, but your plan should note that the lawyer needs to be involved early.
+
+Incident response professionals usually describe the process in phases. Preparation, everything you do before an incident. Detection and analysis, recognizing that something is happening and understanding it. Containment, eradication, and recovery, stopping the spread, removing the attacker, and restoring operations. And post-incident activity, learning lessons and improving. That last phase is often skipped, and it shouldn't be. Every incident, even a small one, should end with a short review: what happened, what worked, what didn't, and what we'll change.
+
+During an investigation, you'll hear about digital forensics: collecting and analyzing digital evidence, logs, disk images, memory captures, to understand exactly what happened. Forensics is how you answer the questions that determine your legal obligations: what data was accessed, and when. And it depends heavily on evidence being preserved, which is why we stressed not wiping systems too early.
+
+* * *
+
+Part Ten. Tabletop Exercises.
+
+The single most cost-effective preparation you can do is a tabletop exercise. A tabletop exercise is a rehearsal in which leaders sit around a table and talk through a simulated incident, step by step, to test the plan and their own decision-making.
+
+Here's how one works. A facilitator, often your virtual CISO, your incident response firm, or your IT provider, presents a scenario. "It's Monday at six in the morning. Staff report that they can't log in. Several servers display a ransom note. What do you do?" The team discusses. Then the facilitator adds new developments, sometimes called injects. "The attackers have posted a sample of your employee records on their leak site." "A reporter from the local paper calls asking for comment." "Your backups appear to have been deleted." "The insurance company asks whether multi-factor authentication was on the compromised account." Each inject forces decisions.
+
+A good tabletop exercise takes two to three hours. It costs very little. And it reliably uncovers gaps that would otherwise surface during a real crisis. Common discoveries include: nobody has the incident response firm's phone number; the plan assumes email works; nobody knows who has authority to approve shutting down the production line; the backup restore would take far longer than the business can tolerate; legal and communications have never discussed how to talk to customers.
+
+I'd encourage every chief executive listening to this course to run at least one tabletop exercise a year with their leadership team, and to participate personally. Some companies alternate scenarios: ransomware one year, a fraudulent payment the next, a data breach caused by a vendor the year after that.
+
+* * *
+
+Part Eleven. Cyber Insurance.
+
+Cyber insurance is insurance that covers losses from cyber incidents. For most small and medium-sized businesses, it's a sensible part of the risk management mix, a way to transfer some of the financial risk you can't eliminate. But it's widely misunderstood, so let me give you the essentials.
+
+Cyber policies typically include several kinds of coverage. First-party coverage pays for your own losses: incident response and forensic investigation, legal advice, notification costs, data restoration, business interruption losses while you're down, and, in many policies, ransom payments where legally permissible. Third-party coverage pays for claims against you: lawsuits from affected customers, regulatory fines and penalties where insurable, and liability to business partners. Many policies also offer coverage for social engineering fraud, like the vendor payment fraud from Lecture Seven, but often as a separate, smaller limit, sometimes called a sublimit. Read that part carefully; many businesses discover after a fraudulent wire that their coverage for it was a fraction of what they assumed.
+
+The insurance market for cyber has changed a lot. After a surge of ransomware claims around twenty twenty and twenty twenty-one, insurers raised prices sharply and became much more demanding. Today, applications ask detailed questions about your security controls, and many insurers require specific controls before they'll offer coverage at all. Common requirements include multi-factor authentication for email, remote access, and administrator accounts; endpoint detection and response; protected, tested backups; regular patching; and security awareness training. In a sense, insurers have become one of the most powerful forces pushing small businesses toward good security, because they've priced the risk.
+
+And here's the critical warning. Answer insurance applications accurately. If your application states that you use multi-factor authentication on all remote access, and an incident reveals that you didn't, the insurer may dispute or deny your claim, and there have been court cases over exactly this. Have your IT provider review the security questions on the application before you sign it.
+
+Also understand the exclusions. Many policies exclude acts of war, and after NotPetya, which was attributed to the Russian military, there was major litigation over whether such exclusions applied to cyberattacks. The pharmaceutical company Merck fought its insurers for years over a large NotPetya-related claim, and courts largely sided with Merck under the policy language involved, which then led parts of the insurance market to write more explicit exclusions for certain state-backed cyberattacks. Ask your broker how your policy treats attacks attributed to nation-states.
+
+Finally, use the insurer's resources. Many cyber insurers provide free or discounted services to policyholders: risk assessments, training, vulnerability scanning, and a breach hotline with pre-approved incident response firms. Many policyholders never use them.
+
+* * *
+
+Part Twelve. Compliance: Necessary but Not Sufficient.
+
+Compliance means meeting legal, regulatory, or contractual security requirements. Depending on your industry, you may face several. Let me name the most common ones, so you'll recognize them.
+
+If you accept credit or debit cards, you're subject to PCI DSS, the Payment Card Industry Data Security Standard, set by the major card brands and enforced through your payment processor. Its requirements scale with the volume of card transactions you handle. Many small businesses reduce their burden dramatically by using payment services that keep card numbers off their own systems entirely.
+
+If you're in health care, or you handle health information on behalf of health care providers, you're subject to HIPAA, the United States law that includes security requirements for protecting health information.
+
+If you sell software or services to other businesses, customers may require a SOC two report, which we mentioned last lecture, as evidence of your security controls.
+
+If you do business with the Department of Defense, you may need CMMC certification.
+
+If you provide financial services, broadly defined, which in the United States can include things like tax preparers, mortgage brokers, and even car dealers that arrange financing, the Federal Trade Commission's Safeguards Rule requires a written information security program, a designated qualified individual to oversee it, multi-factor authentication, encryption, and, since twenty twenty-four, notification to the FTC of certain breaches.
+
+If you're a public company, the Securities and Exchange Commission, since late twenty twenty-three, requires you to disclose a material cybersecurity incident, one that a reasonable investor would consider important, generally within four business days of determining that it's material, and to describe your cybersecurity risk management and governance in your annual report. Even if you're private, you may supply public companies who will ask about your security because of these rules.
+
+And nearly every business is subject to state breach notification laws and, increasingly, state privacy laws, plus international laws like Europe's General Data Protection Regulation, the GDPR, if you handle personal data of people in the European Union.
+
+Here's the essential point about compliance. It is necessary, but it is not the same as security. Compliance frameworks set minimums, often lag behind current threats, and can be satisfied on paper while real risks go unaddressed. Plenty of companies that passed their audits were breached. Use compliance requirements as a floor and a forcing function. Build your program around your actual risks, and you'll usually find that compliance follows naturally.
+
+* * *
+
+Part Thirteen. People, Partners, and Budget.
+
+Let's talk about how to staff and fund all of this.
+
+For most businesses in your range, the realistic model is a combination. An internal owner on the leadership team. An IT provider or internal IT staff handling day-to-day technology. A managed detection and response service watching for attacks. A virtual CISO or security consultant providing strategy and oversight, at least periodically. An incident response firm on retainer, often through your insurer. And periodic outside testing, which is the subject of our next lecture.
+
+How much should you spend? There's no universal answer, and you should be skeptical of anyone who gives you one with great confidence. Some industry surveys suggest organizations commonly spend somewhere around ten percent of their IT budget on security, with heavily regulated or high-risk industries spending more. A better approach is to start from your risk register and ask: what are the controls that address our biggest risks, what do they cost, and how does that compare to the potential impact? You'll find that a relatively small number of controls, MFA, patching, EDR with monitoring, protected backups, and payment verification procedures, address a very large share of the risk, at a cost that's modest compared with a single serious incident.
+
+Here's a rough priority order I'd suggest for a company starting from little. First, multi-factor authentication everywhere, moving to phishing-resistant for critical accounts. Second, protected, tested backups. Third, payment and bank-detail verification procedures with dual control. Fourth, prompt patching and replacement of end-of-life systems, especially internet-facing ones. Fifth, endpoint detection and response with round-the-clock monitoring. Sixth, an incident response plan, a retainer, and a tabletop exercise. Seventh, security awareness training focused on reporting. Eighth, least privilege, separate admin accounts, and offboarding discipline. Ninth, segmentation, especially for guest Wi-Fi, devices, and operational technology. And tenth, a vendor risk list and contract terms for your top-tier vendors. If you've done all ten well, you're ahead of the great majority of businesses your size.
+
+* * *
+
+Part Fourteen. Measuring What Matters.
+
+What gets measured gets managed. So what should you ask to see in a quarterly security report? Here's a short dashboard that tells a leadership team a great deal, without technical jargon.
+
+The percentage of accounts protected by multi-factor authentication, with a list of any exceptions. The goal is one hundred percent, with exceptions justified and tracked.
+
+The percentage of computers and servers covered by endpoint detection and response.
+
+Patch latency: how many days, on average, it takes to install critical updates on internet-facing systems, and how many known critical vulnerabilities are currently open.
+
+The number of systems that are end of life, and the replacement timeline.
+
+The date of the last successful test restore of a full critical system, and how long it took compared with the recovery time objective.
+
+The phishing report rate: what share of employees report simulated or real phishing messages.
+
+The number of accounts belonging to people who've left, found in the last access review. The goal is zero.
+
+Incidents in the period, even minor ones, and what was learned.
+
+And progress on the top items in the risk register.
+
+A one-page report with these numbers, reviewed quarterly, will tell you more about your actual security than any vendor presentation. It will also show your insurer, your customers, and, if it ever comes to that, a court, that leadership took security seriously.
+
+* * *
+
+Part Fifteen. In the Boardroom: A Ninety-Day Plan.
+
+Let me end with a concrete plan you could start on Monday.
+
+In the first thirty days: Designate an executive owner for cybersecurity. Ask your IT provider for the dashboard numbers I just listed, even if many come back as "we don't know"; that's useful information. Confirm multi-factor authentication on email, remote access, financial systems, and administrator accounts, and close the exceptions. Put in writing the rule that bank detail changes must be verified by a call to a known number, with two people involved in payments. Read your cyber insurance policy, or get a quote if you don't have one.
+
+In days thirty to sixty: Confirm that your backups are immutable or offline, use separate credentials, and have been test-restored. Get endpoint detection and response on every device, with round-the-clock monitoring. Do an access review and remove leftover accounts. Identify your end-of-life systems and budget their replacement. List your critical vendors.
+
+In days sixty to ninety: Write a short incident response plan, arrange an incident response retainer, and run a tabletop exercise with your leadership team. Start a simple risk register. Consider engaging a virtual CISO to build the program forward from here. And schedule your first quarterly security review.
+
+That's it. Ninety days, mostly decisions and conversations rather than big technology projects. It will put you in the position of the first company in our opening story.
+
+* * *
+
+Part Sixteen. Lecture in Review.
+
+Here are the five big ideas from this lecture.
+
+First, security is a business risk that needs an executive owner, a regular place on the leadership agenda, and, for many companies your size, the part-time expertise of a virtual CISO.
+
+Second, frameworks give you a map. The NIST Cybersecurity Framework's six functions, govern, identify, protect, detect, respond, and recover, reveal where you're over- and under-invested. Most small businesses are weakest in detect, respond, and recover.
+
+Third, defense in depth and zero trust mean layering independent controls and assuming that some will fail. Identity, device health, least privilege, and segmentation are the practical core.
+
+Fourth, the two capabilities that most often separate survivors from casualties are backups that attackers can't delete, tested by real restores, and someone watching around the clock, which for most small businesses means endpoint detection with a managed detection and response service.
+
+And fifth, preparation is cheap compared to improvisation. A short incident response plan, a retainer, a tabletop exercise, accurate insurance applications, and a one-page quarterly dashboard put you in the position of the first company in our opening story.
+
+If you do one thing this week, ask for the dashboard numbers from this lecture, even if many come back as "we don't know." Then start the ninety-day plan.
+
+* * *
+
+Part Seventeen. Words to Know.
+
+Let's review today's vocabulary.
+
+Risk management. Identifying, assessing, and deciding how to treat risks: reduce, transfer, avoid, or accept. A risk register is the list that records those decisions.
+
+Virtual CISO, or vCISO. A part-time, outsourced chief information security officer.
+
+NIST Cybersecurity Framework, or CSF. A framework organizing security into six functions: Govern, Identify, Protect, Detect, Respond, and Recover.
+
+CIS Controls. A prioritized list of security practices, with a starter set for smaller organizations.
+
+Defense in depth. Layering independent defenses so that one failure isn't fatal.
+
+Zero trust. Never trust, always verify. Every user, device, and request is checked, regardless of network location. Zero trust network access, or ZTNA, connects users only to specific applications.
+
+Backups, and the three-two-one rule. Three copies, two kinds of storage, one offsite, with at least one immutable or offline copy, and tested restores.
+
+Immutable backup. A backup that cannot be altered or deleted, even by an administrator, for a set period.
+
+Recovery time objective and recovery point objective. How fast a system must be restored, and how much data you can afford to lose.
+
+Logging. Recording events across systems so attacks can be detected and investigated.
+
+SIEM, security information and event management. A system that collects logs and looks for signs of attack.
+
+Security operations center, or SOC. The team that monitors for threats and responds, around the clock.
+
+EDR, XDR, and MDR. Endpoint detection and response; extended detection and response across many systems; and managed detection and response, the outsourced service that monitors and acts for you.
+
+MSSP, managed security service provider. An outside firm providing ongoing security services.
+
+Indicator of compromise, or IOC. A clue that a system has been breached.
+
+Threat intelligence. Information about attackers, their tools, and their targets.
+
+Threat hunting. Proactively searching for attackers who slipped past automated alarms.
+
+Incident response. The planned process for detecting, containing, eliminating, and recovering from an attack. An incident response plan is the written playbook.
+
+Tabletop exercise. A rehearsal where leaders talk through a simulated incident.
+
+Digital forensics. Collecting and analyzing digital evidence to understand what happened.
+
+Cyber insurance. Insurance that covers losses from cyber incidents, increasingly conditioned on specific security controls.
+
+Compliance. Meeting legal, regulatory, or contractual security requirements, like PCI DSS, HIPAA, SOC two, or CMMC.
+
+Material incident. An incident significant enough that a reasonable investor would want to know. Public companies must disclose them.
+
+Security awareness training. Teaching staff to recognize and report attacks.
+
+Next time, we'll talk about one of the best ways to find out whether all of this actually works: hiring ethical hackers to attack you. We'll cover penetration testing, red teams, blue teams, and purple teams, how to scope and buy a test, what to do with the report, bug bounties, and how artificial intelligence is changing the economics of testing.
+
+Thank you for listening. I'll see you in Lecture Ten.

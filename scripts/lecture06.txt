@@ -1,0 +1,325 @@
+Lecture Six. Malware and the Ransomware Economy.
+
+Welcome back. In our last lecture, we saw how software breaks: bugs, vulnerabilities, exploits, and the never-ending race to patch. Today we meet the people who turn those weaknesses into money, and the tools they use to do it.
+
+This is the lecture about malware, malicious software, and especially about ransomware, which for a business your size is very likely the most serious cyber threat you face. Verizon's twenty twenty-six data found ransomware remains the dominant threat to small and medium-sized businesses, and small organizations make up the large majority of its victims. By the end of this lecture, you'll understand the different kinds of malware and what each one does, how a modern ransomware attack unfolds step by step, the surprisingly sophisticated criminal economy behind it, and how to think about the hardest question a chief executive may ever face in a cyber incident: whether to pay.
+
+Let's start on the Friday before a holiday weekend.
+
+* * *
+
+Part One. The Friday Before the Fourth of July.
+
+On Friday, July second, twenty twenty-one, as Americans were heading out for the long Independence Day weekend, a ransomware group called REvil launched one of the most efficient attacks in the history of cybercrime.
+
+Their target wasn't a single company. It was a piece of software called VSA, made by a company called Kaseya. VSA is a remote management tool used by managed service providers, the outside IT companies that run technology for small and medium-sized businesses. An IT provider uses a tool like VSA to manage all of its clients' computers from one console: installing updates, fixing problems, deploying software. It's an enormously useful tool. And it is, by design, a single place with administrator control over thousands of computers at hundreds of businesses.
+
+REvil found a zero-day vulnerability in VSA. They used it to break into the VSA servers of dozens of managed service providers. And then they used VSA to do exactly what it was designed to do: push software out to all of those providers' clients. Except the software they pushed was ransomware. They even disguised it as a routine update.
+
+By the time the weekend was over, somewhere between eight hundred and fifteen hundred businesses had been hit, most of them small and medium-sized companies that had never heard of Kaseya. Dental practices, accounting firms, local governments, schools. In Sweden, a major grocery chain had to close several hundred stores, because the cash registers, managed by an affected IT provider, stopped working. REvil demanded seventy million dollars for a universal key to unlock every victim at once.
+
+Kaseya worked with law enforcement, and weeks later it obtained a universal decryption key, which it distributed to victims, reportedly without paying the ransom. Some REvil members were later arrested. But for many small businesses, the damage of the lost days had already been done.
+
+Hold onto three lessons from Kaseya. First, attackers love to strike when you're not watching: nights, weekends, holidays. Second, your IT provider's tools are part of your attack surface. And third, ransomware isn't the work of lone hackers anymore. It's an industry, organized for scale. Let's understand that industry, starting with its tools.
+
+* * *
+
+Part Two. A Field Guide to Malware.
+
+Malware is the general term for any malicious software. You'll hear dozens of more specific terms, and they describe different behaviors. Let me give you the field guide. Many real-world malware programs combine several of these behaviors, so think of these as functions rather than strict species.
+
+A virus, as we defined in Lecture One, is malware that attaches itself to legitimate files or programs and spreads when they're run or shared. In everyday speech, people use "virus" to mean any malware, but technically it's this specific behavior.
+
+A worm spreads by itself across networks, without anyone opening anything, by exploiting vulnerabilities. The Morris Worm and WannaCry are worms. Worms are frightening because they spread at machine speed.
+
+A Trojan horse, usually just called a Trojan, is malware disguised as something legitimate, named after the wooden horse the Greeks used to get inside the walls of Troy. A free video converter, a cracked copy of expensive software, a fake invoice attachment, a fake browser update, a fake meeting app. The user installs it willingly, believing it's something useful.
+
+Spyware secretly watches and reports on a victim. A keylogger is a specific kind of spyware that records every keystroke, capturing passwords, messages, and anything else typed.
+
+An infostealer, which we met in Lecture Four, is malware built to harvest saved passwords, session cookies, cryptocurrency wallets, and other valuable data from a computer, usually in a single quick sweep, and send it to the criminals. Infostealers have become one of the most important tools in the criminal economy, because the credentials and session tokens they collect are sold in bulk and used to break into businesses. Many infections happen on personal or family computers that employees also use for work.
+
+A rootkit hides deep inside the operating system, sometimes below it, to stay invisible to the user and to security tools. Rootkits are about stealth and persistence.
+
+A backdoor is a hidden way into a system that bypasses normal security. Attackers often install backdoors after breaking in, so that they can come back even if the original vulnerability is fixed or the stolen password is changed.
+
+Most malware, once installed, reaches out to a server controlled by the attacker, to report in, receive instructions, and send stolen data. That server is called command and control, abbreviated C2, or sometimes C-and-C. Detecting traffic to command and control servers is one of the ways defenders spot infections. Remember the botnets from Lecture Two? A botnet is essentially a large number of infected machines all taking orders from command and control.
+
+A wiper is malware designed simply to destroy data, permanently. Wipers are favored by nation-states seeking disruption, and sometimes disguised as ransomware, as we'll see shortly.
+
+Cryptojacking is secretly using a victim's computers, servers, or cloud accounts to mine cryptocurrency. It doesn't steal data directly, but it can run up enormous cloud computing bills and slow systems to a crawl. Many cloud breaches are discovered when someone notices a shocking invoice.
+
+Scareware uses fake alerts, "your computer is infected, call this number now," to frighten people into installing malware, paying for fake fixes, or giving scammers remote access. Tech support scams, which we'll discuss in the next lecture, often begin this way.
+
+And a drive-by download is malware that installs itself merely because someone visited a compromised or malicious website, usually by exploiting a vulnerability in the browser or a plugin. Modern browsers that update automatically have made drive-by downloads much less common than they once were, which is another quiet victory for patching.
+
+* * *
+
+Part Three. How Malware Gets In.
+
+How does malware actually reach a computer in your business? There are a handful of main routes.
+
+The first is email. A malicious attachment, a fake invoice, a fake shipping notice, a fake résumé, or a link to a website that delivers malware. Email filtering catches a lot of this, but not all, and attackers constantly adapt. They put malicious files inside password-protected archives so filters can't scan them, then include the password in the email. They link to legitimate cloud file-sharing services, which filters tend to trust. They send links in calendar invites, in chat messages, and in text messages instead.
+
+The second is fake downloads. Attackers buy search engine advertisements, or manipulate search results, so that when an employee searches for a common piece of free software, a video conferencing app, a PDF reader, or a remote support tool, the top result leads to a convincing fake download site. The employee installs what looks like the real program, along with a Trojan. This technique is sometimes called malvertising, or search engine poisoning, and it's been used to deliver both infostealers and the initial footholds for ransomware.
+
+A related trick that has become very common is the fake update or fake verification prompt. You visit a legitimate website that's been compromised, and a pop-up tells you your browser is out of date, or asks you to prove you're human by pressing a few keys or pasting a command. Those keys or that command actually instruct your computer to download and run malware. It's a clever abuse of people's well-trained instinct to update their software and to click through human verification checks.
+
+The third route is exploiting vulnerabilities, the subject of our last lecture. Internet-facing systems that haven't been patched can be broken into directly, with no human involvement at all. As we discussed, this is now the most common initial way in, according to Verizon's latest data.
+
+The fourth is stolen credentials. Attackers who've bought or phished a valid username and password, especially for remote access, can simply log in and install malware themselves.
+
+The fifth is the supply chain, compromising something you trust so that it delivers the malware for you, as with Kaseya, and as we'll see again with SolarWinds in Lecture Eight.
+
+And there are older routes that still occasionally work: infected USB drives, for example. Security researchers have run experiments dropping USB drives in parking lots, and a meaningful fraction get picked up and plugged in by curious finders. Your staff should know: never plug in a found USB drive.
+
+* * *
+
+Part Four. A Short History of Ransomware.
+
+Ransomware is malware that encrypts your files, or otherwise locks you out of your systems, and demands payment for the key. It's older than you might think.
+
+The first known ransomware appeared in nineteen eighty-nine, distributed on floppy disks mailed to attendees of a World Health Organization conference on AIDS. After a certain number of reboots, it scrambled file names on the victim's computer and demanded that they mail a payment to a post office box in Panama. It was crude, the encryption was weak, and collecting ransoms through the mail was impractical. Ransomware stayed a fringe threat for over two decades.
+
+Two things changed that. First, strong encryption became easy for anyone to use, as we discussed in Lecture Three. Second, cryptocurrency made it possible to collect payments across borders, relatively anonymously, without a bank or a post office box. Around twenty thirteen, a strain called CryptoLocker combined the two and infected hundreds of thousands of computers, demanding payment in Bitcoin. The business model was proven.
+
+In May of twenty seventeen came WannaCry, which I mentioned in Lecture One. WannaCry was a ransomware worm. It spread by itself, using an exploit called EternalBlue that had been developed by the National Security Agency and then stolen and leaked publicly by a mysterious group calling itself the Shadow Brokers. Microsoft had released a patch for the underlying vulnerability two months earlier. But many organizations hadn't installed it, and some were running versions of Windows so old they'd stopped receiving updates. WannaCry infected hundreds of thousands of computers in about a hundred fifty countries within a few days. Britain's National Health Service was badly hit: appointments and surgeries were canceled, and ambulances diverted. The spread was slowed when a young British security researcher discovered a kill switch in the code, an unregistered web domain that the worm checked before activating, and registered it. The United States and United Kingdom later attributed WannaCry to North Korea.
+
+Six weeks later came something worse. In June of twenty seventeen, malware called NotPetya was spread through a poisoned update to a Ukrainian accounting software product used by nearly every business that paid taxes in Ukraine. It looked like ransomware. It displayed a ransom note. But it was really a wiper: there was no way to get the data back, whether you paid or not. It was a weapon, which the United States and its allies attributed to Russia's military intelligence agency, aimed at Ukraine. But it didn't stay in Ukraine. It spread through the networks of multinational companies with offices there. The shipping giant Maersk, the pharmaceutical company Merck, the delivery company FedEx through its subsidiary TNT, and many others were devastated. Total global damages were estimated at around ten billion dollars, making it the most costly cyberattack in history up to that point.
+
+There's a remarkable footnote to the Maersk story. Maersk's global network was so thoroughly destroyed that it needed a clean copy of a critical server that controlled user accounts across the company. Every copy had been wiped, except one, at an office in Ghana, which happened to have been offline during the attack because of a power outage. An employee reportedly flew the hard drive to Nigeria, where it was handed off to a colleague who brought it to Maersk's recovery team in Britain. The global company's recovery hinged on a single server that survived by luck. Hold onto that image for when we talk about backups in Lecture Nine: survival should never depend on luck.
+
+* * *
+
+Part Five. Anatomy of a Modern Ransomware Attack.
+
+WannaCry and NotPetya were worms that spread automatically and indiscriminately. Modern ransomware attacks against businesses are different. They're usually carried out by human operators, step by step, over days or weeks. Understanding the steps is valuable, because each step is an opportunity to catch them.
+
+Step one: initial access. The attackers get a foothold, through any of the routes we discussed. A phishing email, a stolen password for remote access, an unpatched VPN device, a fake software download.
+
+Step two: establishing persistence and control. They install tools that let them come back, set up communication with their command and control servers, and often install legitimate remote access software, the same tools IT support uses, because it's less likely to be flagged as malicious.
+
+Step three: reconnaissance. They look around. What does this network look like? Where are the servers? Where are the backups? Who are the administrators? How big is this company, and how much revenue does it have? Some groups literally look up the victim's revenue online to set the ransom price, and look for the victim's cyber insurance policy on its own file servers to see how much coverage it has.
+
+Step four: privilege escalation. They work their way from an ordinary account to administrator accounts, using vulnerabilities, stolen credentials, or password hashes harvested from memory.
+
+Step five: lateral movement. Using those administrator accounts, they move from machine to machine across the network. Security people call this lateral movement, meaning sideways movement inside the network after the initial break-in. Remember network segmentation from Lecture Two? This is the step it's designed to block.
+
+Step six: disabling defenses and destroying recovery. Before they launch the ransomware, sophisticated groups try to turn off security software, delete or encrypt backups, and wipe the logs that would show what they did. Attacking the backups is now standard practice. They know backups are the one thing that lets you refuse to pay.
+
+Step seven: data theft. They copy large amounts of sensitive data out of the network to their own servers. This is called exfiltration. We'll see why it matters in a moment.
+
+Step eight: encryption. Finally, usually at night or on a weekend or holiday, when the fewest people are watching, they launch the ransomware across as many systems as possible at once. Within an hour, a company's servers and computers can be encrypted. Screens display a ransom note with instructions for contacting the attackers.
+
+The time between initial access and encryption varies a lot. Sometimes it's weeks. Increasingly, it's days, sometimes less than a day. But in almost every case, there's a window between the first break-in and the final blow. Organizations that have someone watching their systems around the clock, and the tools to spot things like an administrator account suddenly logging into every server at three in the morning, can catch the attack in that window. Organizations that don't, find out from the ransom note.
+
+* * *
+
+Part Six. The Ransomware Industry.
+
+Now let's look at the business behind all this, because it's genuinely organized like an industry, and understanding that structure explains a lot about how these attacks behave.
+
+The dominant model is called ransomware-as-a-service, abbreviated RaaS. It works much like a franchise. A core group of developers builds and maintains the ransomware software, the payment portals, and the leak websites. They recruit affiliates, the people who actually break into victims and deploy the ransomware. The affiliates keep most of each ransom, often around seventy to eighty percent, and pay the rest to the developers as a kind of franchise fee. Developers compete for the best affiliates by offering better software, better terms, and better support. Ransomware brands have names, logos, and reputations.
+
+Around this core, a whole supply chain has grown. Initial access brokers specialize in breaking into companies and then selling that access, a valid VPN login, a foothold on a server, to ransomware affiliates, often with a description of the victim's industry and revenue. Infostealer operators supply the stolen credentials that access brokers use. Specialists rent out botnets, write phishing kits, or sell exploits. There are money launderers who turn cryptocurrency into usable cash. Some gangs employ negotiators who handle conversations with victims, and some even run help desks that walk victims through buying cryptocurrency and using the decryption tool.
+
+Much of this trade happens on criminal forums and marketplaces on the dark web, hidden websites reachable only through special anonymizing software, and increasingly in encrypted chat channels.
+
+Over time, the gangs evolved their pressure tactics. Early ransomware simply encrypted data. Then victims got better at restoring from backups and refusing to pay. So, around twenty nineteen, gangs added data theft. Now, before encrypting, they steal sensitive data, and if the victim refuses to pay, they threaten to publish it on a leak website. This is called double extortion. Even a victim with perfect backups faces the threat of their customers' personal information, their employees' records, and their confidential business documents being posted for the world to see. Some gangs added further pressure, a triple extortion, by launching denial of service attacks against the victim's website, or by contacting the victim's customers, patients, or business partners directly to tell them their data had been stolen, so they'll pressure the victim to pay.
+
+And some groups now skip the encryption entirely. They simply steal data and demand payment not to publish it. The MOVEit campaign we discussed in the last lecture was largely of this kind. It's simpler, quieter, and doesn't disrupt operations, which, perversely, can make it harder for victims to justify the attention it deserves.
+
+* * *
+
+Part Seven. To Pay or Not to Pay.
+
+Let's face the hardest question directly. Your systems are encrypted. Your backups are gone or damaged. The criminals have your data and are threatening to publish it. Operations have stopped. Every day costs money, customers, and reputation. Should you pay?
+
+I'm not a lawyer, and this isn't legal advice; every situation differs, and you should involve counsel, your insurer, and law enforcement. But here are the considerations every chief executive should understand before this day ever comes, because the worst time to think about them is during the crisis.
+
+First, the official position. The FBI and governments around the world discourage paying ransoms, because payments fund further crime and encourage more attacks. Paying isn't generally illegal in the United States. But there's an important exception.
+
+Second, sanctions. The United States Treasury Department's Office of Foreign Assets Control, known as OFAC, has warned that paying a ransom to a person or group on its sanctions list can violate federal law, even if you didn't know who you were paying. Some ransomware groups and their associates have been sanctioned. This is a big reason why experienced incident response firms and lawyers check carefully before any payment is made, and it's one more reason not to try handling a ransomware negotiation on your own.
+
+Third, paying doesn't guarantee recovery. Decryption tools provided by criminals are often slow, buggy, and incomplete. Restoring a large environment with them can take weeks. Some data may be lost regardless.
+
+Fourth, paying for deletion is buying a promise from criminals. If you pay to have stolen data "deleted," you have no way to verify that it was. There are documented cases of gangs publishing or reselling data after being paid, and of gangs collapsing and their data troves resurfacing elsewhere.
+
+Fifth, paying can make you a target. Organizations that pay are known to be more likely to be attacked again, sometimes by the same group, sometimes by others who hear about it.
+
+On the other side are real business pressures. A company that can't operate for weeks may not survive. A hospital that can't access patient records faces life-and-death consequences. Some organizations conclude, after careful analysis, that paying is the least bad option. That's a legitimate, painful business decision.
+
+What's encouraging is the trend. Verizon's twenty twenty-six report found that ransom payments were shrinking and that more victims were choosing not to pay. The single most important factor in being able to say no is having backups the attackers couldn't touch, and a tested plan to restore from them. Organizations with reliable backups recover without paying. Organizations without them face that terrible choice.
+
+So here's my strongest recommendation in this lecture. Decide your ransomware policy now, calmly, with your leadership team, lawyer, and insurer. Who has authority to make the decision? Under what circumstances would you consider paying, if any? Who would negotiate? Which incident response firm would you call? What does your cyber insurance cover? Write it down. And then spend your energy making sure you never have to use it.
+
+* * *
+
+Part Eight. The Good Guys Strike Back.
+
+Ransomware isn't a story where only the criminals win. Law enforcement agencies, working together internationally, have scored some remarkable victories, and it's worth knowing about them, both for perspective and because they show why reporting matters.
+
+In twenty twenty-three, the FBI revealed that it had secretly infiltrated the network of a major ransomware group called Hive for about seven months. During that time, it quietly captured decryption keys and handed them to more than three hundred victims, saving them, by the FBI's estimate, around a hundred thirty million dollars in ransom payments they no longer needed to make. Then, with international partners, it seized the gang's servers.
+
+In February of twenty twenty-four, an international operation led by Britain's National Crime Agency took control of the infrastructure of LockBit, which at the time was the most prolific ransomware operation in the world. The agencies didn't just shut it down; they replaced LockBit's leak website with their own messages, published information about the gang's operations, obtained decryption keys, and later publicly named and sanctioned its alleged leader. The operation badly damaged the group's reputation among the very affiliates it depended on.
+
+Authorities have also gone after the supporting industry: seizing botnets, taking down infostealer infrastructure, arresting money launderers, and recovering cryptocurrency payments, as the FBI did with part of the Colonial Pipeline ransom.
+
+But honesty requires the other half of the story. Many ransomware operators live in countries that won't extradite them. When one brand is taken down, its affiliates often move to another, or a new brand appears. Law enforcement can raise criminals' costs and disrupt them, but it can't, by itself, end ransomware.
+
+What it means for you: report incidents to law enforcement. In the United States, that means the FBI, through a local field office or the Internet Crime Complaint Center. Law enforcement may have decryption keys, intelligence about the group, or the ability to help recover funds, especially if you report quickly. And every report helps build the picture that leads to operations like the ones I just described.
+
+* * *
+
+Part Nine. Defending Against Malware and Ransomware.
+
+So what actually works? Let me pull together the defenses, many of which you've already heard about, and introduce a couple of new ones.
+
+First, the older defense: antivirus, or anti-malware, software. Traditional antivirus works by recognizing known malware, comparing files against a database of signatures. It's still useful, and it's built into modern operating systems. But it has a fundamental weakness. It can only recognize what it's seen before, and attackers constantly change their malware to evade it. And many modern attacks use legitimate tools, the remote access software and administrative commands built into Windows, which antivirus won't flag as malware at all.
+
+That's why the modern standard is something called endpoint detection and response, or EDR. An endpoint is any device at the edge of your network: laptops, desktops, servers, phones. EDR software watches what's actually happening on each device, and looks for suspicious behavior rather than just known files. A word processor launching a command prompt. A program trying to delete backup copies. A user account suddenly reading thousands of files and encrypting them. Hundreds of computers being accessed by the same administrator account in the middle of the night. When EDR spots something like this, it can alert someone and, crucially, isolate the affected computer from the network automatically, stopping the spread. We'll talk more about EDR, and the services that monitor it for you, in Lecture Nine.
+
+But EDR has an important limitation: it needs someone to respond. An alert at three in the morning on a Saturday does nothing if nobody's watching. That's where outsourced monitoring services, which we'll cover in Lecture Nine, come in.
+
+Beyond that, here's the defensive stack, mapped to the attack steps we walked through.
+
+To stop initial access: multi-factor authentication everywhere, especially on email and remote access; prompt patching of internet-facing systems; email filtering; training employees to recognize phishing and fake downloads; and restricting which software employees can install. A powerful technique here is called application allowlisting, which means computers will only run approved software. It's very effective against Trojans and fake downloads, though it takes work to maintain.
+
+To limit escalation and lateral movement: least privilege, separate administrator accounts, and network segmentation.
+
+To detect the attack in progress: EDR, plus someone watching the alerts around the clock, plus logs.
+
+And to survive if everything else fails: backups that the attackers can't reach. I'll say much more about this in Lecture Nine, but the short version is that you want multiple copies of your data, at least one of them offline or immutable, meaning it physically cannot be changed or deleted for a set period, even by an administrator. And you need to test restoring from them regularly. Remember Maersk and its lucky server in Ghana. You want recovery to be a plan, not a miracle.
+
+* * *
+
+Part Ten. Watch Your IT Provider's Keys.
+
+Let's return to where we started, with Kaseya, because there's a specific lesson there for businesses your size.
+
+If your company relies on a managed service provider, an outside IT company, that provider almost certainly has powerful tools that can control all your computers remotely. That's the whole point of the service. But it means that the provider's security is part of your security, and their tools are part of your attack surface. Criminals know that breaking into one IT provider can give them access to dozens or hundreds of small businesses at once. Kaseya was the most dramatic example, but attackers have repeatedly targeted IT providers and the remote management tools they use.
+
+This isn't a reason to avoid IT providers. A good one is far more secure than most small businesses could be on their own. It's a reason to ask good questions. How do you protect your own accounts and your remote management tools? Do your technicians use phishing-resistant multi-factor authentication? How quickly do you patch your own tools? If your systems were compromised, how would you detect it, and how would you contain it so it didn't spread to us? Do you carry cyber insurance? What does our contract say about your responsibilities in a security incident? A good provider will welcome these questions. A provider who becomes defensive is telling you something important.
+
+* * *
+
+Part Eleven. The First Six Hours.
+
+Let me walk you through what the first hours of a ransomware incident should look like from the chief executive's chair. We'll build a full incident response plan in Lecture Nine. But I want you to have a mental picture now, because the decisions in the first few hours shape everything that follows.
+
+Hour zero. Your phone rings at five-thirty in the morning. It's your IT lead, or your IT provider. Staff arriving early can't log in. Several servers display a message saying your files have been encrypted, with instructions for contacting the attackers.
+
+The first instinct of many people is to start turning things off, wiping machines, and restoring from backup immediately. Resist that instinct, at least partly. The right first move is containment without destroying evidence. Disconnect affected systems from the network, which stops the spread. Many experts advise disconnecting rather than powering off, because memory can contain clues, or even encryption keys, that investigators may be able to use. Disable remote access for everyone except the response team. Protect the backups, if they're still intact, by disconnecting them. Don't wipe and rebuild anything yet, because you need to understand how the attackers got in, or they'll simply come back through the same door.
+
+Hour one. Make the calls. Your incident response firm, ideally one you've already arranged in advance. Your cyber insurance carrier, because most policies require prompt notice and may require you to use their approved firms and lawyers; calling the wrong firm first can jeopardize coverage. Your outside lawyer, ideally one with breach experience, who will often formally engage the incident response firm so that its investigation is protected by legal privilege as much as possible. And law enforcement, the FBI, which can sometimes help with intelligence about the group and, occasionally, decryption keys.
+
+Hour two. Establish how you'll communicate. Here's a detail people overlook: if the attackers are in your network, they may be reading your email. Many ransomware gangs monitor victims' email and chat to follow the response and adjust their pressure. So the response team should move to a separate communication channel, such as personal phones or a separate messaging service set up for exactly this purpose. Decide who's on the core response team: typically you, your IT lead or provider, finance, legal, communications, and the outside experts.
+
+Hours three and four. Assess. With the incident response firm, start answering the critical questions. Which systems are affected? Are the backups intact? Was data stolen, and if so, what kind? How did they get in, and are they still inside? You won't have complete answers for days, but even partial answers shape your options. If the backups are intact and clean, recovery without payment becomes realistic.
+
+Hours four through six. Begin business continuity. This is your domain as chief executive. What does the business need to keep functioning? Can you take orders by phone and paper? Pay employees through your payroll provider's direct systems? Serve customers in a reduced mode? Companies that have thought about this in advance, with paper forms, lists of key contacts printed out, and agreed manual processes, keep far more of their revenue flowing during recovery.
+
+And start thinking about communications. Employees need to know what's happening and what to do; tell them clearly not to discuss the incident publicly, and not to try fixing things themselves. Depending on the situation, customers, partners, regulators, and the media may need to hear from you. Your lawyer will guide the timing and content of external statements, especially where breach notification laws apply. The core principles are to be honest, avoid speculation, and don't promise what you can't yet know. Many companies have damaged their reputations more through early statements that turned out to be wrong, like "no customer data was affected," than through the attack itself.
+
+Notice what's in this picture. Very little of it is technical, from your seat. It's decision-making, coordination, communication, and calm. And almost all of it goes dramatically better if it was planned and rehearsed beforehand. In Lecture Nine, we'll talk about a simple, inexpensive practice called a tabletop exercise, where your leadership team walks through exactly this kind of scenario around a conference table, before it's real.
+
+* * *
+
+Part Twelve. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture: ransomware is a business, run by rational criminals who look for easy entry, weak monitoring, and victims who can't recover on their own. Each of those can be addressed.
+
+Here are your questions and actions.
+
+One. If ransomware hit us at two in the morning on a holiday weekend, who would know, and how quickly? Do we have endpoint detection and response on all our computers and servers, and is someone monitoring its alerts around the clock?
+
+Two. Are our backups protected so that an attacker with administrator access couldn't delete or encrypt them? When did we last test restoring a full critical system from backup, and how long did it take?
+
+Three. Have we decided, in advance, how we'd handle a ransom demand? Who decides, who advises, and who negotiates?
+
+Four. Do we have an incident response firm identified, ideally on retainer, before we need one? Many cyber insurance policies specify which firms you must use, so check your policy.
+
+Five. Do we know how to report to the FBI, and have we agreed that we will?
+
+Six. Can employees install any software they like? If so, should they?
+
+Seven. What sensitive data do we hold that would hurt us if published? Can we hold less of it?
+
+Eight. How does our IT provider protect its remote management tools and its own accounts?
+
+And a human point. Ransomware attacks are traumatic for the people who live through them. IT staff work around the clock for days or weeks. Employees can't do their jobs. Customers are angry. As a leader, your calm, your clear decision-making, and your willingness to bring in outside experts early will matter as much as any technology.
+
+* * *
+
+Part Thirteen. Lecture in Review.
+
+Let me gather this lecture into five big ideas.
+
+First, malware comes in many forms, but the ones that matter most to your business today are infostealers, which feed stolen credentials into the criminal economy, and ransomware.
+
+Second, modern ransomware is a human-operated, step-by-step attack, and it's a franchise industry with developers, affiliates, access brokers, and negotiators. There's almost always a window between the first break-in and the encryption, and organizations with someone watching can catch it.
+
+Third, double extortion means good backups alone don't remove all the pressure, because stolen data can still be published. But backups the attackers can't touch are still the single biggest factor in being able to refuse a ransom.
+
+Fourth, the ransom decision is agonizing, legally complicated, and best made in principle before a crisis, with your lawyer and insurer, never improvised in the middle of one. And report to law enforcement.
+
+And fifth, your IT provider's tools have administrator access to your whole environment. Their security is your security.
+
+If you do one thing this week, find out who would notice, and how quickly, if ransomware started spreading through your network at two in the morning on a holiday weekend.
+
+* * *
+
+Part Fourteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Malware. Malicious software of any kind.
+
+Virus. Malware that attaches to legitimate files and spreads when they're run or shared.
+
+Worm. Malware that spreads by itself across networks.
+
+Trojan horse. Malware disguised as something legitimate.
+
+Spyware. Malware that secretly watches and reports on a victim. A keylogger is spyware that records keystrokes.
+
+Infostealer. Malware built to harvest saved passwords, session cookies, and crypto wallets for resale.
+
+Rootkit. Malware that hides deep in the operating system to stay invisible.
+
+Backdoor. A hidden way into a system that bypasses normal security.
+
+Command and control, or C2. The attacker's server that sends instructions to infected machines and receives stolen data.
+
+Wiper. Malware designed to destroy data permanently.
+
+Cryptojacking. Secretly using a victim's computers or cloud accounts to mine cryptocurrency.
+
+Scareware. Fake alerts that frighten users into installing malware or paying.
+
+Drive-by download. Malware installed just by visiting a compromised website.
+
+Ransomware. Malware that encrypts your files and demands payment for the key.
+
+Ransomware-as-a-service, or RaaS. The criminal franchise model where developers rent ransomware to affiliates for a cut.
+
+Initial access broker. A criminal who breaks into companies and sells that access to others.
+
+Double extortion. Stealing data before encrypting it, and threatening to publish it.
+
+Lateral movement. An attacker moving from the first compromised machine to others inside the network.
+
+Exfiltration. Copying data out of a victim's network.
+
+Dark web. Hidden websites reachable only through special software, home to criminal marketplaces.
+
+Antivirus, or anti-malware. Software that detects and removes known malicious programs.
+
+Endpoint detection and response, or EDR. Software that watches device behavior for attacks and can isolate a device.
+
+Application allowlisting. Allowing only approved software to run.
+
+Next time, we turn from machines to people. We'll explore why the human mind is the most exploited system in cybersecurity: phishing, spear phishing, whaling, smishing, vishing, and the business email compromise schemes that cost American businesses about three billion dollars in reported losses last year alone. We'll study the phone call that took down a casino empire, and a video conference where every single person on the screen, except the victim, was fake.
+
+Thank you for listening. I'll see you in Lecture Seven.

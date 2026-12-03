@@ -1,0 +1,273 @@
+Lecture Thirteen. The Cryptographic Reckoning: Quantum Computers, AI-Discovered Mathematics, and Today's Headline.
+
+Welcome back. This is the lecture this course has been building toward since Lecture Three. Back then, I told you that all of the world's public-key cryptography, the padlock on every website, the signatures on every software update, the key exchanges that protect nearly every secure connection, rests on a belief: that certain math problems are too hard to solve. And I told you there were two known threats to that belief. One is quantum computing. The other is the possibility that someone, human or machine, discovers a cleverer mathematical method.
+
+As I record this course, both of those threats are in the headlines at once. On December second, twenty twenty-six, the National Security Agency issued an advisory urging the owners, operators, and vendors of national security systems to immediately accelerate their move to post-quantum cryptography. And, remarkably, the advisory pointed not only to quantum computing, but to recent discoveries that frontier AI companies had disclosed to the government about the security of some cryptographic systems in use.
+
+In this lecture, we'll explain what quantum computers are and what they would break, why the threat matters today even though the computers don't exist yet, what the new post-quantum algorithms are, how AI entered the story, what the government is requiring and when, and, most importantly for you, what a small or medium-sized business should actually do. I'll try hard to separate signal from noise, because this is a topic that attracts a great deal of both.
+
+* * *
+
+Part One. Two Weeks in November.
+
+Let me tell you how this week came about, because the sequence of events is itself instructive.
+
+The story really begins in July. On July twenty-eighth, twenty twenty-six, Anthropic published two cryptanalysis results produced largely by its unreleased Claude Mythos Preview model. Cryptanalysis means the science of finding weaknesses in cryptographic algorithms. The first result significantly weakened a proposed post-quantum digital signature scheme called HAWK, which was a candidate in a NIST competition for additional signature standards. The AI found a hidden mathematical symmetry in the structure HAWK relies on, which effectively cut its security in half, meaning its keys would need to roughly double in size to stay secure, which erased much of what made it attractive. The second result was a modest improvement on a known attack against a deliberately weakened, reduced-strength version of AES, the symmetric cipher we discussed in Lecture Three. Anthropic stressed that neither result affected any production system. Full-strength AES remains unaffected. HAWK was a candidate, not a deployed standard. That's how cryptography is supposed to work: stress-test the candidates before the world depends on them.
+
+But the July results made one thing clear to cryptographers: AI systems could now make genuine contributions to cryptanalysis, the kind of results that would normally take skilled researchers months of hard work.
+
+Then, in mid-November, rumors began circulating in the cryptography community that an AI lab had found something more significant. Anthropic shared a draft of new research privately with outside cryptographers and the United States government on November sixteenth. A group of independent experts reviewed it and, on November thirtieth, issued an assessment. That same night, Anthropic published four mathematical papers, with discoveries made by an internal research model, and with formal, machine-checked proofs also written by AI.
+
+The headline paper described a quantum algorithm, meaning an algorithm for a future quantum computer, that could, in theory, solve certain structured lattice problems faster than previous methods as those problems grow very large. Why does that matter? Because structured lattice problems are the mathematical foundation of ML-KEM and ML-DSA, the two main post-quantum standards that NIST published in twenty twenty-four, and that the world has started deploying to protect against quantum computers. In other words, AI had found a new theoretical line of attack against the very algorithms meant to replace today's vulnerable ones.
+
+Now, the crucial caveats, which Anthropic and the independent reviewers emphasized. The speed-up appears only at key sizes far larger than those used in real systems. At the sizes actually in use, the new method is much slower than existing attacks, which are themselves far beyond practical reach. The review group described the scale of the attack against real parameters as "galactic." Anthropic said it tried to extend the result into a practical threat and couldn't. Some cryptographers called the coverage over-hyped. One also pointed out that outsiders couldn't access the model that produced the result, and that its cost hadn't been reported. But Anthropic did say the work lowered its long-term confidence in structured lattices, and was a limited signal that further weaknesses could be found. And the review group expected the attack to be improved upon. The open question is whether improvements could bring it close enough to matter.
+
+And then, on December second, the National Security Agency, together with CISA and the White House's Office of the National Cyber Director, issued its guidance. The agencies said that frontier AI companies had responsibly disclosed recent discoveries affecting the security of certain cryptographic systems in use, without naming them, and stated plainly that these did not pose an immediate or widespread threat. But they warned that this threat, alongside the long-standing concern about quantum computing, posed a significant risk to the cryptography protecting sensitive information, and they urged an immediate acceleration of the transition. Financial markets reacted; shares of some companies selling post-quantum products jumped. In the cryptocurrency world, whose security rests heavily on elliptic-curve signatures, prominent figures called for moving to quantum-resistant methods right away. And the chief executive of Cloudflare, one of the internet's largest infrastructure companies, had already begun describing post-quantum cryptography as possibly "post-AI cryptography."
+
+Hold that phrase. It captures the shift. For a decade, the reason to upgrade cryptography was a future machine that might or might not arrive on a particular date. Now there's a second clock: the pace of mathematical discovery, which AI has suddenly accelerated, and which nobody can schedule.
+
+* * *
+
+Part Two. Back to the Hard Problems.
+
+Let's refresh the foundation from Lecture Three, because everything today depends on it.
+
+Symmetric encryption, like AES, uses one shared key to lock and unlock. It's fast and, at full strength with long keys, considered extremely secure, including against quantum computers, as we'll see.
+
+Public-key cryptography uses a key pair: a public key anyone can use, and a private key only the owner holds. It solves the problem of agreeing on keys with strangers over the internet, and it enables digital signatures, which prove who signed something and that it hasn't changed. It's used for key exchange in every secure web connection, for the certificates that identify websites, for signing software updates and firmware, for secure email, for VPNs, for cryptocurrency, and much more.
+
+And public-key cryptography rests on hard math problems. RSA rests on the difficulty of factoring huge numbers. Diffie-Hellman and elliptic-curve cryptography rest on the difficulty of a problem called the discrete logarithm. With ordinary computers and the best known methods, these problems are effectively impossible at the sizes used in practice.
+
+The key insight is this: if those problems become easy, for any reason, then the public-key layer of the internet fails. Not the symmetric layer, mostly. The public-key layer. Key exchanges could be broken, which means recorded encrypted traffic could be decrypted. Signatures could be forged, which means fake software updates, fake certificates, and fake transactions could be made to look genuine.
+
+* * *
+
+Part Three. What Is a Quantum Computer?
+
+Let's talk about the first threat. What is a quantum computer, in plain language?
+
+An ordinary computer stores information in bits, each of which is a zero or a one. Everything your laptop does, it does by manipulating enormous numbers of these bits, one definite state at a time.
+
+A quantum computer uses quantum bits, or qubits. Thanks to the strange rules of quantum physics, a qubit can exist in a combination of zero and one at the same time, a condition called superposition. And multiple qubits can be linked in a way called entanglement, so that their states are correlated in ways that have no everyday equivalent.
+
+You'll often hear that a quantum computer "tries all the answers at once." That's a popular explanation, but it's misleading. If you simply set up all possible answers in superposition and look, you get one random answer, which is useless. The real power comes from interference. A cleverly designed quantum algorithm choreographs the computation so that the paths leading to wrong answers cancel each other out, like waves meeting crest to trough, while the paths leading to the right answer reinforce each other. When you finally measure, the right answer is very likely to appear. This only works for problems with a special mathematical structure. For most everyday tasks, quantum computers offer no advantage at all. But for a few specific problems, including, unfortunately, the ones underneath public-key cryptography, the advantage is enormous.
+
+There's a big catch. Qubits are incredibly fragile. The slightest disturbance, heat, vibration, stray electromagnetic fields, destroys their quantum state, a problem called decoherence. Today's quantum computers make frequent errors. To do long, reliable computations, you need quantum error correction, which combines many physical qubits, potentially hundreds or thousands, to form a single reliable logical qubit. Building machines with enough high-quality qubits, and enough error correction, to run cryptographically meaningful algorithms is an extraordinary engineering challenge, and it hasn't been done yet.
+
+The term for the machine everyone's worried about is a cryptographically relevant quantum computer, abbreviated CRQC: a quantum computer powerful enough to break today's public-key cryptography in a practical amount of time. As of this recording, no such machine is publicly known to exist. Major companies and governments are investing heavily, progress in error correction has been real, and estimates of how many qubits would be required have come down over the years. Credible experts' estimates for when a cryptographically relevant machine might arrive range from the early twenty-thirties to much later, and a few doubt it will ever be practical. Google, for its part, set itself a public target of completing its own migration to post-quantum cryptography by twenty twenty-nine, which tells you how seriously one of the leading quantum computing companies takes the threat.
+
+* * *
+
+Part Four. Shor, Grover, and What Breaks.
+
+Two quantum algorithms define the threat.
+
+The first, and by far the most important, is Shor's algorithm, published by the mathematician Peter Shor in nineteen ninety-four. Shor's algorithm efficiently solves both factoring and the discrete logarithm problem on a sufficiently large quantum computer. That means it would break RSA, Diffie-Hellman, and elliptic-curve cryptography, essentially all the public-key cryptography in widespread use today. Not weaken. Break. A cryptographically relevant quantum computer running Shor's algorithm could derive private keys from public keys.
+
+The second is Grover's algorithm, from nineteen ninety-six. Grover's algorithm speeds up brute force searching. Its effect on symmetric encryption is real but manageable: it roughly halves the effective strength of a key. So a one hundred twenty-eight bit AES key would have roughly the strength of a sixty-four bit key against a quantum attacker, which is considered too weak for long-term security, but a two hundred fifty-six bit AES key would retain roughly one hundred twenty-eight bits of strength, which is very strong. The fix for Grover is simply to use longer keys, which most modern systems already support. Similarly, hash functions like SHA-2 remain secure at larger output sizes.
+
+So here's the summary you should remember. Quantum computers threaten public-key cryptography catastrophically and symmetric cryptography only mildly. The world's urgent task is replacing the public-key algorithms: the ones used for key exchange and for digital signatures. The symmetric parts mostly need longer keys.
+
+* * *
+
+Part Five. Harvest Now, Decrypt Later.
+
+If cryptographically relevant quantum computers don't exist yet, why is the NSA saying "immediately"? Why not wait until one appears?
+
+The answer has a memorable name: harvest now, decrypt later. Sometimes it's called "store now, decrypt later." An adversary records encrypted data today, internet traffic, stolen encrypted files, intercepted communications, and simply stores it. They can't read it yet. But once a quantum computer, or a new mathematical method, can break the key exchange that protected it, they decrypt it all, retroactively.
+
+Intelligence agencies are widely believed to be doing exactly this, storing vast amounts of encrypted traffic. For them, it's a rational bet. Storage is cheap, and some secrets remain valuable for decades: diplomatic communications, military plans, intelligence sources, trade negotiations, and, closer to your world, trade secrets, product designs, merger plans, medical records, legal strategy, and personal information.
+
+This leads to a very useful way of thinking about timing, often credited to the quantum security researcher Michele Mosca, and sometimes called Mosca's inequality. Think about three numbers. First, how many years must your data stay secret? Call that its shelf life. Second, how many years will it take you to migrate your systems to quantum-resistant cryptography? Third, how many years until a cryptographically relevant quantum computer, or an equivalent mathematical break, exists? If the shelf life plus the migration time is greater than the time until the threat arrives, you're already too late for some of your data. Any data you protect today with vulnerable cryptography, and that an adversary records, will be exposed while it still matters.
+
+Let's apply that. Suppose your company's product designs must stay confidential for ten years, and migrating your systems will take five years, which is not unusual for an organization's full cryptographic estate. That's fifteen years. If the threat arrives in less than fifteen years, data you transmit today is at risk. Under almost any expert's timeline, that's a real concern.
+
+Now, an important nuance for business leaders. Harvest now, decrypt later is mainly a threat to confidentiality, and it's mainly relevant to data that's both valuable for a long time and likely to be captured by a sophisticated adversary, such as a nation-state. If your sensitive data has a short shelf life, or you're unlikely to be targeted by actors who store traffic at scale, the urgency for you is lower. But for businesses in defense supply chains, critical infrastructure, health care, finance, legal services, and advanced technology, it's a genuine present-day consideration.
+
+Digital signatures face a different problem. A future quantum computer can't retroactively forge a signature you made in the past in a way that matters much, because the moment has passed. The danger is forward-looking: once signatures can be forged, attackers could forge software updates, firmware, certificates, and documents. That matters most for things with long lives. Consider a piece of industrial equipment, a medical device, a car, or a satellite that will be in service for fifteen or twenty years, and that verifies its firmware updates using a signature algorithm burned into its hardware. If that algorithm becomes forgeable during the device's lifetime, an attacker could push malicious firmware, and the device might not be able to be upgraded to a new algorithm. That's why the NSA guidance puts special emphasis on quantum-resistant firmware signatures and hardware roots of trust, and why it warns that failing to build quantum resistance into equipment you buy today can create persistent vulnerabilities that require costly hardware replacement later.
+
+* * *
+
+Part Six. The New Algorithms.
+
+So what replaces the vulnerable algorithms? The answer is post-quantum cryptography, abbreviated PQC: new public-key algorithms designed to resist attack by both ordinary and quantum computers. Note the name: post-quantum cryptography runs on ordinary computers, today. It's not quantum technology. It's just math that, as far as anyone knows, quantum computers can't efficiently solve.
+
+In twenty sixteen, NIST launched an open, international competition, much like the one that produced AES, inviting cryptographers to submit candidate algorithms and then attack each other's designs. Dozens were submitted. Over several rounds, many were weakened or broken outright. In one memorable case in twenty twenty-two, a promising candidate that had survived several rounds was broken by two researchers using a single ordinary computer in about an hour, a vivid reminder of why public scrutiny matters.
+
+In August of twenty twenty-four, NIST published the first three finalized standards. You should know their names, because you'll see them in vendor materials and government guidance.
+
+ML-KEM, which stands for Module-Lattice-Based Key-Encapsulation Mechanism. This is the replacement for key exchange, the job that Diffie-Hellman and elliptic-curve methods do today. It was developed from a submission called CRYSTALS-Kyber, so you'll often hear it called Kyber.
+
+ML-DSA, Module-Lattice-Based Digital Signature Algorithm, the main replacement for digital signatures. It was formerly called Dilithium.
+
+And SLH-DSA, Stateless Hash-Based Digital Signature Algorithm, a signature scheme built on hash functions rather than lattices. It's slower and produces larger signatures, but it rests on very conservative, well-understood assumptions, so it serves as a backup in case lattice-based signatures run into trouble.
+
+NIST has also selected additional algorithms, including a signature scheme derived from a design called Falcon, and, in twenty twenty-five, a backup key-establishment algorithm called HQC, based on different mathematics from lattices, precisely to provide diversity. And it has continued an additional competition for more signature schemes, the competition in which HAWK was a candidate.
+
+What's a lattice? Picture a grid of points, like the intersections on a sheet of graph paper, but extended into hundreds of dimensions, and slightly skewed. Lattice-based cryptography relies on problems like this: given a point somewhere in that vast, many-dimensional space, find the nearest point on the grid. In two or three dimensions, that's easy. In hundreds of dimensions, with a deliberately awkward description of the grid, it's believed to be extraordinarily hard, for ordinary computers and quantum computers alike. The "module" in ML-KEM and ML-DSA refers to the particular structured kind of lattice used, which makes the algorithms efficient. That structure is exactly what Anthropic's new theoretical attack targets, which is why the research attracted so much attention.
+
+Post-quantum algorithms come with trade-offs. Their keys and signatures are generally much larger than elliptic-curve ones, sometimes by a factor of ten or more, which can strain systems with tight limits on message sizes, like some network protocols, smart cards, and small embedded devices. Performance is generally good on modern computers. And because they're newer, they have had less time under scrutiny, and less time for implementations to mature. Remember Heartbleed: even a mathematically sound algorithm can be undermined by a buggy implementation.
+
+* * *
+
+Part Seven. Already in Your Pocket: Hybrids.
+
+Here's something many business leaders don't realize: post-quantum cryptography is already protecting some of your communications.
+
+In twenty twenty-three, the messaging app Signal added post-quantum protection to its encryption. In twenty twenty-four, Apple announced post-quantum protection for iMessage, and Google's Chrome browser began using a post-quantum key exchange by default when connecting to websites that support it. Major infrastructure providers like Cloudflare have enabled post-quantum key exchange broadly, so a large and growing share of web traffic is already protected against harvest now, decrypt later.
+
+Most of these deployments use an approach called hybrid cryptography: combining a classic algorithm and a post-quantum algorithm together, so that an attacker must break both to read the data. Chrome's approach, for example, pairs ML-KEM with a well-established elliptic-curve method. The logic is defense in depth applied to mathematics. If the new post-quantum algorithm turns out to have a flaw nobody's discovered yet, the classic algorithm still protects you against today's computers. If a quantum computer arrives, the post-quantum algorithm protects you. You're covered unless both fail.
+
+Given this week's news, hybrid designs look wiser than ever. And so does a principle called crypto-agility: designing systems so that cryptographic algorithms can be swapped out quickly when one is weakened, without rebuilding everything. The independent review group that assessed Anthropic's lattice research recommended exactly these things: use the highest security level each application can support, combine schemes built on different mathematical foundations, design systems so that one scheme can be swapped out quickly, and prioritize standardizing additional schemes based on diverse designs. Crypto-agility is perhaps the single most important long-term lesson of this entire lecture. The question is no longer only "which algorithm is safe?" It's "how quickly can we change algorithms when the answer changes?"
+
+* * *
+
+Part Eight. The Second Clock: AI and Cryptanalysis.
+
+Let's dwell on what's genuinely new this year, because it changes how you should think about cryptographic risk.
+
+For the past decade, post-quantum planning has revolved around a single question: when will a cryptographically relevant quantum computer arrive? That's a hard engineering question, but it's a visible one. You can watch the progress in qubit counts, error rates, and published research. The threat has a trajectory.
+
+Mathematical breakthroughs are different. They're sudden. A new idea can turn a problem everyone believed was hard into one that's merely difficult, or occasionally into one that's easy, overnight, with no warning and no hardware required. Historically, such breakthroughs in cryptanalysis came from a relatively small community of human experts, at a human pace. The broken post-quantum finalist in twenty twenty-two was a reminder that it can happen, but it was a rare event.
+
+What changed in twenty twenty-six is that AI systems began contributing to this kind of mathematics, and at a pace and scale no human community can match. Anthropic reported that its HAWK result was achieved mostly autonomously. Its November lattice papers came with formal proofs written by AI and checked by machine. And this is only the beginning; other AI developers are surely applying their own models to cryptanalysis, and not all of them will publish.
+
+Here's the balanced way to read it. Nothing deployed has been broken. The lattice result, against real-world parameters, is astronomically far from practical. The standards remain the best available protection, and every serious voice, including Anthropic, the independent reviewers, NIST, and the NSA, says to keep migrating to them. Indeed, the NSA's required algorithm suite for national security systems, called CNSA two point oh, includes ML-KEM and ML-DSA at their highest security levels.
+
+But there's now more uncertainty about how long any particular algorithm will remain secure, and the uncertainty applies to both the old and the new. That's why the NSA advisory paired AI with quantum, and why it said "immediately." The rational response to that uncertainty isn't panic, and it isn't paralysis. It's three things: move off the algorithms we know are vulnerable to quantum attack, use hybrids and diversity so that no single mathematical failure is catastrophic, and build the agility to change again quickly.
+
+And there's a hopeful flip side. The same AI capabilities that find weaknesses can be used to vet new algorithms far more thoroughly before the world depends on them, which is exactly what happened with HAWK: a weakness found in a candidate, before deployment, at a cost of nothing but a revised competition. That's cryptography working as intended, sped up.
+
+* * *
+
+Part Nine. The Policy Landscape.
+
+Let's walk through the government actions that set the timeline, because they flow down to private companies, especially those that sell to the government.
+
+In twenty twenty-two, the United States issued a national security memorandum directing federal agencies to prepare for the transition to post-quantum cryptography, with a goal of mitigating as much quantum risk as feasible by twenty thirty-five. Congress passed a law, the Quantum Computing Cybersecurity Preparedness Act, requiring federal agencies to inventory their vulnerable cryptography.
+
+Also in twenty twenty-two, the NSA published CNSA two point oh, the Commercial National Security Algorithm Suite two point oh, its required set of quantum-resistant algorithms for national security systems, meaning systems handling classified or military-critical information. It set a phased timeline, with a goal of all national security systems being quantum-resistant by twenty thirty-five, and with new acquisitions expected to support the new algorithms starting around the beginning of twenty twenty-seven, which is just weeks away as I record this. Software and firmware signing were among the first priorities.
+
+In August of twenty twenty-four, NIST finalized its first three standards, as we discussed. NIST has also published a transition roadmap, which targets retiring today's quantum-vulnerable public-key algorithms by twenty thirty-five, with earlier deadlines, around twenty thirty, for the most sensitive systems.
+
+Then, in twenty twenty-six, the pace accelerated sharply. The Department of Defense, now often called the Department of War, released a post-quantum cryptography strategy calling for quantum-resistant cryptography on high-impact systems by twenty thirty and across the force by twenty thirty-one. In June, the President signed Executive Order fourteen four twelve, titled "Securing the Nation Against Advanced Cryptographic Attacks," directing federal agencies to speed their migration. Agencies had to name a post-quantum migration lead within thirty days and complete cryptographic inventories within ninety days, and high-value systems must move to quantum-resistant key establishment by the end of twenty thirty and quantum-resistant digital signatures by the end of twenty thirty-one. An Office of Management and Budget memo turned the order into operational requirements. And the order set in motion rules to push post-quantum requirements into federal contracts, with the federal acquisition rules council due to propose a rule on contractor requirements around now, in December of twenty twenty-six.
+
+And then today's NSA advisory, which urged national security system owners, operators, and vendors to act immediately. Its recommended actions included inventorying cryptographic dependencies; upgrading network connections to TLS one point three with approved post-quantum settings and blocking fallback to older, classical-only settings; modernizing certificate authorities and hardware roots of trust to be quantum-resistant, prioritizing quantum-resistant signatures for firmware; removing encryption methods not approved for national security use; and building CNSA two point oh requirements into acquisitions, so that new equipment doesn't lock in vulnerable cryptography for its whole lifetime.
+
+If you're not a federal contractor, none of these deadlines apply to you directly. But they matter to you anyway. They will drive the roadmaps of the vendors you buy from, because the federal government is a huge customer. They'll shape what large companies demand of their suppliers. And they're a strong signal of how seriously the people with the most information take this risk.
+
+* * *
+
+Part Ten. What a Small or Medium-Sized Business Should Actually Do.
+
+Now, the most important part of this lecture. What should you, the chief executive of a company with fifty or five hundred employees, actually do?
+
+First, the reassuring part. You will not be implementing post-quantum algorithms yourself. For most businesses, the migration will arrive through vendors: browser makers, operating system makers, cloud and software-as-a-service providers, VPN and firewall vendors, certificate providers, payment processors, and phone makers. Much of it will arrive as ordinary updates. Some of it already has. Your role is to make sure it reaches you, to avoid getting stuck with equipment that can't be upgraded, and to protect your most sensitive long-lived data in the meantime.
+
+Second, the timeline matters for you mostly through procurement and equipment lifetimes. Anything you buy now that will be in service in the early twenty-thirties should be able to support post-quantum cryptography, or be upgradable to it.
+
+Here's a practical, proportionate plan.
+
+Step one: assign an owner and start a cryptographic inventory. A cryptographic inventory is a list of where your business depends on public-key cryptography. You don't need a perfect, exhaustive inventory to start. Begin with the major categories. Your website and customer portals. Your VPN and remote access. Your email. Your cloud and software-as-a-service providers. Certificates your company issues or manages. Software or firmware that you sign or that signs updates for you. Your payment systems. Long-lived devices and equipment: building systems, manufacturing equipment, medical or laboratory devices, vehicles, and anything else expected to last a decade or more. Your IT provider or virtual CISO can lead this. Specialized discovery tools exist, and many security vendors now offer cryptographic inventory services.
+
+Step two: classify your data by shelf life. Which of your data would still hurt you if it were exposed in ten or fifteen years? Long-term trade secrets, product designs, long-running legal matters, health information, and personal information that doesn't change, like Social Security numbers and dates of birth. That's the data for which harvest now, decrypt later matters. For that data, prioritize post-quantum protection in transit, and consider whether you need to keep it at all.
+
+Step three: ask your vendors for their post-quantum roadmaps. For your critical vendors, ask a few simple questions. Do your products support NIST's post-quantum standards, ML-KEM and ML-DSA, today, and if not, when? Do you use hybrid approaches? Are your products crypto-agile, meaning can algorithms be updated without replacing hardware? For anything we buy now, will it receive post-quantum updates over its lifetime? Vendors who can't answer these questions clearly in twenty twenty-seven should worry you.
+
+Step four: put it in your procurement standards. For new purchases of network equipment, security appliances, long-lived devices, and major software, include requirements for post-quantum support or a credible upgrade path, and crypto-agility. If you're a federal contractor, watch for the new contract rules and the CNSA two point oh timeline, which may require it.
+
+Step five: do the basics that prepare you. Upgrade to TLS one point three everywhere you can, and retire old versions. Make sure symmetric encryption uses strong, long keys, such as AES with two hundred fifty-six bit keys, especially for long-term data at rest. Keep systems updated so you receive post-quantum improvements as vendors ship them. And retire end-of-life equipment that will never get them.
+
+Step six: don't panic, and don't buy snake oil. There will be vendors selling "quantum-proof" products of dubious value, and lots of urgent marketing. Be particularly skeptical of anything that claims to solve the problem with exotic hardware, rather than the NIST-standard algorithms. Some legitimate technologies, like quantum key distribution, which uses quantum physics to share keys over special links, have niche uses, but both the NSA and Britain's National Cyber Security Centre have said they don't recommend relying on them for most purposes, and they're not a substitute for post-quantum cryptography. For a business your size, the path is standard algorithms, delivered by your mainstream vendors, with agility.
+
+And remember perspective. Your biggest cyber risks this year are still the ones we covered in Lectures Four through Seven: stolen credentials, unpatched systems, ransomware, and payment fraud. Post-quantum migration is a multi-year program that should run in the background of your security work, not displace it. Today's NSA advisory is a signal to start, or speed up, that program. It is not a sign that your encrypted data is being read today.
+
+* * *
+
+Part Eleven. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture: the public-key cryptography that protects the internet rests on math problems that are threatened on two clocks, quantum computing and AI-accelerated mathematical discovery. Nothing deployed is broken today, but the migration takes years, some data must stay secret for decades, and long-lived equipment bought now will still be running when the threat matures. The answer is a steady, proportionate migration program built on standard algorithms, hybrids, and crypto-agility.
+
+Here are your questions.
+
+One. Who owns post-quantum readiness in our company?
+
+Two. Do we have even a rough inventory of where we depend on public-key cryptography, including long-lived devices and equipment?
+
+Three. Which of our data needs to stay confidential for ten years or more, and how is it protected in transit and at rest?
+
+Four. Have we asked our critical vendors for their post-quantum roadmaps? What did they say?
+
+Five. Do our procurement standards require post-quantum support or an upgrade path for long-lived purchases?
+
+Six. Are we a federal contractor or in a federal supply chain? If so, what do the new contract rules and the CNSA two point oh timeline require of us, and when?
+
+Seven. Are we using TLS one point three and strong symmetric encryption, and retiring equipment that can't be upgraded?
+
+* * *
+
+Part Twelve. Lecture in Review.
+
+Here are the five big ideas from this lecture.
+
+First, quantum computers would break today's public-key cryptography, RSA and elliptic curves, catastrophically, while only modestly weakening symmetric encryption like AES, which longer keys fix.
+
+Second, the threat matters now because of harvest now, decrypt later, and because equipment bought today will still be running when the threat matures. If your data's shelf life plus your migration time exceeds the time until the threat arrives, you're already late.
+
+Third, the replacements exist. ML-KEM and ML-DSA are NIST standards, already protecting much web and messaging traffic, usually in hybrid combination with classic algorithms.
+
+Fourth, AI has added a second, unpredictable clock: mathematical discovery. This year's results don't break anything deployed, but they lower confidence that any algorithm is permanent, which makes hybrid designs, diversity, and crypto-agility essential. That's the context for today's NSA advisory.
+
+And fifth, for a small or medium-sized business, the migration mostly arrives through vendors. Your job is to assign an owner, start an inventory, identify long-lived sensitive data, ask vendors for their roadmaps, build post-quantum requirements into procurement, and avoid snake oil, without letting this displace the more immediate risks from earlier lectures.
+
+If you do one thing this week, ask your three most important technology vendors for their post-quantum roadmaps, and note how clearly they answer.
+
+* * *
+
+Part Thirteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Cryptanalysis. The science of finding weaknesses in cryptographic algorithms.
+
+Quantum computer. A computer that uses quantum physics to solve certain mathematical problems vastly faster than ordinary computers.
+
+Qubit. The basic unit of quantum information, which can exist in a combination of zero and one.
+
+Superposition, entanglement, and interference. The quantum effects that quantum algorithms exploit. Decoherence is the fragility that makes quantum computers hard to build, and error correction is the technique for overcoming it.
+
+Cryptographically relevant quantum computer, or CRQC. A quantum computer powerful enough to break today's public-key cryptography.
+
+Shor's algorithm. A quantum algorithm that would break RSA and elliptic-curve cryptography.
+
+Grover's algorithm. A quantum search speed-up that weakens symmetric encryption somewhat, fixed by using longer keys.
+
+Harvest now, decrypt later. Recording encrypted data today in order to decrypt it once the cryptography can be broken.
+
+Mosca's inequality. If the years your data must stay secret plus the years your migration takes exceed the years until the threat arrives, you're already late.
+
+Post-quantum cryptography, or PQC. New public-key algorithms, running on ordinary computers, designed to resist both classical and quantum attacks.
+
+Lattice-based cryptography. Cryptography built on hard problems involving grids of points in many dimensions.
+
+ML-KEM. NIST's standard post-quantum algorithm for establishing shared keys, formerly called Kyber.
+
+ML-DSA. NIST's standard post-quantum digital signature algorithm, formerly called Dilithium.
+
+SLH-DSA. A hash-based post-quantum signature standard, a conservative backup.
+
+Hybrid cryptography. Using a classic and a post-quantum algorithm together, so an attacker must break both.
+
+Crypto-agility. Designing systems so cryptographic algorithms can be swapped quickly when one is weakened.
+
+Cryptographic inventory. A list of everywhere your business uses cryptography, and which algorithms. The first step of migration.
+
+CNSA two point oh. The NSA's required suite of quantum-resistant algorithms for national security systems.
+
+Hardware root of trust. The security foundation built into a device's hardware, which verifies that its firmware and software are genuine.
+
+Next time is our final lecture. We'll step back from the details and ask the biggest question of all: where is this arms race going? Will AI ultimately favor attackers or defenders? Is there a future in which software is secure by default, in which deepfakes are routinely unmasked, in which the defender's advantages finally win out? Or are we headed for permanent instability? I'll lay out the strongest arguments on each side, sketch a few possible futures, and offer a vision of where things might stabilize, if they ever do, and what that means for how you lead your business through the transition.
+
+Thank you for listening. I'll see you in our final lecture, Lecture Fourteen.

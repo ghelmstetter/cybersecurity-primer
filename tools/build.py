@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Voice the course lectures with Gemini TTS and publish an RSS podcast feed.
+
+Adapted from the AI News Digest build (same TTS calls, chunk size and Whisper QA).
+
+Layout:
+  scripts/lectureNN.txt     clean lecture script (also used for the PDF guides)
+  scripts/lectureNN.json    {"title": ..., "description": ...}
+  data/pronunciation.json   respellings applied only to the text sent to TTS
+  guides/*.pdf              companion PDFs, published alongside the audio
+  site/                     checkout of gh-pages (what gets published)
+    episodes/lectureNN.mp3, guides/*.pdf, qa/lectureNN.txt, feed.xml, cover.png
+
+Env: GEMINI_API_KEY, TTS_MODEL, TTS_VOICE, TTS_STYLE, MAX_LECTURES (per run), REDO (e.g. "3,7"),
+     FAKE_TTS=1 (local test: silent audio, no API), BASE_URL.
+"""
+import base64, datetime as dt, email.utils, glob, html, json, os, re, shutil, struct, subprocess, sys, time
+import urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+EP_DIR = os.path.join(SITE, "episodes")
+QA_DIR = os.path.join(SITE, "qa")
+BASE_URL = os.environ.get("BASE_URL", "https://ghelmstetter.github.io/cybersecurity-primer").rstrip("/")
+MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts")
+VOICE = os.environ.get("TTS_VOICE", "Charon")
+STYLE = os.environ.get("TTS_STYLE", "Warm, clear, authoritative university lecturer speaking to business leaders. "
+                       "Measured, unhurried lecture pace with natural pauses between ideas.")
+MAX_LECTURES = int(os.environ.get("MAX_LECTURES", "3") or 3)
+FAKE = os.environ.get("FAKE_TTS") == "1"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
+WPM = float(os.environ.get("EXPECTED_WPM", "150"))
+TITLE = "Locks, Keys, and Machines That Think"
+FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
+             "businesses: from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography.")
+RATE = 24000
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------- text preparation ----------
+def apply_pronunciation(text):
+    rep = json.load(open(os.path.join(ROOT, "data", "pronunciation.json")))["replacements"]
+    for key in sorted(rep, key=len, reverse=True):
+        if rep[key] != key:
+            text = re.sub(r"(?<![\w-])" + re.escape(key) + r"(?![\w-])", rep[key], text)
+    return re.sub(r"\.\.(?!\.)", ".", text)  # "D.N.S.." at sentence end -> "D.N.S."
+
+
+def segments(text, limit=900):
+    """Yield ('speech', chunk) and ('pause', seconds). One paragraph per request (long requests caused repeats)."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    out = []
+    for p in paras:
+        if p == "* * *":
+            out.append(("pause", 1.6)); continue
+        if len(p) <= limit:
+            out.append(("speech", p)); continue
+        buf = ""
+        for s in re.split(r"(?<=[.!?])\s+", p):
+            if buf and len(buf) + len(s) + 1 > limit:
+                out.append(("speech", buf.strip())); buf = ""
+            buf += s + " "
+        if buf.strip():
+            out.append(("speech", buf.strip()))
+    return out
+
+
+# ---------- Gemini TTS (same request shapes as the AI News Digest) ----------
+def post(url, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(r.read())
+
+
+def find_audio(obj):
+    best, stack = "", [obj]
+    while stack:
+        o = stack.pop()
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "data" and isinstance(v, str) and len(v) > len(best):
+                    best = v
+                else:
+                    stack.append(v)
+        elif isinstance(o, list):
+            stack.extend(o)
+    return base64.b64decode(best) if best else b""
+
+
+def pcm_to_wav(pcm, rate=RATE):
+    hdr = b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+    return hdr + b"data" + struct.pack("<I", len(pcm)) + pcm
+
+
+def tts(text):
+    if FAKE:  # silent audio of the expected length, for local pipeline tests
+        return pcm_to_wav(b"\x00\x00" * int(RATE * len(text.split()) / WPM * 60))
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    attempts = [
+        ("interactions", f"{base}/interactions", {
+            "model": MODEL,
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": text,
+                        "annotations": [{"type": "speech_metadata", "style": STYLE}]}]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": VOICE}]},
+        }),
+        ("generateContent", f"{base}/models/{MODEL}:generateContent", {
+            "contents": [{"parts": [{"text": text, "speech_metadata": {"style": STYLE}}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}},
+        }),
+        ("generateContent-plain", f"{base}/models/{MODEL}:generateContent", {
+            "contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}},
+        }),
+    ]
+    errors = []
+    for name, url, body in attempts:
+        for attempt in range(4):
+            try:
+                audio = find_audio(post(url, body))
+                if not audio:
+                    raise RuntimeError("response contained no audio")
+                return audio if audio[:4] == b"RIFF" else pcm_to_wav(audio)
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")[:500]
+                errors.append(f"{name}: HTTP {e.code} {msg}")
+                if e.code in (429, 500, 502, 503, 504):
+                    time.sleep(15 * (attempt + 1)); continue
+                break
+            except Exception as e:
+                errors.append(f"{name}: {e}")
+                time.sleep(5)
+    raise RuntimeError("TTS failed:\n" + "\n".join(errors))
+
+
+# ---------- QA (same checks as the AI News Digest) ----------
+_WHISPER = None
+
+
+def words(s):
+    return re.sub(r"[^a-z0-9 ]", " ", s.lower().replace("-", " ")).split()
+
+
+def wav_seconds(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+def check_audio(wav, text):
+    global _WHISPER
+    want = words(re.sub(r"\b((?:[A-Za-z]\.){2,})", lambda m: m.group(1).replace(".", ""), text))
+    secs = wav_seconds(wav)
+    ratio = secs / max(1, len(want) / WPM * 60)
+    if FAKE:
+        return True, f"length={ratio:.2f}x (fake)", 0, secs
+    if _WHISPER is None:
+        from faster_whisper import WhisperModel
+        _WHISPER = WhisperModel("base.en", device="cpu", compute_type="int8")
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", wav, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    segs, _ = _WHISPER.transcribe(np.frombuffer(raw, dtype=np.float32), beam_size=1)
+    heard = words(" ".join(s.text for s in segs))
+
+    def grams(ws, n=6):
+        g = {}
+        for k in range(len(ws) - n + 1):
+            t = tuple(ws[k:k + n]); g[t] = g.get(t, 0) + 1
+        return g
+    hg, wg = grams(heard), grams(want)
+    repeated = [" ".join(t) for t, c in hg.items() if c > max(1, wg.get(t, 0))]
+    ok = not repeated and 0.65 <= ratio <= 1.50
+    reason = f"length={ratio:.2f}x expected" + (f"; repeated: '{repeated[0]}'" if repeated else "")
+    return ok, reason, len(repeated) + abs(1 - ratio), secs
+
+
+# ---------- building ----------
+def silence_wav(path, seconds):
+    open(path, "wb").write(pcm_to_wav(b"\x00\x00" * int(RATE * seconds)))
+
+
+def make_episode(n, report):
+    src = os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")
+    raw = open(src, encoding="utf-8").read()
+    text = apply_pronunciation(raw)
+    segs = segments(text)
+    tmp = os.path.join(ROOT, f".parts{n:02d}")
+    os.makedirs(tmp, exist_ok=True)
+    listing, spoken, total = [], 0, 0.0
+    gap = os.path.join(tmp, "gap.wav"); silence_wav(gap, 0.55)
+    nspeech = sum(1 for k, _ in segs if k == "speech")
+    for i, (kind, val) in enumerate(segs):
+        if kind == "pause":
+            p = os.path.join(tmp, f"{i:04d}.wav"); silence_wav(p, val)
+            listing.append(f"file '{p}'"); total += val; continue
+        spoken += 1
+        wav = os.path.join(tmp, f"{i:04d}.wav")
+        if os.path.exists(wav + ".ok"):  # resume after a timeout
+            listing += [f"file '{wav}'", f"file '{gap}'"]; total += wav_seconds(wav) + 0.55; continue
+        log(f"  lecture {n} chunk {spoken}/{nspeech} ({len(val)} chars)")
+        best = None
+        for attempt in range(1, 5):
+            open(wav, "wb").write(tts(val))
+            try:
+                ok, reason, score, secs = check_audio(wav, val)
+            except Exception as e:
+                ok, reason, score, secs = True, f"NOT CHECKED ({type(e).__name__}: {e})", 0, wav_seconds(wav)
+                report.append(f"chunk {spoken}: WARNING - audio not checked: {e}")
+            if best is None or score < best[0]:
+                best = (score, open(wav, "rb").read(), reason, ok, secs)
+            if ok:
+                break
+            log(f"    attempt {attempt} REJECTED ({reason})")
+        open(wav, "wb").write(best[1]); open(wav + ".ok", "w").close()
+        report.append(f"chunk {spoken}: {'OK' if best[3] else 'WARNING - best of 4 attempts still off'} "
+                      f"({best[2]}) :: {val[:60]}...")
+        listing += [f"file '{wav}'", f"file '{gap}'"]; total += best[4] + 0.55
+    lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("\n".join(listing))
+    os.makedirs(EP_DIR, exist_ok=True)
+    mp3 = os.path.join(EP_DIR, f"lecture{n:02d}.mp3")
+    title = raw.splitlines()[0].strip()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000",
+                    "-codec:a", "libmp3lame", "-b:a", "64k",
+                    "-metadata", f"title={title}", "-metadata", f"album={TITLE}", "-metadata", f"artist={TITLE}",
+                    "-metadata", f"track={n}", mp3], check=True)
+    shutil.rmtree(tmp)
+    report.insert(0, f"Lecture {n}: {len(raw.split())} words, {total/60:.1f} minutes, "
+                     f"{len(raw.split())/(total/60):.0f} words per minute overall")
+    return total
+
+
+def meta(n):
+    m = json.load(open(os.path.join(ROOT, "scripts", f"lecture{n:02d}.json")))
+    return m["title"], m["description"]
+
+
+def build_feed():
+    items = []
+    base_date = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
+    for mp3 in sorted(glob.glob(os.path.join(EP_DIR, "lecture*.mp3")), reverse=True):
+        n = int(re.search(r"(\d+)", os.path.basename(mp3)).group(1))
+        title, desc = meta(n)
+        guide = f"{BASE_URL}/guides/Lecture {n:02d} Companion Guide.pdf".replace(" ", "%20")
+        desc_full = f"{desc} Companion guide (PDF): {guide}"
+        secs = int(wav_seconds(mp3))
+        pub = base_date + dt.timedelta(minutes=n)  # strictly increasing so apps keep course order
+        items.append(f"""    <item>
+      <title>{html.escape(title)}</title>
+      <itunes:episode>{n}</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>{html.escape(desc_full)}</description>
+      <link>{guide}</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-{n:02d}{redo_suffix(n)}</guid>
+      <pubDate>{email.utils.format_datetime(pub)}</pubDate>
+      <enclosure url="{BASE_URL}/episodes/lecture{n:02d}.mp3" length="{os.path.getsize(mp3)}" type="audio/mpeg"/>
+      <itunes:duration>{secs // 60}:{secs % 60:02d}</itunes:duration>
+    </item>""")
+    now = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{TITLE}</title>
+    <link>{BASE_URL}/</link>
+    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>{html.escape(FEED_DESC)}</description>
+    <language>en-us</language>
+    <lastBuildDate>{now}</lastBuildDate>
+    <itunes:author>{TITLE}</itunes:author>
+    <itunes:image href="{BASE_URL}/cover.png"/>
+    <itunes:type>serial</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <itunes:category text="Technology"/>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    open(os.path.join(SITE, "feed.xml"), "w", encoding="utf-8").write(feed)
+    open(os.path.join(SITE, "index.html"), "w").write(
+        '<!doctype html><meta name="robots" content="noindex"><title>Nothing here</title>')
+    open(os.path.join(SITE, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
+    open(os.path.join(SITE, ".nojekyll"), "w").close()
+
+
+def redone():
+    f = os.path.join(QA_DIR, "redone.txt")
+    return dict(l.split() for l in open(f).read().splitlines() if l.strip()) if os.path.exists(f) else {}
+
+
+def redo_suffix(n):
+    v = redone().get(str(n))
+    return f"-v{v}" if v else ""
+
+
+def main():
+    os.makedirs(EP_DIR, exist_ok=True); os.makedirs(QA_DIR, exist_ok=True)
+    os.makedirs(os.path.join(SITE, "guides"), exist_ok=True)
+    for f in glob.glob(os.path.join(ROOT, "guides", "*.pdf")):
+        shutil.copy(f, os.path.join(SITE, "guides"))
+    cover = os.path.join(ROOT, "tools", "cover.png")
+    if os.path.exists(cover):
+        shutil.copy(cover, os.path.join(SITE, "cover.png"))
+    # redo.txt lists lecture numbers to re-voice once; site/qa/redone.txt records "N version"
+    wanted = set(open(os.path.join(ROOT, "redo.txt")).read().split()) if os.path.exists(os.path.join(ROOT, "redo.txt")) else set()
+    forced = set(x.strip() for x in os.environ.get("REDO", "").split(",") if x.strip())
+    done = redone()
+    made = 0
+    for n in range(1, 15):
+        if not os.path.exists(os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")):
+            continue
+        mp3 = os.path.join(EP_DIR, f"lecture{n:02d}.mp3")
+        redo = str(n) in forced or (str(n) in wanted and str(n) not in done)
+        if os.path.exists(mp3) and not redo:
+            continue
+        if made >= MAX_LECTURES:
+            break
+        if not API_KEY and not FAKE:
+            sys.exit("GEMINI_API_KEY secret is not set")
+        log(f"Generating lecture {n}")
+        report = []
+        make_episode(n, report)
+        open(os.path.join(QA_DIR, f"lecture{n:02d}.txt"), "w").write("\n".join(report) + "\n")
+        if redo:
+            done[str(n)] = str(int(done.get(str(n), "1")) + 1)
+            open(os.path.join(QA_DIR, "redone.txt"), "w").write("\n".join(f"{k} {v}" for k, v in done.items()) + "\n")
+        made += 1
+        build_feed()  # keep the feed current even if a later lecture times out
+    build_feed()
+    remaining = [n for n in range(1, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
+    open(os.path.join(ROOT, ".remaining"), "w").write(" ".join(map(str, remaining)))
+    log(f"Done: {made} new lecture(s); remaining: {remaining or 'none'}; feed at {BASE_URL}/feed.xml")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,299 @@
+Lecture Two. How the Internet Works, and Where It Leaks.
+
+Welcome back. In our first lecture, we learned to think like an attacker. We talked about confidentiality, integrity, and availability, about threats, vulnerabilities, and risk, and about why small businesses get attacked not because they're special, but because they're easy. Today we're going to look at the ground the whole battle is fought on: the internet itself.
+
+I know what some of you are thinking. "I don't need to know how the internet works. I need to know how to protect my company." Here's why this lecture matters. Almost every attack you'll hear about in this course exploits a place where the internet assumes trust instead of checking it. Once you can see those places, a lot of security advice that sounds arbitrary suddenly makes perfect sense. Why should guest Wi-Fi be separate? Why does it matter that an email can claim to come from anyone? Why did a few hundred thousand internet-connected cameras take down major websites one morning in twenty sixteen? It all comes back to the plumbing.
+
+I'll keep this grounded. No engineering background required. We're going to use one analogy throughout, the postal system, and I'll tell you when it starts to break down.
+
+* * *
+
+Part One. The Day the Cameras Attacked.
+
+Let's start with a story.
+
+On the morning of October twenty-first, twenty sixteen, people on the east coast of the United States woke up and found that a strange assortment of major websites wasn't working. Twitter was down. So were Netflix, Reddit, Spotify, the New York Times, and a long list of others. Not all at once, and not everywhere, but in waves throughout the day.
+
+None of those companies had been hacked. Their servers were fine. What had been attacked was a company most people had never heard of, called Dyn. Dyn provided a service that all those websites depended on, a kind of directory that tells your computer where to find a website when you type its name. We'll explain that directory, called DNS, in a few minutes. Dyn's servers were buried under a flood of junk traffic, so much that they couldn't answer legitimate requests. And when the directory couldn't answer, browsers couldn't find the websites, so for millions of users the websites seemed to vanish.
+
+Where did the flood come from? This is the remarkable part. It came largely from internet-connected cameras, digital video recorders, and home routers. Hundreds of thousands of them, all over the world. They'd been infected by a piece of malware called Mirai. And how did Mirai infect them? Not through some brilliant technical breakthrough. It simply tried logging into each device with the factory default username and password, things like "admin" and "admin," from a list of about sixty common combinations. A shocking number of devices had never had their default passwords changed. Once in, Mirai enlisted each device into a giant army that would send traffic wherever it was told.
+
+The people who wrote Mirai turned out to be young men in their early twenties who had started out using it to knock rival servers offline in the video game Minecraft. They later pleaded guilty and, in an unusual twist, ended up working with the FBI.
+
+Hold onto this story. It touches almost everything we'll talk about today: the directory system, the difference between attacking a website and attacking what it depends on, armies of hijacked devices, and the danger of everyday gadgets that nobody thinks of as computers.
+
+* * *
+
+Part Two. Packets and Addresses.
+
+Let's start from the beginning. When you visit a website, send an email, or join a video call, what's actually happening?
+
+Your information is broken into small pieces called packets. Think of a packet as a postcard. Each postcard carries a small chunk of your data, plus a label: where it came from, where it's going, and which piece of the larger message it is. A single web page might travel as hundreds of these postcards. They might take different routes across the network and arrive out of order, and the receiving computer puts them back together.
+
+Why break things into pieces? Because it makes the network resilient and efficient. If one route is congested or broken, packets simply go another way. This idea, by the way, was part of the original design of the internet's ancestor, a military-funded research network, and the goal was a network that could keep working even if parts of it were destroyed.
+
+Every device on the internet has an address, called an IP address. IP stands for Internet Protocol. An IP address is a number, usually written as four groups of digits separated by dots, though a newer, longer format is gradually taking over. It works like a street address. Your laptop has one, the website you're visiting has one, and every packet carries both the sender's and the recipient's IP addresses on its label.
+
+The devices that move packets along are called routers. A router is like a post office sorting facility. It looks at the destination address on each packet and decides which direction to send it next. Your office has a router, probably in a closet somewhere, connecting your internal network to your internet provider. Your internet provider has much bigger routers. And the giant backbone networks that carry traffic between countries have enormous ones. A packet traveling from your office to a website overseas might pass through fifteen or twenty routers along the way.
+
+A quick definition for completeness: a network is simply two or more computers connected so they can exchange data. Your office network, your home network, and the internet itself, which is really a network of networks, are all networks.
+
+Now here's the first place trust is assumed. In the original design of the internet, nothing checks that the return address on a packet is true. Just like you can write any return address you like on a paper envelope, a computer can, with some effort, write a false sender address on a packet. Faking an identity like this is called spoofing, and it's a term you'll hear often. You can spoof an IP address, an email address, a phone number, or a website. The internet wasn't originally designed to stop you.
+
+* * *
+
+Part Three. Ports and Protocols.
+
+So a packet arrives at a computer. But a computer might be doing many things at once: serving web pages, receiving email, running a database. How does it know which program should get which packet?
+
+The answer is ports. A port is a numbered door on a computer, and each kind of service listens at a particular door. Web traffic usually arrives at door number four hundred forty-three. Email servers listen at certain other doors. Remote desktop, a common way to control a computer from afar, traditionally listens at door number three thousand three hundred eighty-nine. There are sixty-five thousand five hundred thirty-five possible doors.
+
+Here's why this matters for security. When attackers scan the internet, they're essentially walking down every street, knocking on every numbered door of every building, and making a list of which doors open and what answers. If they find a computer with the remote desktop door open to the whole internet, that's a prize, because it's a direct way to try logging in. In fact, exposed remote desktop connections have been one of the most common ways ransomware gangs have broken into small businesses. An IT person sets it up so someone can work from home, nobody thinks about it again, and two years later criminals find it with an automated scan and try stolen passwords until one works.
+
+The language that two computers use to talk to each other is called a protocol. A protocol is simply an agreed set of rules. There's a protocol for web pages, one for email, one for file transfers, one for the directory lookups we'll discuss next. Most of these protocols were designed in the nineteen seventies, eighties, and nineties, when the internet was the small, friendly place we talked about last time. They were designed to work, not to resist attack. A lot of modern security consists of bolting protection onto protocols that were never meant to have it.
+
+The protocol for the web is called HTTP, which stands for Hypertext Transfer Protocol. When you see a web address that begins with H-T-T-P, that's what it refers to. The secure version is HTTPS, with an S on the end for secure. HTTPS wraps the conversation in encryption, which is why your browser shows a little padlock. We'll unpack what that padlock actually promises, and what it doesn't, in our next lecture on cryptography.
+
+* * *
+
+Part Four. DNS, the Internet's Phone Book.
+
+Now let's talk about the directory system that was attacked in our opening story.
+
+People are good with names, and computers are good with numbers. You type a website name, but your computer needs an IP address to send packets to. Something has to translate between them. That something is DNS, the Domain Name System. It's often described as the internet's phone book. You look up a name, it gives you a number.
+
+Here's roughly how it works. When you type a website name, your computer asks a DNS server, usually one run by your internet provider or your company, "What's the address for this name?" If that server doesn't know, it asks other servers, working its way through a hierarchy, until it finds the authoritative answer. Then it hands the answer back to you and remembers it for a while, so it can answer faster next time. That temporary memory is called caching.
+
+DNS is one of the most critical pieces of the whole internet, and that makes it a target in two different ways.
+
+The first is the way we saw in the Mirai story. Knock out a DNS provider, and everything that depends on it becomes unreachable, even though nothing else was touched. That's an attack on availability.
+
+The second is subtler and more dangerous. What if an attacker could make the phone book give out a wrong number? You type your bank's name, the DNS server confidently hands back an address, but it's the attacker's address. Your browser goes there. The page looks exactly like your bank. You type your password.
+
+In two thousand eight, a security researcher named Dan Kaminsky discovered a fundamental flaw in how DNS servers worked that made exactly this kind of attack, called DNS cache poisoning, far easier than anyone had realized. An attacker could trick a DNS server into caching a false answer, and then every user of that server would be sent to the wrong place. Kaminsky did something that has since become a model of responsible behavior. Instead of publishing the flaw, he quietly contacted the major software vendors, and they coordinated to release fixes on the same day, before the details became public. It was one of the largest coordinated security fixes in internet history. We'll talk about this practice, called responsible disclosure, in Lecture Ten.
+
+There's now a set of security extensions for DNS, often abbreviated DNSSEC, that lets answers be digitally signed so they can't be faked. It has been adopted unevenly. You don't need to configure it yourself, but you might ask your IT provider whether your domain uses it.
+
+The lesson for a business leader is that your domain name, the name of your website and your email addresses, is a critical asset. If an attacker can take control of your domain, for example by stealing the password to the account where you registered it, they can redirect your website, intercept your email, and impersonate you completely. So the account at your domain registrar deserves the same protection as your bank account: a strong password, a second form of login verification, and someone who knows it exists and checks on it. You'd be surprised how many companies have their domain registered under the personal account of a former employee or an old web designer.
+
+* * *
+
+Part Five. Email: A System That Believes Whatever It's Told.
+
+Speaking of email, let's spend a few minutes on it, because email is where a huge proportion of attacks on businesses begin.
+
+The protocol that moves email around the internet was designed in the early nineteen eighties. And here's the uncomfortable truth: in its original form, it does not verify who sent a message. The "From" line in an email is like the return address on an envelope. You can write anything you want there. An attacker can send an email that claims to come from your chief financial officer, your bank, or your biggest customer, and the basic system will deliver it without complaint.
+
+Over the years, three additional protections were invented to fix this. You'll hear their acronyms from your IT provider, so let me name them, briefly. One lets a company publish a list of which servers are allowed to send email on its behalf. One adds a digital signature to outgoing mail. And the third, called DMARC, ties the first two together and tells receiving mail servers what to do with messages that fail the checks: let them through, put them in spam, or reject them outright. I'm not going to make you memorize the first two acronyms. But DMARC is worth remembering, because it's the one that actually tells the world to reject forgeries of your domain.
+
+Why should a chief executive care? Because if your domain doesn't have these protections properly configured, criminals can send emails that look like they come from your company, to your customers, to your vendors, and to your own employees. And if your vendors and customers don't have them, criminals can impersonate them to you. Many large email providers now require these protections for anyone sending significant volumes of mail, which has helped a lot. But plenty of small business domains are still unprotected.
+
+There's a limit to what these protections do, and it's important to understand. They stop someone from forging your exact domain. They don't stop a criminal from registering a look-alike domain, one letter different, and sending perfectly authenticated email from that. And they don't help at all if the criminal has actually broken into a real email account. We'll see in Lecture Seven that the most damaging email fraud often comes from a real account that's been taken over. So email authentication is necessary, but nowhere near sufficient.
+
+* * *
+
+Part Six. The Middle of the Conversation.
+
+Let's go back to our postcards. Remember, packets travel through many routers and networks on their way to their destination. Every one of those points is a place where, in principle, someone could read or change the postcard.
+
+An attacker who positions themselves secretly between two parties, reading or even altering their communication, is carrying out what's traditionally called a man-in-the-middle attack. More recently, the industry has started using the term adversary-in-the-middle, which is the same idea in gender-neutral language. You'll hear both.
+
+The classic example is public Wi-Fi. You're at a coffee shop or an airport, and you connect to a network called "Free Airport Wi-Fi." But that network might belong to someone sitting a few seats away with a laptop, who is passing your traffic along to the real internet while watching it go by. In the early days of the web, before encryption was common, that person could see everything: your emails, your passwords, the websites you visited.
+
+Today, the situation is much better, because the vast majority of web traffic is encrypted with HTTPS. Even if someone is in the middle, they see scrambled data. That's one of the great security success stories of the last fifteen years, and we'll explain how it works next time. But adversary-in-the-middle attacks have evolved. Modern phishing kits, for example, set up a fake login page that sits between you and the real website. You type your password into the fake page, which passes it to the real site in real time. The real site sends you a verification code, you type that into the fake page too, and the fake page passes it along. Now the attacker is logged in as you, and has captured the digital wristband that keeps you logged in. These kits are sold cheaply on criminal markets, and they are a big reason we'll recommend specific kinds of multi-factor authentication in Lecture Four.
+
+* * *
+
+Part Seven. Routing on the Honor System.
+
+I said earlier that routers decide where to send packets. But how do they know which direction leads where? On the scale of the whole internet, that's handled by a protocol with the somewhat forbidding name Border Gateway Protocol, or BGP. BGP is how the big networks of the world, the internet providers and the giant tech companies, announce to each other which addresses they can reach.
+
+And here's the trust problem. For most of its history, BGP worked on something close to the honor system. If a network announced, "Send me the traffic for these addresses, I'm the best route," other networks tended to believe it.
+
+In February of two thousand eight, the government of Pakistan ordered internet providers in the country to block YouTube over a video it considered offensive. Pakistan Telecom tried to implement the block by announcing, inside its own network, that it was the destination for YouTube's addresses, so it could send the traffic into a black hole. But the announcement leaked out to the wider internet. And because of how BGP chooses routes, much of the world's internet started believing that Pakistan Telecom was the best place to send YouTube traffic. For about two hours, YouTube was unreachable for a large portion of the globe.
+
+That was an accident. But attackers have used the same technique deliberately, to redirect traffic for cryptocurrency services and other targets. There are now defenses being deployed that let networks cryptographically verify who is allowed to announce which addresses. Adoption has grown substantially but is still incomplete.
+
+You will never configure BGP. But the story is worth knowing because it illustrates a pattern that repeats throughout cybersecurity. Systems built on trust work beautifully until someone abuses that trust, whether by accident or on purpose. And retrofitting verification onto a system that billions of people depend on is slow, hard work.
+
+* * *
+
+Part Eight. Following One Click, Start to Finish.
+
+We've covered a lot of pieces. Let me now put them together by following a single, ordinary action from beginning to end, and pointing out where an attacker could interfere at each step. Imagine you're at your desk, and you type the address of your bank's website into your browser and press enter.
+
+Step one. Your computer needs the bank's IP address. It asks your company's DNS server, which either remembers the answer from earlier or goes and looks it up through the hierarchy of directory servers. Attack opportunity: if the DNS answer is poisoned, or if an attacker has taken over the bank's domain registration, you'll be sent to the wrong place. And if malware is already on your computer, it can quietly change which DNS server your computer asks, sending you to a criminal directory instead.
+
+Step two. Your computer now knows the bank's address. It starts a conversation with the bank's server, knocking on door number four hundred forty-three, the door for secure web traffic. Before any real data flows, your computer and the bank's server shake hands, agreeing to talk and settling on how they'll encrypt the conversation. Part of that handshake is the bank proving its identity with a digital certificate, an electronic ID card that we'll explain next lecture. Attack opportunity: if you're on a malicious Wi-Fi network, someone in the middle can try to intercept the handshake. But if the certificate check fails, your browser will show you a big red warning. And here's the human weak point: people click past those warnings all the time. One of the most valuable habits you can instill in your staff is this: a certificate warning on a site you use every day means stop.
+
+Step three. With the encrypted channel set up, your browser sends a request using HTTPS: "Please send me your home page." That request gets broken into packets, which travel from your laptop to your office router, through your firewall, out to your internet provider, and then across a dozen or more networks on the way to the bank. Attack opportunity: in theory, anyone along that path could see the packets, but because the content is encrypted, they see only scrambled data. They can see some metadata, like the fact that you're talking to your bank, and roughly how much data is flowing, but not what you're saying. And if routing has been hijacked, as in our Pakistan story, your packets could go somewhere unexpected, though encryption should still protect their contents.
+
+Step four. The bank's server receives your request. Its own firewall decides whether to let it in. It probably sits behind a denial of service protection service that filters out floods. It processes the request and sends back the page, again in encrypted packets, which find their way back to you through the same kind of journey.
+
+Step five. Your browser assembles the packets, decrypts them, and draws the page. You type your username and password. Attack opportunity: if this isn't actually your bank, if an attacker got you here through a phishing link to a look-alike domain, everything we've described works perfectly, with a valid padlock and all, except you're handing your password to a criminal. Encryption protects the conversation. It doesn't guarantee you're talking to the right party in the first place, unless you check.
+
+Now notice something. In that whole journey, there are only a few places where you, as a business, have direct control. Your own computers. Your own network, including Wi-Fi and the firewall. Your own DNS settings. Your employees' habits. Everything else, the internet providers, the routing, the bank's servers, belongs to someone else. That's normal. Security is never about controlling everything. It's about controlling what you can, and choosing trustworthy partners for the rest.
+
+And here's the bigger point I want you to take from this walk-through. Every one of those steps happens in a fraction of a second, thousands of times a day, for every person in your company. The scale of the internet is what makes it powerful, and it's also what makes attacks so cheap to attempt. An attacker who can interfere with any one of those steps, even a small fraction of the time, can find victims.
+
+* * *
+
+Part Nine. Floods: Denial of Service.
+
+Now let's name the attack from our opening story.
+
+A denial of service attack, often abbreviated DoS, is an attack that overwhelms a system so that legitimate users can't reach it. Imagine a restaurant where a prankster calls the reservation line a thousand times an hour. Real customers can't get through. Nothing was stolen and nothing was broken, but the business can't operate. It's an attack on availability.
+
+When the flood comes from many machines at once, it's called a distributed denial of service attack, or DDoS. Distributed attacks are far harder to stop, because you can't just block one source. And where do attackers get thousands or millions of machines? From a botnet, a network of infected computers or devices controlled remotely by the attacker. The Mirai botnet was made of cameras and routers. Other botnets are made of infected home computers, hijacked servers, or rented cloud machines. Botnets are bought and rented on criminal markets, and there are services, sometimes advertised under the polite name "stress testing," that will launch a denial of service attack against any target for a modest fee.
+
+Why would someone attack a small business this way? Sometimes for extortion: "Pay us, or we'll keep your website down during your busiest week." Sometimes as a distraction, keeping your IT team busy while another attack happens quietly elsewhere. Sometimes for revenge, or by a hacktivist, or by a competitor in a cutthroat online market.
+
+The good news is that defending against denial of service is mostly something you can buy rather than build. Many website hosting providers and content delivery services include protection by default, absorbing the flood across their huge global networks before it reaches you. If your website or online ordering system is critical to your revenue, ask your provider what denial of service protection you have. It's often already there; you just want to know.
+
+* * *
+
+Part Ten. Firewalls, VPNs, and the Castle Model.
+
+Now let's talk about defenses at the network level.
+
+The most famous is the firewall. A firewall is a gatekeeper that sits between networks, most commonly between your internal network and the internet, and allows or blocks traffic based on rules. A simple rule might be: "Allow web traffic out, allow email in to the mail server, block everything else coming in." Remember our numbered doors, the ports? A firewall is largely in the business of deciding which doors can be knocked on from outside, and by whom.
+
+Older firewalls made decisions mostly based on addresses and port numbers. Modern ones, often marketed as next-generation firewalls, also look inside the traffic to identify which applications are producing it and whether it contains known attacks. You'll see the abbreviation NGFW on vendor brochures.
+
+Firewalls work with two kinds of lists. An allowlist says, "Only these things are permitted; everything else is blocked." A denylist says, "These specific things are blocked; everything else is permitted." You may also hear the older terms whitelist and blacklist; the industry has largely moved to allowlist and denylist. Allowlists are more secure but more work to maintain, because anything new has to be explicitly approved. Denylists are easier but can only block what you already know is bad.
+
+The second classic tool is the VPN, which stands for virtual private network. A VPN creates an encrypted tunnel across the public internet, so that a remote employee's laptop can connect to the office network as if it were plugged in at a desk. VPNs became essential during the shift to remote work, and they remain one of the most common ways businesses provide remote access, meaning access to company systems from outside the office.
+
+Here's something important that many people don't realize. VPNs and other remote access systems have themselves become one of the most targeted pieces of equipment in any company. Why? Because they sit at the edge of your network, facing the internet, specifically so that people outside can get in. If an attacker steals a valid VPN password, they're inside. If the VPN device has a software flaw, and there have been many serious ones in products from major vendors, attackers can sometimes walk straight through it. In twenty twenty-one, the ransomware attack that shut down Colonial Pipeline started, according to the company's chief executive's testimony to Congress, with a stolen password to an old VPN account that didn't require a second form of verification. Keep that story in mind. We'll return to it in Lecture Four.
+
+Firewalls and VPNs together embody what's often called the castle-and-moat model of security. There's a hard perimeter. Inside the walls is trusted; outside is untrusted. Keep the bad guys outside, and everything inside is safe.
+
+The problem is that this model has been crumbling for years. Your data no longer lives only inside your walls; it's in cloud services and software subscriptions. Your employees aren't inside your walls; they're at home, in airports, on their phones. And once an attacker does get inside, a flat network where everything trusts everything lets them roam freely. That's why the modern approach, called zero trust, assumes nothing is trusted by default, not even things inside the network. We'll give zero trust its proper treatment in Lecture Nine.
+
+* * *
+
+Part Eleven. Segmentation, or Why the Heating Contractor Matters.
+
+Let me tell you about one of the most instructive breaches in history, because it shows exactly why the inside of your network matters.
+
+In late twenty thirteen, during the holiday shopping season, attackers stole roughly forty million credit and debit card numbers from the retailer Target, along with personal information on tens of millions of customers. How did they get in? Not through Target's front door. They first compromised a small heating, ventilation, and air conditioning contractor that worked with Target. That contractor had credentials to access a Target system used for billing and project management. The attackers used those credentials to get a foothold on Target's network. And then, crucially, they were able to move from that foothold to the systems that ran the cash registers in stores, and install malware that captured card numbers as they were swiped.
+
+There's a lot to learn from this case, but here's the key lesson for today. A vendor's access to a billing system should never have provided a path to the payment systems. They should have been walled off from each other. That walling off is called network segmentation: dividing a network into separate zones, so that a compromise in one zone can't easily spread to others. Think of a ship with watertight compartments. A hole in one compartment doesn't sink the ship.
+
+For a small or medium-sized business, segmentation can be quite simple and still very effective. Your guest Wi-Fi should be completely separate from your business network, so a visitor's infected phone can't see your file server. Your security cameras, smart thermostats, and other connected gadgets should be on their own segment, not mixed in with your accounting computers. Your point-of-sale systems, if you take card payments, should be isolated. Your factory floor equipment, if you have any, should be separated from the office network. And vendors who need remote access should get access only to the specific systems they need, nothing more.
+
+* * *
+
+Part Twelve. Wi-Fi and the Internet of Things.
+
+Two last topics before we head to the boardroom.
+
+First, Wi-Fi. Wireless networking is convenient precisely because it doesn't require a physical connection, which also means anyone within range can try to connect. Modern Wi-Fi security standards encrypt the connection and require a password, and the current generation is considerably stronger than older ones. Ask your IT provider whether your office Wi-Fi uses a current security standard, whether the password has changed since the last employee left, and whether the guest network is truly separate. And make sure the Wi-Fi equipment itself, the access points and the router, gets software updates, because these devices have vulnerabilities too.
+
+Second, the Internet of Things, usually abbreviated IoT. This means everyday devices connected to the internet: cameras, door locks, thermostats, printers, televisions in the conference room, sensors on the factory floor, even coffee machines. The Mirai story shows why they matter. These devices are often cheap, rarely updated, shipped with default passwords, and forgotten the moment they're installed. Nobody thinks of the conference room television as a computer, but it is one. And an attacker who compromises it may be able to use it as a foothold into your network, or recruit it into a botnet.
+
+The practical rules for these devices are simple. Change default passwords immediately. Put them on their own network segment. Keep a list of what you have. Update them when updates exist. And when you buy them, prefer vendors that commit to providing security updates for a defined period. Several governments, including the United States with a voluntary labeling program, have started pushing manufacturers in this direction, which will help over time.
+
+* * *
+
+Part Thirteen. What Your Network Is Telling You.
+
+There's one more network concept I want you to have, because it bridges today's lecture and the defense lectures later in the course. Your network is constantly generating evidence.
+
+Every time a packet passes through your firewall, the firewall can write a line in a record: this address talked to that address, on this door, at this time, and the traffic was allowed or blocked. Every time someone logs into your email, the email service records it: which account, from what location, from what kind of device. Every time a computer asks your DNS server for an address, that can be recorded too. These records are called logs, and logging is one of the most underappreciated parts of security.
+
+Why do logs matter so much? Because attacks leave traces. A laptop in your accounting department that suddenly starts talking to a server in a country where you have no business. An employee account that logs in from two different continents within an hour. A DNS lookup for a domain that was registered yesterday. A huge amount of data flowing out of your file server at three in the morning. None of these is proof of an attack by itself. But each is the kind of clue that, if someone is watching, can catch an intruder early, before they've done real damage.
+
+Here's the problem at most small businesses. The logs exist, but nobody is looking at them. Or worse, the logs aren't being kept at all, because logging was never turned on, or the records are overwritten after a few days. When an incident happens, the investigators arrive and ask, "Can we see the logs from the last three months?" and the answer is, "We don't have them." That means nobody can tell how the attacker got in, what they touched, or whether they're still there. It can also mean that, for legal purposes, you have to assume the worst about what data was taken, which can dramatically increase the cost and the notification obligations of a breach.
+
+You don't have to read logs yourself, and your IT person can't read them all day either. In Lecture Nine, we'll talk about the tools and services that collect logs from across your business and watch them automatically, including outsourced monitoring services built for companies your size. For now, the lesson is simple. Make sure the important logs are turned on, kept for a reasonable period, often a year or more, and stored somewhere an attacker can't easily delete them. Attackers know logs are evidence, and a careful one will try to erase them.
+
+* * *
+
+Part Fourteen. In the Boardroom.
+
+Let's translate today into action.
+
+The theme of this lecture is that the internet was built on trust, and attackers exploit the places where trust is assumed instead of verified. Your job as a leader is to find those places in your own business and add verification.
+
+Here are six questions for your IT lead or provider.
+
+One. What do we have exposed directly to the internet? Ask for a list of every system that can be reached from outside: websites, email, VPN, remote desktop, file sharing, cameras. Anything on that list must be kept rigorously up to date and protected with strong login verification. Anything that doesn't need to be on that list should be taken off it. Exposed remote desktop, in particular, should almost never be open directly to the internet.
+
+Two. Who controls our domain name, and how is that account protected? Make sure the domain registrar account belongs to the company, not to an individual, that it uses strong login verification, and that more than one trusted person knows how to access it.
+
+Three. Is our email domain protected against forgery, and are we set to reject forged messages? The acronym to ask about is DMARC.
+
+Four. Is our network segmented? Specifically, is guest Wi-Fi separate from business systems? Are cameras and other devices separate? If we take card payments, are those systems isolated? Can a vendor's access reach anything beyond what it needs?
+
+Five. What happens if our website or ordering system is hit by a denial of service attack? Do we have protection through our hosting provider?
+
+Six. Do we have an inventory of devices on our network, including the gadgets, and are default passwords changed?
+
+And one cultural point. Remember that the Target breach began with a small contractor. Your vendors are part of your attack surface. When you give a vendor access to your systems, you are trusting their security as much as your own. We'll build a full approach to vendor risk in Lecture Eight.
+
+* * *
+
+Part Fifteen. Lecture in Review.
+
+Let me gather this lecture into five big ideas before the vocabulary.
+
+First, the internet was built for trust, not verification. Return addresses on packets, sender names on email, and route announcements between networks can all be faked unless something checks them.
+
+Second, the plumbing has critical dependencies you don't see: DNS, your domain registration, and your email authentication. Treat your domain registrar account like your bank account, and make sure DMARC tells the world to reject forgeries of your domain.
+
+Third, anything exposed to the internet will be found by automated scanners within hours or days. Know exactly what you expose, keep it rigorously updated, and never leave remote desktop open to the world.
+
+Fourth, the castle-and-moat model is crumbling, and the inside of your network matters as much as the edge. Segmentation, separating guests, gadgets, payment systems, and vendor access, keeps one compromise from becoming a catastrophe.
+
+And fifth, your network is constantly producing evidence. Make sure the logs exist, are kept long enough, and are stored where an attacker can't erase them.
+
+If you do one thing this week, ask your IT provider for a list of everything your company exposes to the internet. You may be surprised by what's on it.
+
+* * *
+
+Part Sixteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Network. Two or more computers connected so they can exchange data. The internet is a network of networks.
+
+Packet. A small chunk of data with an address label, traveling across a network like a postcard.
+
+IP address. The numeric address that identifies a device on a network.
+
+Router. A device that directs packets between networks, like a postal sorting facility.
+
+Port. A numbered door on a computer where a particular service listens.
+
+Protocol. An agreed set of rules for how computers communicate.
+
+HTTP and HTTPS. The protocol of the web, and its encrypted, secure version, shown by the padlock.
+
+DNS, the Domain Name System. The internet's phone book, translating names into IP addresses.
+
+Spoofing. Faking an identity, such as an email address, phone number, or IP address.
+
+Adversary-in-the-middle, also called man-in-the-middle. An attacker secretly positioned between two parties, reading or altering their communication.
+
+Denial of service, or DoS. Overwhelming a system so legitimate users can't reach it. Distributed denial of service, or DDoS, is the same thing launched from many machines at once.
+
+Botnet. A network of infected computers or devices controlled remotely by an attacker.
+
+Firewall. A gatekeeper that allows or blocks network traffic based on rules. A next-generation firewall also inspects what the traffic contains.
+
+Allowlist and denylist. Lists of what's explicitly permitted, and what's explicitly blocked.
+
+VPN, virtual private network. An encrypted tunnel across the internet, commonly used for remote access.
+
+Remote access. Connecting to company systems from outside the office.
+
+Network segmentation. Dividing a network into separate zones so that a break-in in one zone can't spread everywhere.
+
+Wi-Fi. Wireless networking, which must be encrypted, updated, and separated for guests.
+
+Internet of Things, or IoT. Everyday devices connected to the internet, from cameras to thermostats to printers.
+
+In the next lecture, we're going to tackle the technology that makes the modern internet trustworthy at all: cryptography. We'll talk about how encryption actually works, using plain language and no math, why your browser's padlock matters and what it does and doesn't guarantee, and how a few very hard math problems came to protect nearly all the world's secrets. Pay attention to that last part, because it sets up the story we'll finish in Lecture Thirteen, about quantum computers, AI-discovered mathematics, and today's warning from the National Security Agency.
+
+Thank you for listening. I'll see you in Lecture Three.

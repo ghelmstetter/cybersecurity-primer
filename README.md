@@ -1,0 +1,25 @@
+# Locks, Keys, and Machines That Think
+
+A 14-lecture spoken course in cybersecurity for CEOs of small and medium-sized businesses, voiced with Gemini TTS and published as a private podcast feed. The build follows the AI News Digest setup.
+
+- `scripts/lectureNN.txt`: lecture scripts (clean text). `lectureNN.json`: episode title and description
+- `data/pronunciation.json`: respellings applied only to the text sent to TTS (see `PRONUNCIATION.md`)
+- `data/glossary.json`: the 252 course terms, with the lecture each is taught in
+- `guides/`: companion PDFs (one per lecture, plus the Course Guide and Glossary), published next to the audio
+- `tools/build.py`: Gemini TTS (gemini-3.8-flash-tts, voice Charon) + Whisper QA + RSS feed
+- `.github/workflows/build.yml`: runs on push and voices up to 3 lectures per run. It publishes to gh-pages and queues itself again until all 14 are done
+
+## One-time setup
+1. Create this repo on GitHub (e.g. `ghelmstetter/cybersecurity-primer`) and push these files to `main`.
+2. Settings → Secrets and variables → Actions → add `GEMINI_API_KEY`. The key from ai-news-digest works.
+3. Settings → Actions → General → Workflow permissions → **Read and write**.
+4. Settings → Pages → deploy from branch `gh-pages` / root. The branch appears after the first run.
+5. If the repo name differs, set `BASE_URL` in `tools/build.py`.
+
+Feed: `https://ghelmstetter.github.io/cybersecurity-primer/feed.xml`. It is hidden from podcast directories (`itunes:block`), so add it to your podcast app by URL.
+
+## Re-voicing a lecture
+Add its number to `redo.txt` and push, or run the workflow manually with `redo` = `3,7`.
+
+## Local test without the API
+`FAKE_TTS=1 MAX_LECTURES=1 python3 tools/build.py` builds silent audio and a feed in `site/`.

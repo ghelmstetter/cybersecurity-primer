@@ -1,0 +1,297 @@
+Lecture Three. Secrets and Math: The Foundations of Cryptography.
+
+Welcome back. Last time, we followed packets across the internet and saw how much of it runs on trust that nobody checks. Today we're going to talk about the technology that adds the checking. It's called cryptography, and it is, quietly, one of the great achievements of the twentieth century. Every time you see a padlock in your browser, pay with a card, unlock your phone, send a message on a modern messaging app, or install a software update, cryptography is doing the work.
+
+This lecture is also the foundation for one of the biggest stories in this course. Near the end of the course, in Lecture Thirteen, we'll talk about why the National Security Agency is urging organizations to replace much of the cryptography the world relies on, and why both quantum computers and artificial intelligence are part of that story. You can't understand that story without today's ideas. So today, I'm going to give you a mental model of how cryptography works that's accurate enough to follow the experts, with no math required. I promise.
+
+* * *
+
+Part One. The Machine That Lost a War.
+
+Let's start with the most famous cipher machine in history.
+
+During the Second World War, the German military encrypted its communications using a device called Enigma. It looked like a typewriter in a wooden box. When an operator pressed a key, a series of rotating wheels inside scrambled the letter, and a different letter lit up on a panel. Every time a key was pressed, the wheels turned, so the scrambling changed with every single letter. The settings of the machine, which wheels were used, in what order, and in what starting positions, changed every day. The number of possible settings was astronomically large. The Germans were confident that Enigma messages could not be read.
+
+They were wrong. Polish mathematicians first broke early versions of Enigma in the nineteen thirties and, shortly before the war, shared their methods with the British and French. At Bletchley Park, a country estate north of London, thousands of people, including the mathematician Alan Turing, built on that work. They designed electromechanical machines to test possible settings at high speed, and they read a significant share of German military traffic for much of the war. Historians debate exactly how much this shortened the war, but many estimate it was by a substantial amount, possibly years.
+
+Here's what's important for us. Enigma was not broken because the mathematics of the machine was weak. On paper, it was strong. It was broken largely because of how people used it. Operators reused settings. They started messages with predictable phrases, like weather reports and formal salutations, which gave the codebreakers a known piece of text to test against. Some operators chose lazy settings, like three identical letters. Procedures that were supposed to add security were followed sloppily. And captured codebooks and machines gave the Allies crucial help.
+
+That pattern is the single most important lesson in practical cryptography, and it's still true today. The mathematics is rarely what fails. What fails is the implementation, the procedures, the key management, and the people. Hold onto that idea, because we'll see it again and again.
+
+* * *
+
+Part Two. The Basic Vocabulary of Secrets.
+
+Let's establish some terms.
+
+Encryption is the process of scrambling information so that only someone with the right secret can unscramble it. The reverse is decryption.
+
+The original, readable message is called the plaintext. The scrambled version is called the ciphertext. Even if the plaintext is a spreadsheet, a photo, or a video, we still call it plaintext. It just means the unencrypted form.
+
+The method used to do the scrambling is called an algorithm, or a cipher. Think of it as the recipe.
+
+And the secret value that controls the scrambling is the key. The same recipe with different keys produces completely different ciphertext.
+
+The simplest example is one that's over two thousand years old, attributed to Julius Caesar. You shift every letter in the alphabet by a fixed number. With a shift of three, A becomes D, B becomes E, and so on. The algorithm is "shift each letter." The key is "three." Of course, this is trivially easy to break. There are only twenty-five possible shifts, so you can just try them all. Trying every possible key until one works is called a brute force attack, and the term applies to passwords too, as we'll see next lecture.
+
+Now here's a principle that surprises people. In modern cryptography, the algorithm is public. Anyone can look up exactly how it works. The only secret is the key. This idea is named after a Dutch cryptographer of the eighteen eighties, Auguste Kerckhoffs, who argued that a system should remain secure even if the enemy knows everything about it except the key.
+
+Why would you publish your recipe? Because secret algorithms tend to be weak. When an algorithm is public, thousands of the world's best cryptographers can attack it for years. If it survives, you have real evidence that it's strong. If an algorithm is secret, the only people who've tested it are the ones who built it, and they're the people least likely to see its flaws. So when a vendor tells you their product uses a "proprietary, secret encryption algorithm," treat that as a warning sign, not a selling point. Good products use well-known, publicly vetted algorithms, and they say so.
+
+* * *
+
+Part Three. Symmetric Encryption: One Key to Lock and Unlock.
+
+The first family of modern encryption is called symmetric encryption. Symmetric means the same key is used to lock and to unlock. Picture a lockbox with two identical keys. You put a document in, lock it with your key, and send the box. Your colleague opens it with their identical copy.
+
+The world's standard symmetric algorithm is called AES, the Advanced Encryption Standard. It was chosen by the United States National Institute of Standards and Technology, known as NIST, in two thousand one, after an open international competition. The winning design came from two Belgian cryptographers. AES is used almost everywhere: to encrypt web traffic, Wi-Fi, laptop hard drives, phone storage, files in cloud services, and much more. It's also extremely fast. Modern processors have special circuitry built in just to run it.
+
+How strong is AES? Keys come in a few sizes, most commonly one hundred twenty-eight bits or two hundred fifty-six bits. A bit is a single one or zero. So a one hundred twenty-eight bit key means there are two to the power of one hundred twenty-eight possible keys. That's a number with thirty-nine digits. Let me try to make it tangible. Imagine you had a billion computers, and each one could try a billion keys every second. Working together, trying every possible key, they would need, on average, hundreds of times the current age of the universe to find the right one. Brute force against modern symmetric encryption is not a practical threat. And the two hundred fifty-six bit version is unimaginably stronger still.
+
+So if symmetric encryption is fast and essentially unbreakable by brute force, why do we need anything else?
+
+Because of a problem that's as old as secrets themselves: how do you get the key to the other person? If you and your colleague are in the same office, you can hand over the key. But you want to talk securely with a website you've never visited before, run by people you've never met, on the other side of the world, over a network where anyone might be listening. You can't send the key in the clear, because an eavesdropper would grab it. And you can't encrypt the key, because you'd need a key to do that. This is called the key distribution problem, and for most of history, it was solved with couriers, diplomatic bags, and codebooks. Which works for armies and embassies. It doesn't work for the internet.
+
+* * *
+
+Part Four. Public-Key Cryptography: The Padlock Anyone Can Close.
+
+In nineteen seventy-six, two researchers at Stanford, Whitfield Diffie and Martin Hellman, published a paper that solved the key distribution problem and changed the world. A year later, three researchers at MIT, Ron Rivest, Adi Shamir, and Leonard Adleman, created a practical system based on a related idea, named RSA after their initials. As a historical footnote, it later emerged that researchers at Britain's signals intelligence agency had discovered the same ideas a few years earlier, but kept them classified.
+
+The idea is called public-key cryptography, or sometimes asymmetric encryption, because the keys are different. Instead of one shared key, each person has a matched pair of keys. One is the public key, which you can share with the entire world. The other is the private key, which you keep secret and never share. The two are mathematically linked: what one locks, only the other can unlock.
+
+Here's the best analogy I know. Imagine you manufacture open padlocks and hand them out to anyone who wants one. These are your public keys. Anyone can take one of your padlocks, put a message in a box, and snap the padlock shut. Snapping a padlock shut doesn't require a key. But once it's shut, only you can open it, because only you have the key that fits. That's your private key. You can leave a pile of open padlocks on a table in the town square. It doesn't matter who takes them. They can only be used to send secrets to you.
+
+Now the key distribution problem disappears. A website publishes its public key. Your browser uses it to lock up a fresh symmetric key and send it over. Only the website, holding the private key, can open it. Now both sides have the same symmetric key, and they can switch to fast AES for the rest of the conversation. That's exactly what happens every time you see the padlock in your browser. Public-key cryptography is used to safely agree on a shared key, and symmetric cryptography does the heavy lifting.
+
+Diffie and Hellman's original contribution, called the Diffie-Hellman key exchange, achieves something even more magical-sounding. Two parties, talking entirely in public, with an eavesdropper hearing every word, can end up sharing a secret that the eavesdropper cannot figure out. The usual analogy involves paint. Two people agree publicly on a starting color, say yellow. Each secretly picks their own private color and mixes it with the yellow. They swap the mixtures in public. Then each adds their own private color to the mixture they received. Both end up with the same final color, yellow plus both private colors. The eavesdropper saw the yellow and both mixtures, but un-mixing paint is very hard, so they can't work out the final color. The mathematics is different from paint, but the spirit is the same.
+
+* * *
+
+Part Five. The Hard Problems Underneath.
+
+This brings us to the most important idea in today's lecture, and the one that sets up Lecture Thirteen.
+
+How can a padlock be easy to close and hard to open? How can a public key be safe to share, when it's mathematically linked to the private key? The answer is that public-key cryptography is built on certain math problems that are easy to do in one direction and extraordinarily hard to undo. Cryptographers call them one-way functions, or sometimes trapdoor functions, because there's a secret, the private key, that makes the hard direction easy for the owner.
+
+The classic example underlies RSA. Multiplying two large prime numbers together is easy. Your phone can multiply two numbers with hundreds of digits each in a tiny fraction of a second. But if I give you the result, a number with six hundred digits, and ask you to find the two primes that were multiplied to make it, that's called factoring, and with ordinary computers it's believed to be practically impossible for numbers of that size. The best known methods would take longer than the age of the universe. In RSA, the public key involves the big product. The private key involves knowing the two original primes.
+
+The Diffie-Hellman exchange relies on a different hard problem, involving what are called discrete logarithms. And a more modern and efficient family of methods, called elliptic-curve cryptography, abbreviated ECC, relies on a version of that same problem defined over mathematical structures called elliptic curves. You don't need to understand the math. What you need to understand is this: elliptic-curve cryptography gives the same security as RSA with much smaller keys, so it's used heavily in phones, web traffic, and cryptocurrencies.
+
+Here's the crucial point, and I want you to really hear it. Nobody has ever proven that these problems are hard. We believe they're hard because brilliant people have tried to solve them efficiently for decades and failed. All of the world's public-key cryptography, the protection on nearly every website, every software update, every secure connection, rests on that belief.
+
+And there are two known threats to that belief. The first, which has been understood since the nineteen nineties, is that a sufficiently large quantum computer could solve both the factoring problem and the discrete logarithm problem efficiently, using a technique called Shor's algorithm. That would break RSA and elliptic-curve cryptography. Symmetric encryption like AES would be much less affected. The second threat is newer and less predictable: the possibility that someone, human or machine, discovers a cleverer mathematical method on ordinary computers. In the last year, artificial intelligence systems have begun making genuine contributions to that kind of mathematical research. That is why, as I record this course, the National Security Agency has just urged organizations to accelerate their move to new, quantum-resistant algorithms, explicitly citing both quantum computing and recent discoveries disclosed by AI companies. We'll tell that full story in Lecture Thirteen. For now, just remember: the padlock works because certain math problems are hard. If those problems stop being hard, the padlocks have to be replaced.
+
+* * *
+
+Part Six. Hashing: Digital Fingerprints.
+
+Let's turn to another tool that's just as important as encryption, but works differently.
+
+A hash function takes any piece of data, a single word, a contract, or an entire hard drive, and produces a short, fixed-length string of characters that acts like a fingerprint for that data. The process is called hashing, and the output is called a hash.
+
+A good hash function has three properties that make it incredibly useful. First, it's one-way. You can't take the fingerprint and reconstruct the data. Second, it's sensitive. Change a single comma in a hundred-page contract, and the fingerprint changes completely and unpredictably. Third, it's unique in practice. It's effectively impossible to find two different pieces of data with the same fingerprint. When someone does find two inputs with the same fingerprint, it's called a collision, and it means the hash function is broken and should be retired. That has happened to some older hash functions. The widely used modern standard is a family called SHA-2, and you'll often see one member of it, SHA-256, mentioned in technical documents and in discussions of Bitcoin.
+
+What is hashing used for? Three big things.
+
+First, checking integrity. If you download a file and the publisher has posted the file's hash, you can compute the hash of what you downloaded and compare. If they match, the file wasn't altered or corrupted along the way. Remember, integrity is the I in the CIA triad, and hashing is one of the main ways to protect it.
+
+Second, storing passwords. A well-designed system never stores your actual password. It stores a hash of it. When you log in, it hashes what you typed and compares the fingerprints. That way, if the password database is stolen, the attacker gets fingerprints, not passwords. But there's a catch. If two people have the same password, they'd have the same hash, and attackers have built enormous precomputed tables of hashes for common passwords. So good systems add a salt, a random value unique to each user, mixed in before hashing. The salt ensures that identical passwords produce different fingerprints, which defeats those precomputed tables. You'll hear about salted hashes when we discuss password breaches next lecture, and we'll see a famous case where a major company didn't salt its passwords and paid for it.
+
+Third, hashing is a building block for digital signatures, which brings us to our next topic.
+
+* * *
+
+Part Seven. Digital Signatures: Proving Who Sent It.
+
+Encryption protects confidentiality. But often what you really need is to know who sent something, and that it hasn't been changed. For that, we use digital signatures.
+
+A digital signature runs public-key cryptography in the opposite direction from the padlock. Remember, the private key is secret and the public key is shared. To sign something, you use your private key to create a seal on the document, technically on its hash. Anyone in the world can then use your public key to check the seal. If it checks out, they know two things for certain: the document was sealed by whoever holds your private key, and it hasn't been changed since, because even a one-comma change would alter the hash and break the seal.
+
+This is enormously important, and it's everywhere. When your computer installs a software update, it checks that the update is digitally signed by the vendor. That's what stops an attacker from pushing fake updates to your machine. When you sign a contract electronically using a proper service, digital signatures are involved. Secure email, banking transactions, cryptocurrency transfers, and the certificates we'll discuss next all rely on them.
+
+But notice what a digital signature proves and what it doesn't. It proves that the holder of the private key signed this exact data. It doesn't prove the data is good. In the SolarWinds attack we mentioned in Lecture One, Russian intelligence inserted malicious code into the company's software before it was built and signed. The poisoned updates went out properly signed by SolarWinds' legitimate key, and thousands of customers installed them precisely because the signature checked out. The cryptography worked perfectly. The process around it had been compromised. Once again: the math rarely fails; the surrounding system does.
+
+And of course, if an attacker steals your private key, they can sign anything as you. Protecting private keys is one of the most important jobs in security, and it's a big part of what's called key management, which we'll come to shortly.
+
+* * *
+
+Part Eight. Certificates and the Chain of Trust.
+
+Now we can solve the last piece of the puzzle. When your browser connects to your bank, it gets the bank's public key. But how does it know that public key really belongs to your bank, and not to an attacker sitting in the middle?
+
+The answer is a digital certificate. A certificate is like an electronic ID card for a website or organization. It says, essentially, "This public key belongs to this domain name," and it's digitally signed by a trusted third party called a certificate authority. Your browser and operating system come preinstalled with a list of certificate authorities they trust. When a website presents its certificate, your browser checks the signature against that list. If it's valid, and the name matches, and it hasn't expired or been revoked, you get the padlock.
+
+This whole system, the certificate authorities, the certificates, the rules for issuing and revoking them, and the trusted lists in your devices, is called public key infrastructure, or PKI. You'll hear that acronym in IT conversations, especially if your company issues its own certificates internally for devices or employees.
+
+Now, let me tell you exactly what the padlock does and doesn't mean, because this is one of the most misunderstood things on the internet.
+
+The padlock means two things. One: your connection to this website is encrypted, so people in the middle can't read or alter it. Two: the website has a valid certificate for the exact domain name in the address bar.
+
+The padlock does not mean the website is legitimate, safe, or honest. Here's why. Over the past decade, certificates became free and automated, which was a wonderful thing for internet security overall. It means almost every website now uses encryption. But it also means criminals can get a perfectly valid certificate for their phishing site in seconds. If the criminal registers a look-alike domain, one that's one letter off from your bank's, they can get a valid certificate for that look-alike, and your browser will happily show the padlock. The padlock confirms you're securely connected to that look-alike domain. It says nothing about whether you should be there.
+
+For years, security training told people to "look for the padlock." That advice is now obsolete and even harmful, because it gives false reassurance. The better advice is this: look at the actual domain name, and better yet, don't click links to sensitive sites at all. Go there by typing the address yourself or using a bookmark.
+
+* * *
+
+Part Nine. TLS: Putting It All Together.
+
+Let's assemble all these pieces into the protocol that protects the web. It's called TLS, which stands for Transport Layer Security. You'll sometimes hear the older name SSL, for its predecessor, and people still say "SSL certificate" out of habit, but the modern protocol is TLS.
+
+When your browser connects to a website using HTTPS, TLS performs a handshake, which we touched on last lecture. In plain terms, it goes like this. The website presents its certificate, proving its identity using public key infrastructure. Your browser and the website use public-key cryptography, typically a variant of the Diffie-Hellman exchange using elliptic curves, to agree on a fresh, shared symmetric key that no eavesdropper can learn. Then they switch to fast symmetric encryption, like AES, for the actual conversation. And they use hashing-based techniques to make sure no packet is tampered with along the way.
+
+Notice how every tool we've discussed plays a role. Certificates and signatures for identity. Public-key cryptography for agreeing on a key. Symmetric encryption for speed. Hashing for integrity. This hybrid design is how nearly all real-world cryptography works. And when we talk about the coming migration to quantum-resistant cryptography, the main parts being replaced are the public-key pieces: the key agreement and the signatures. The symmetric parts mostly just need longer keys.
+
+The current version of TLS, version one point three, finalized in twenty eighteen, is faster and more secure than older versions, and it removed a lot of outdated, risky options. In fact, today's National Security Agency guidance specifically calls for using TLS one point three with quantum-resistant settings. If your IT provider mentions that some of your systems still use old versions of TLS, that's a meaningful finding, and you should ask for a plan to retire them.
+
+* * *
+
+Part Ten. Heartbleed: When the Lock Is Fine but the Door Frame Rots.
+
+Let me tell you about one of the most alarming vulnerabilities in internet history, because it perfectly illustrates the gap between strong mathematics and real-world security.
+
+In April of two thousand fourteen, researchers disclosed a flaw in a piece of software called OpenSSL. OpenSSL is an open-source library, a shared collection of code that a huge share of the world's web servers used to implement TLS. It was everywhere. Estimates at the time suggested that around half a million of the internet's secure web servers were vulnerable.
+
+The flaw was in a minor feature called the heartbeat, which let one computer check that another was still alive by sending a small message and asking for it to be echoed back. The request included the message and its length. The bug was that OpenSSL trusted the stated length without checking it. An attacker could send a tiny message but claim it was much longer, and the server would echo back the tiny message plus whatever else happened to be sitting next to it in memory, up to about sixty-four thousand characters at a time. That memory could contain passwords, session information, and in some cases, the server's private key, the most important secret it had. The attacker could repeat this over and over, and the server wouldn't even log it. The bug was named Heartbleed, and it came with its own logo, which was a first.
+
+Think about what this means. The encryption algorithms were fine. AES was fine. RSA was fine. TLS as a design was fine. But a single missing check in the code that implemented it allowed attackers to read the secrets out of the server's memory. Fixing it required updating the software and, in many cases, replacing private keys and certificates, because organizations had to assume their keys might have been stolen.
+
+There was a second lesson. When people looked at who maintained OpenSSL, this critical piece of the world's infrastructure, they discovered it was a small group of mostly volunteer developers with very little funding. The internet's security rested on the unpaid work of a handful of people. Heartbleed prompted major technology companies to fund critical open-source projects, a theme we'll return to in Lecture Eight when we talk about software supply chains, and in Lecture Twelve when we discuss how AI is now being used to find bugs like this one before attackers do.
+
+The deeper lesson is one I've now said three ways. The mathematics of cryptography is the strongest part of the system. The code that implements it, the procedures around it, and the people who manage the keys are where things break. That's why security professionals have a slogan: don't roll your own crypto. Never let your developers invent their own encryption or write their own implementation of a standard algorithm. Use well-established, well-maintained libraries, and keep them updated.
+
+* * *
+
+Part Eleven. At Rest, in Transit, and End to End.
+
+Let's get practical about where encryption protects your business.
+
+Data exists in two main states. Data in transit is moving across a network: an email being sent, a file being uploaded, a web page loading. Data at rest is stored: on a laptop's hard drive, a server, a backup tape, a phone, or a cloud storage service. You want both protected, and they need different tools. Encryption in transit is mostly TLS. Encryption at rest means the stored data itself is scrambled, so that if someone steals the physical device or gets a copy of the files, they get ciphertext.
+
+Here's a very practical point. Every laptop and phone your company uses should have full-disk encryption turned on. On modern computers and phones, this is built in and often enabled by default, but you should verify, not assume. Why does it matter so much? Because laptops get lost and stolen constantly. If an unencrypted laptop with customer data is left in a taxi, that may count as a data breach, with all the legal notification obligations that come with it. In many jurisdictions, if the device was properly encrypted, the loss is not considered a breach of that data, because nobody can read it. A single setting can be the difference between a bad afternoon and a reportable incident.
+
+Next, end-to-end encryption, often abbreviated E2EE. In ordinary encryption in transit, data is encrypted between you and the service provider, but the provider can decrypt it on their servers. Your email provider can generally read your email. With end-to-end encryption, the data is encrypted on the sender's device and decrypted only on the recipient's device. The service in the middle sees only ciphertext. Modern secure messaging apps use end-to-end encryption by default. It's a powerful protection for sensitive communications. But it has a trade-off for businesses: if your company needs to retain or monitor communications for legal or compliance reasons, end-to-end encrypted personal messaging apps may put those communications outside your control. That's a policy decision, not just a technical one.
+
+And finally, metadata. Even when content is perfectly encrypted, information about the communication often isn't. Who talked to whom, when, from where, how often, and how much data was exchanged. That's called metadata. It can be surprisingly revealing. If your chief executive's phone exchanges a burst of encrypted messages with the phone of a competitor's chief executive the week before an announced merger, an observer doesn't need to read the messages to draw conclusions. Intelligence agencies know this well. Encryption protects what you say. It often doesn't hide that you said it.
+
+* * *
+
+Part Twelve. Key Management: The Hard Part.
+
+If cryptographic algorithms are so strong, where does it all go wrong in practice? Most often, in key management. Key management means everything about how keys are created, stored, distributed, used, rotated, backed up, and destroyed.
+
+Think about it. If AES with a long key would take longer than the age of the universe to brute force, then no sensible attacker will try. They'll try to steal the key instead. Where is it stored? Who can access it? Is it written in a configuration file on a server? Is it in an email from two years ago? Is it in a developer's code that was accidentally posted publicly online? That last one happens remarkably often. Automated tools constantly scan public code repositories looking for accidentally published passwords and keys, and criminals use them within minutes of a leak.
+
+Here's another side of key management that business leaders often miss: losing your own keys can be just as damaging as having them stolen. If you encrypt your backups, which you should, and the key is lost or stored only on the server that just got destroyed, your backups are useless. Encryption without careful key management can lock you out of your own data as effectively as any attacker.
+
+Which brings us to an irony worth noting. Ransomware, which we'll study in Lecture Six, is cryptography turned against you. The criminals use the same strong, well-vetted encryption algorithms we've discussed today to scramble your files, and they keep the only key. The strength of the math is exactly what makes ransomware so effective. You can't break their encryption any more than they can break yours. That's why the defense against ransomware isn't cryptographic. It's having good backups they can't touch.
+
+For a business your size, the practical approach to key management is usually to rely on reputable providers who do it well. Major cloud services offer managed key systems and specialized secure hardware for storing keys. Password managers, which we'll discuss next time, are a form of key management for people. And for anything critical, ask: where are the keys, who can get to them, and what happens if we lose them?
+
+* * *
+
+Part Thirteen. Six Myths About Encryption.
+
+Before we go to the boardroom, let me clear away some common misunderstandings. You'll hear every one of these from vendors, employees, and occasionally from IT providers who should know better.
+
+Myth number one: "Our data is encrypted, so we're safe." This is the most common and the most dangerous. Encryption protects data from people who don't have the key. But who has the key? In most systems, the key is used automatically whenever an authorized user or program accesses the data. So if an attacker steals an employee's password and logs in as that employee, the system decrypts everything for them, politely, just as it would for the employee. Encryption at rest protects you against stolen hard drives and copied backup files. It does not protect you against stolen accounts, which is how most breaches actually happen. When a vendor says "all your data is encrypted," the right follow-up question is: "Encrypted against what, and who holds the keys?"
+
+Myth number two: "Military-grade encryption." You'll see this phrase in marketing constantly. It usually just means AES, which is the same algorithm your phone, your Wi-Fi, and your web browser already use. There's nothing wrong with AES; it's excellent. But the phrase is designed to sound impressive while saying almost nothing. What matters isn't the algorithm, which is almost always fine; it's the implementation, the key management, and the access controls. A vendor leaning heavily on "military-grade" language is often a vendor who doesn't want you asking about those things.
+
+Myth number three: "Hackers can break encryption." In movies, a hacker types furiously for thirty seconds and announces, "I'm in, I've cracked the encryption." In reality, as we've discussed, properly implemented modern encryption is not broken by brute force. When you read that a breach exposed "encrypted" data that was then read, the explanation is almost always something else: the attacker stole the keys, logged in as an authorized user, found an unencrypted copy somewhere, or exploited a flaw in the surrounding software. The math holds. The systems around it fail. The one genuine exception on the horizon is the threat to public-key cryptography from quantum computing and new mathematical discoveries, which is precisely why the world is preparing to replace those algorithms, and which we'll examine in Lecture Thirteen.
+
+Myth number four: "Passwords are encrypted." Well-designed systems don't encrypt passwords; they hash them, with salt. The difference matters. Encrypted data can be decrypted with the key; a hash is one-way. If a vendor tells you passwords are "encrypted," it may just be loose language, but it's worth a follow-up question, because some badly designed systems really do store passwords in a reversible form. And if they ever leak, every password is exposed.
+
+Myth number five: "If it's in the cloud, the cloud provider handles encryption, so we don't need to think about it." Major cloud providers do encrypt data at rest by default and do a good job of it. But as we'll explore in Lecture Eight, the cloud runs on a shared responsibility model. The provider secures the infrastructure. You are responsible for who has access to your accounts, how your storage is configured, and whether you've accidentally made something public. Many of the largest cloud data leaks in history involved perfectly encrypted storage that was configured to allow anyone on the internet to read it. The encryption was decrypting the data for everyone, as instructed.
+
+Myth number six: "Encryption is too complicated for a small business." A decade ago, there was some truth to this. Today, most of the important encryption is built in and turned on by default: HTTPS on websites, full-disk encryption on modern laptops and phones, encryption in major cloud and email services. Your job is mostly to verify it's on, keep systems updated, and make good decisions about keys and access. Those are management tasks, not mathematical ones. And if you've followed this lecture, you are now equipped to ask the right questions about them.
+
+* * *
+
+Part Fourteen. In the Boardroom.
+
+Let's bring this home.
+
+The big idea of today's lecture is this: cryptography is the strongest part of your security, but only when it's used properly, implemented by trustworthy code, and supported by good key management. And the public-key part of it rests on math problems that might not stay hard forever.
+
+Here are questions for your IT lead or provider.
+
+One. Are all our laptops and phones protected with full-disk encryption, and how do we verify that? This one setting can turn a lost device from a reportable breach into a minor inconvenience.
+
+Two. Is our sensitive data encrypted at rest, in our own systems and in the cloud services we use? And is everything that moves between our systems encrypted in transit?
+
+Three. Are any of our systems still using old versions of TLS or outdated encryption settings? If so, what's the plan to upgrade?
+
+Four. Where are our important keys and secrets stored, and who can access them? Do we have a process to make sure passwords and keys never end up in code or emails?
+
+Five. If our backups are encrypted, where is the key, and would we still have it if our main systems were destroyed?
+
+Six. Do any of our vendors use "proprietary" or secret encryption? If so, ask why.
+
+And a seventh question to start asking now, which will become much more important by the time we reach Lecture Thirteen: Do we know where in our business we depend on public-key cryptography, and which of our vendors have a plan for moving to quantum-resistant algorithms? You don't need an answer today. But the organizations that start asking early will have a much easier transition.
+
+Finally, a training point for your whole company. Retire the advice "look for the padlock." Replace it with: check the actual domain name, don't click links to sensitive sites, and if your browser shows a certificate warning on a site you use every day, stop and call IT.
+
+* * *
+
+Part Fifteen. Lecture in Review.
+
+Here are the five big ideas from this lecture.
+
+First, modern cryptography's mathematics is extraordinarily strong. When encryption fails in the real world, it's almost always because of implementation bugs, sloppy procedures, stolen or lost keys, or people, not because the math was broken.
+
+Second, symmetric encryption, like AES, does the heavy lifting, and public-key cryptography solves the problem of agreeing on keys and proving identity with strangers. Real systems, like TLS, combine them with hashing and certificates.
+
+Third, the padlock in your browser means the connection is encrypted to the domain shown. It does not mean the site is legitimate. Teach people to check the domain, not the padlock.
+
+Fourth, encryption at rest protects you against stolen devices and copied files, not against stolen accounts. Full-disk encryption on every laptop and phone can turn a reportable breach into a minor inconvenience.
+
+And fifth, public-key cryptography rests on math problems that are believed, not proven, to be hard. Quantum computers, and now AI-assisted mathematics, threaten that belief, which is why the world is beginning to replace those algorithms.
+
+If you do one thing this week, confirm that every company laptop and phone has full-disk encryption turned on, and ask how that's verified.
+
+* * *
+
+Part Sixteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Encryption. Scrambling information so only someone with the right key can read it. Decryption is the reverse.
+
+Plaintext and ciphertext. The readable original, and its scrambled, encrypted form.
+
+Key. The secret value that locks and unlocks encrypted data.
+
+Brute force attack. Trying every possible key or password until one works.
+
+Symmetric encryption. Encryption where the same key locks and unlocks. Fast, used for bulk data.
+
+AES, the Advanced Encryption Standard. The world's most widely used symmetric cipher.
+
+Public-key cryptography, also called asymmetric encryption. Encryption using a matched pair of keys: a public key anyone can use, and a private key only the owner holds.
+
+RSA. A classic public-key algorithm whose security rests on the difficulty of factoring huge numbers.
+
+Elliptic-curve cryptography, or ECC. Public-key cryptography based on hard problems over curves, with smaller keys than RSA.
+
+Hashing. Turning any data into a fixed-length fingerprint that's one-way and tamper-evident.
+
+Salt. Random data added to a password before hashing, so identical passwords produce different fingerprints.
+
+Digital signature. A cryptographic seal proving who sent something and that it hasn't changed.
+
+Digital certificate. An electronic ID card that binds a public key to an identity, vouched for by a certificate authority.
+
+Public key infrastructure, or PKI. The system of certificate authorities, certificates, and rules that lets strangers trust each other's keys.
+
+TLS, Transport Layer Security. The protocol behind the padlock, encrypting data in transit across the web.
+
+Encryption at rest and in transit. Protecting stored data, and protecting data while it moves.
+
+End-to-end encryption, or E2EE. Encryption where only the sender and recipient can read the message, not the service in between.
+
+Metadata. Data about data: who communicated with whom, when, and from where, even if the content is encrypted.
+
+Next time, we're going to talk about the question at the center of almost every breach: who are you? We'll cover how passwords are stored and stolen, why password reuse is so dangerous, why some kinds of multi-factor authentication are far better than others, what passkeys are and why you'll be hearing a lot more about them, and how attackers can sometimes skip the login entirely by stealing a digital wristband. We'll also look at a ransomware attack that shut down a major American fuel pipeline, and that began with one old password.
+
+Thank you for listening. I'll see you in Lecture Four.

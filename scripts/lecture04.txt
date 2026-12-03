@@ -1,0 +1,339 @@
+Lecture Four. Who Are You? Identity, Passwords, and Authentication.
+
+Welcome back. In the last lecture we explored cryptography, the mathematics that keeps secrets secret. And we kept arriving at the same conclusion: the math rarely fails. What fails is everything around it, especially the question of who is allowed to use the keys.
+
+Today we're going to tackle that question head on. Who are you? How does a computer system decide that the person typing at the keyboard is really your chief financial officer, and not a criminal in another country who happens to know her password? This question, the question of identity, is at the center of a startling share of modern breaches. Many security professionals now say that identity is the new perimeter. The castle walls we discussed in Lecture Two have crumbled, and what's left standing between an attacker and your data is, very often, a login screen.
+
+By the end of this lecture, you'll understand how passwords are stored and stolen, why reusing passwords is so dangerous, why some kinds of multi-factor authentication are dramatically better than others, what passkeys are, how attackers can skip the login entirely, and what your company's identity practices should look like. Let's begin with a pipeline.
+
+* * *
+
+Part One. One Old Password.
+
+On the morning of May seventh, twenty twenty-one, an employee at Colonial Pipeline found a ransom note on a computer in the company's control room. Colonial operates the largest refined fuel pipeline in the United States, carrying gasoline, diesel, and jet fuel from Texas to the New York area, roughly forty-five percent of the fuel consumed on the east coast.
+
+The ransomware had hit the company's business systems, its billing and administrative computers. It had not reached the operational systems that actually controlled the flow of fuel. But the company couldn't be sure how far the attackers had gone, and it couldn't bill customers for fuel it couldn't track. So it made the decision to shut the entire pipeline down. For the first time in its fifty-seven-year history.
+
+The shutdown lasted about six days. Panic buying followed. Gas stations across the southeast ran dry. Lines stretched around blocks. Airlines rerouted flights to pick up fuel. The governor of more than one state declared an emergency. The company paid the criminals, a group called DarkSide, a ransom of about four point four million dollars in cryptocurrency, though the FBI later managed to recover a significant portion of it.
+
+And how did the attackers get in? According to the company's own chief executive, testifying before the United States Senate a few weeks later, they logged in. They used a valid username and password for an old virtual private network account, the kind of remote access system we discussed in Lecture Two. The account was no longer in active use, but it had never been turned off. And it did not require a second form of verification. Just a password. Investigators believed the password had likely been exposed in an unrelated breach somewhere else, perhaps because it had been reused.
+
+One forgotten account. One password. No second factor. Fuel shortages across a region of the United States.
+
+This is the story of identity in modern cybersecurity. The most devastating attacks often don't involve breaking anything. They involve logging in.
+
+* * *
+
+Part Two. Authentication, Authorization, and Identity.
+
+Let's set out some precise vocabulary, because these words get blurred constantly.
+
+Authentication is proving you are who you claim to be. When you type a password, scan a fingerprint, or tap a security key, you're authenticating.
+
+Authorization is deciding what an authenticated person is allowed to do. Once the system knows you're the payroll manager, it decides whether you can view salaries, change them, or approve a payment run.
+
+A simple way to keep them straight: authentication is the bouncer checking your ID at the door. Authorization is the wristband that determines whether you can go into the VIP room.
+
+The things you use to authenticate are called credentials. Usernames, passwords, security keys, digital certificates, and the special access keys that software uses to talk to other software. When you read that attackers used "stolen credentials" or "compromised credentials," it means they logged in with something that let them pass as someone legitimate.
+
+And the overall discipline of managing all of this, who has which accounts, how they prove who they are, what they're allowed to do, and what happens when they change roles or leave, is called identity and access management, almost always abbreviated IAM. In a big company, IAM is a whole department. In your company, it may be a part-time job for your IT provider. Either way, it's one of the most important security functions you have.
+
+* * *
+
+Part Three. How Passwords Are Stored, and Stolen.
+
+Let's start with the humble password, because despite decades of predictions about its death, it's still everywhere.
+
+Recall from last lecture that a well-designed system doesn't store your password. It stores a hash, a one-way fingerprint, of the password, ideally with a salt, a random value unique to each user, mixed in first. When you log in, the system hashes what you typed and compares fingerprints.
+
+So if attackers steal a database of password hashes, what can they do? They can't reverse the hashes directly. But they can guess. They take a list of likely passwords, hash each one, and compare the results to the stolen hashes. Any match reveals a password. This is called password cracking, and it's a form of brute force attack. Modern graphics processors, the same chips used for video games and artificial intelligence, can compute billions of guesses per second against some kinds of hashes. And attackers don't guess randomly. They start with lists of the most common passwords, then words from dictionaries, then common patterns like a word followed by a year and an exclamation point, then real passwords leaked from previous breaches, because people are remarkably predictable.
+
+This is why the way a site stores passwords matters so much. Some hashing methods are deliberately designed to be slow, so that each guess takes much more computing effort, which turns billions of guesses per second into thousands. Combined with unique salts, that makes cracking dramatically harder. Other methods are fast, which is great for checking file integrity and terrible for passwords.
+
+Let me tell you a cautionary tale. In twenty twelve, about six and a half million password hashes from the professional networking site LinkedIn were posted on a Russian hacking forum. The hashes had been created with an older, fast hash function, and they had not been salted. Researchers cracked a large majority of them within days. Then, in twenty sixteen, it emerged that the original breach had been far larger: well over a hundred million accounts. Those credentials were sold and circulated for years. Here's the part that matters for you: many of those cracked passwords were reused by their owners on other sites, including work accounts. A breach at one company became a key that unlocked accounts at countless others.
+
+Which brings us to the biggest problem with passwords.
+
+* * *
+
+Part Four. The Reuse Problem.
+
+The average person has dozens, often more than a hundred, online accounts. Nobody can remember a hundred unique, strong passwords. So people reuse them, or use slight variations. And attackers know it.
+
+Here's how they exploit it. Every major data breach adds millions of email-and-password pairs to the vast collections circulating among criminals. Attackers take those pairs and automatically try them on other websites: email providers, banks, shopping sites, company login pages, remote access systems. This is called credential stuffing. It's cheap, it's automated, and it works because a meaningful percentage of people reuse passwords. If your employee used the same password for a breached hobby website and for your company's email, a criminal who has never heard of your company might log in as that employee, simply because the automated tool tried.
+
+A related technique is called password spraying. Instead of trying many passwords against one account, which tends to trigger lockouts, the attacker tries a few very common passwords against many accounts. "Spring2026!" against every employee at a company, for example. Somebody, statistically, will be using it.
+
+And there's a newer, nastier source of stolen credentials. A category of malware called infostealers, which we'll look at more closely in Lecture Six, infects personal and work computers and harvests every password saved in the web browser, along with other login data. The stolen collections, often called logs, are sold in bulk on criminal markets for a few dollars each. Because they come straight from a victim's browser, they're fresh, accurate, and often include work accounts used from a home computer.
+
+In twenty twenty-four, this played out on a massive scale. Attackers accessed the accounts of around one hundred sixty-five customers of Snowflake, a popular cloud data storage company. They didn't hack Snowflake itself. They used login credentials stolen by infostealer malware from employees and contractors of those customers, sometimes years earlier. The accounts didn't require a second form of verification. Among the victims were major companies whose customer data, in some cases including records of hundreds of millions of people, was stolen and used for extortion. Same pattern as Colonial Pipeline. Valid credentials, no second factor.
+
+* * *
+
+Part Five. Better Passwords and Password Managers.
+
+So what does a good password policy look like today? The guidance has changed a lot, and much of what you may have been taught is now considered outdated.
+
+The United States standards body NIST, which we met last lecture, publishes guidelines on digital identity that much of the world follows. Their current advice, in plain language, goes like this. Length matters far more than complexity. A long passphrase, several random words strung together, is both easier to remember and much harder to crack than a short password stuffed with symbols. Don't force people to change their passwords on a fixed schedule, like every ninety days, unless there's evidence of compromise, because forced changes just produce predictable patterns, like adding one to the number at the end. Do check new passwords against lists of passwords known to be breached or commonly used, and reject them. And allow people to paste passwords, which sounds trivial but matters, because it allows the use of password managers.
+
+A password manager is software that generates a unique, strong, random password for every account and stores them all securely, protected by one strong master passphrase and ideally a second factor. When you log in somewhere, the password manager fills in the right password. You never need to remember or even see most of your passwords. Password managers also provide a quiet anti-phishing benefit. A good password manager will only fill in your bank password on your bank's real domain. If you land on a look-alike phishing site, it won't recognize it and won't fill anything in, which is a useful warning sign.
+
+For a business, a company-managed password manager is one of the best investments you can make. It means every employee can have unique passwords for everything, shared accounts can be shared securely rather than on sticky notes or in spreadsheets, and when someone leaves, access to the company's stored credentials can be revoked in one place.
+
+But here's the truth: even perfect passwords have a fundamental weakness. A password is something you know, and anything you know can be stolen, guessed, phished, or captured by malware. Which is why we need more than one factor.
+
+* * *
+
+Part Six. Multi-Factor Authentication, and Why Not All MFA Is Equal.
+
+Multi-factor authentication, almost universally abbreviated MFA, means requiring two or more different kinds of proof before granting access. You'll also hear two-factor authentication, or two-F-A, which is MFA with exactly two factors. The factors traditionally fall into three categories: something you know, like a password or PIN; something you have, like your phone or a physical security key; and something you are, like your fingerprint or face.
+
+The idea is that an attacker who steals one factor still can't get in. They have the password but not your phone. That's why MFA is consistently ranked among the most effective security measures a company can adopt. If Colonial Pipeline's old VPN account had required a second factor, the stolen password alone would almost certainly not have been enough.
+
+But here's what most people don't know, and what I really want you to take away from this lecture: not all multi-factor authentication is equally strong. Attackers have spent years developing ways around the weaker forms. Let me walk you through them, from weakest to strongest.
+
+The weakest common form is the text message code. You log in, and the service texts a six-digit code to your phone. It's far better than nothing. But it has two big weaknesses. First, text messages can be intercepted through an attack called a SIM swap. The attacker calls your mobile carrier, pretends to be you, often using personal details gathered from data breaches or social media, and convinces the carrier to move your phone number to a SIM card the attacker controls. Now your texts, including your login codes, go to them. SIM swapping has been used to steal millions of dollars in cryptocurrency and to take over the accounts of executives. Second, a text code can simply be phished. A fake login page asks for your code, and you type it in.
+
+The next step up is an authenticator app that generates a new six-digit code every thirty seconds. This avoids SIM swapping, because the code is generated on your device, not sent over the phone network. But it can still be phished, because a fake page can ask for the current code, and a criminal can use it immediately.
+
+Next are push notifications, where your phone pops up a message: "Are you trying to sign in? Approve or deny." Very convenient. But attackers who already have your password discovered they could simply trigger login attempts over and over, sending dozens or hundreds of push notifications, often late at night, until the exhausted or confused victim taps approve just to make it stop. This is called MFA fatigue, or push bombing. In twenty twenty-two, an attacker reportedly used exactly this technique against a contractor at Uber, combined with a message on a chat app pretending to be from Uber's IT department, saying the notifications would stop if he approved one. He did. The attacker got in. The fix that most providers now use is called number matching: the login screen shows a number, and you must type that number into your phone to approve, which means you can't approve a login you're not actually looking at. If your company uses push approvals, make sure number matching is turned on.
+
+And at the top of the ladder is what's called phishing-resistant MFA. This means physical security keys, small devices that plug into a computer or tap against a phone, and passkeys, which we'll explain in a moment. What makes them special is that they're cryptographically tied to the real website's domain. If you're on a phishing site, the key simply won't respond, because the domain doesn't match. There's no code for you to type into the wrong place, and nothing for an attacker in the middle to relay. Major technology companies that have rolled out security keys to all their employees have reported essentially eliminating successful phishing of employee accounts.
+
+The practical takeaway is this. MFA of any kind, everywhere, is the first priority. Then, for your most important accounts, your administrators, your finance team, your executives, and your email, move toward phishing-resistant methods. And never let anyone tell you that because you "have MFA," you're done thinking about identity.
+
+* * *
+
+Part Seven. Passkeys: The Beginning of the End of Passwords.
+
+Let me spend a few minutes on passkeys, because you'll be hearing much more about them, and they're built on ideas you learned last lecture.
+
+A passkey is a replacement for a password, built on public-key cryptography and developed by an industry group called the FIDO Alliance, which is why you'll sometimes hear the standard called FIDO2. When you create a passkey for a website, your device generates a matched pair of keys. The public key goes to the website. The private key stays on your device, locked inside secure hardware, and never leaves. When you log in, the website sends a challenge, your device signs it with the private key after you unlock the device with your fingerprint, face, or PIN, and the website checks the signature with your public key.
+
+Remember the padlock analogy from last time? It's that, applied to logging in. And notice what this achieves. There's no shared secret stored on the website, so there's nothing useful to steal in a database breach. There's nothing for you to type, so there's nothing to phish. The passkey is bound to the real domain, so a look-alike site gets nothing. And because unlocking it requires your device plus your fingerprint or PIN, it's inherently multi-factor.
+
+Passkeys can be stored on a single device, like a hardware security key, or synchronized across your devices through a password manager or your phone's operating system, which makes them much more convenient, with some trade-offs in how tightly they're controlled.
+
+Major platforms, including the big email providers, operating system makers, and many banks and retailers, now support passkeys, and adoption has accelerated sharply over the past couple of years. For your business, the practical step is to prefer passkeys or security keys wherever your critical systems support them, starting with administrator accounts and email.
+
+* * *
+
+Part Eight. Skipping the Login: Session Tokens.
+
+Now for something that surprises almost everyone. What if an attacker doesn't need your password or your second factor at all?
+
+When you log into a website successfully, the site doesn't make you log in again for every single page. Instead, it hands your browser a session token, usually stored in what's called a cookie. Think of it like the wristband you get at a concert after showing your ticket and ID at the entrance. For the rest of the night, you just show the wristband. Nobody checks your ID again.
+
+The problem is that if an attacker can steal your wristband, they can walk around the concert as you. If they can steal your session token, they can be logged in as you, without ever knowing your password and without triggering your multi-factor authentication, because, as far as the website is concerned, you already authenticated.
+
+How do attackers steal session tokens? Two main ways. First, the adversary-in-the-middle phishing kits we mentioned in Lecture Two. The fake page sits between you and the real site, relays your password and your MFA code in real time, and captures the session token the real site hands back. Second, infostealer malware, which grabs session cookies straight out of the browser along with saved passwords. Stolen session tokens are bought and sold on criminal markets, and attacks that reuse them are sometimes called pass-the-cookie attacks.
+
+Defenses exist, and they're improving. Phishing-resistant MFA stops the first method, because the passkey won't work on the fake site in the first place. Shorter session lifetimes reduce how long a stolen token is useful. Many identity systems can now check whether a session is suddenly being used from a different device or location and force a fresh login if it is; this kind of rule is often called conditional access. And newer technologies are emerging that bind a session to the specific device it was created on, so a stolen token won't work anywhere else. You don't need to configure these yourself, but you should know that "we have MFA" is not the end of the identity conversation, and you should ask your IT provider how session theft is addressed.
+
+* * *
+
+Part Nine. Single Sign-On and Its Double Edge.
+
+Many businesses now use single sign-on, or SSO. With single sign-on, employees log in once, to a central identity provider, often the same company that provides your email, and that login grants access to many other applications: your customer relationship management system, your accounting software, your file sharing, your project management tools.
+
+Single sign-on is, overall, a big security win, for three reasons. First, there's one place to enforce strong authentication. Instead of hoping that thirty different applications each have MFA properly turned on, you enforce it once, at the identity provider. Second, there's one place to turn off access. When an employee leaves, you disable one account, and their access to everything connected to it disappears at once. Third, employees have fewer passwords to manage, so they're less tempted to reuse them.
+
+But there's a double edge. The identity provider becomes a single key to the kingdom. If an attacker compromises it, or compromises an administrator account on it, they get everything. So that central account, and especially the administrator accounts that control it, need your very strongest protections: phishing-resistant MFA, a small number of administrators, and careful monitoring.
+
+There's also a technology behind many "Sign in with" buttons and app connections called OAuth. When an app asks, "Do you want to allow this application to read your email and access your files?", that's OAuth at work, granting the app a token to act on your behalf without giving it your password. It's useful and generally secure. But attackers have learned to abuse it with a trick called consent phishing. They create a malicious app with an innocent-sounding name, send you a link, and ask you to grant it access. If you click "allow," you've handed the attacker a token to read your email, no password required, and changing your password won't revoke it. Your IT provider can, and should, restrict which apps employees are allowed to grant access to, and review which apps already have it.
+
+* * *
+
+Part Ten. Authorization and the Principle of Least Privilege.
+
+So far we've focused on authentication, proving who you are. Now let's turn to authorization, what you're allowed to do. Because even when attackers do get in, how much damage they can cause depends almost entirely on what the compromised account can do.
+
+The guiding principle here is called least privilege. Every person, and every system, should have the minimum access needed to do their job, and nothing more. The receptionist doesn't need access to the payroll system. The marketing intern doesn't need administrator rights on their laptop. The vendor who maintains your heating system doesn't need access to your billing server. Remember the Target breach from Lecture Two? It was a failure of least privilege as much as anything.
+
+Least privilege sounds obvious, but in practice access tends to accumulate. Someone needs temporary access for a project, and it's never removed. Someone changes roles and keeps their old access while gaining new access. After a few years, long-tenured employees often have access to almost everything. Security people call this privilege creep. The fix is a regular access review, at least once or twice a year, where managers confirm that each person on their team still needs what they have.
+
+Some accounts deserve special attention. A privileged account, also called an administrator account, has powerful rights: the ability to change system settings, create new accounts, access all data, or turn off security tools. These are the crown jewels for attackers, because once they control an administrator account, they control the environment. That's why so many attacks follow the same arc: get in with an ordinary account, then try to escalate to an administrator account. We'll talk about that escalation, technically called privilege escalation, in the next lecture.
+
+Some practical rules for privileged accounts. Keep the number of administrators as small as possible. Administrators should have two accounts: a normal one for everyday email and web browsing, and a separate administrator account used only for administrative tasks. That way, if they click a malicious link while reading email, the attacker gets an ordinary account, not the keys to the kingdom. Protect administrator accounts with phishing-resistant MFA. And log and review what they do. Larger organizations use specialized tools for this, called privileged access management, or PAM, which can require approval before administrator access is granted, grant it only for a limited time, and record the session.
+
+And remember your outside IT provider. If a managed service provider handles your IT, its technicians almost certainly have administrator access to your systems. That's normal and necessary. But it means their security is your security. Ask how they protect the accounts they use to access your environment. We'll see in Lecture Six what happened when attackers compromised a tool used by IT providers to manage their clients.
+
+* * *
+
+Part Eleven. Joiners, Movers, and Leavers.
+
+Let's go back to Colonial Pipeline's old VPN account for a moment. It belonged, in effect, to nobody. It wasn't in use. It had never been turned off. Security people have a name for accounts like this: orphaned accounts. And they're everywhere.
+
+The way to prevent them is to manage identity across the whole employee lifecycle, often described as joiners, movers, and leavers.
+
+Joiners: when someone starts, they get exactly the accounts and access their role requires, set up with MFA from day one.
+
+Movers: when someone changes roles, they get the new access they need, and, this is the part that's usually skipped, they lose the old access they no longer need.
+
+Leavers: when someone leaves, all their access is removed promptly, ideally on their last day, and for sensitive departures, before they're told. That includes not just their main account, but every application, every shared password they knew, every remote access account, every company device, and any personal devices that have company email on them.
+
+Here's an exercise I'd strongly recommend. Ask your IT provider for a list of every active account in your main systems, and compare it against your current employee list. At many companies, you'll find accounts for people who left months or years ago, test accounts nobody remembers creating, and accounts for vendors you no longer use. Each one is an unlocked door.
+
+And don't forget service accounts. These are accounts used by software rather than people, for example, an account that lets your backup system access your file server. They often have broad access, passwords that never change, and nobody watching them. They need an owner, a strong credential, and only the access they need.
+
+* * *
+
+Part Twelve. The Help Desk: The Side Door to Identity.
+
+Here's an uncomfortable truth. You can deploy the strongest authentication in the world, and an attacker can sometimes bypass it with a phone call.
+
+Every company needs a way for people who have lost access to get it back: forgotten password, new phone, lost security key. Usually that's the IT help desk. And the help desk's job is to be helpful. A caller says, "Hi, this is Dana from accounting. I'm traveling, I got a new phone, and I'm locked out. Can you reset my MFA?" If the help desk agent resets it based on that call, the attacker now controls Dana's account.
+
+This is not hypothetical. In twenty twenty-three, attackers associated with a loosely organized group that security researchers call Scattered Spider reportedly gained access to the casino and hotel company MGM Resorts by calling its IT help desk and impersonating an employee whose details they'd found on LinkedIn. The resulting attack disrupted hotel check-ins, slot machines, and digital room keys across multiple properties for days, and the company later estimated the financial impact at around one hundred million dollars. We'll examine this case in detail in Lecture Seven, on social engineering.
+
+The lesson for identity is this: your account recovery process is part of your authentication system, and it's only as strong as its weakest step. Your help desk, whether in-house or outsourced, needs a verification procedure that a well-researched impostor can't pass. That might mean calling the employee back at a number already on file, requiring a manager to confirm the request, or using a video call where the person shows identification. And this matters even more now, because, as we'll see in Lecture Eleven, artificial intelligence can clone a person's voice from a short sample.
+
+* * *
+
+Part Thirteen. Change Healthcare: The Price of a Missing Second Factor.
+
+Let me give you one more case study, because it shows the scale of what's at stake.
+
+Change Healthcare is a company most patients have never heard of, but it sits in the middle of the American health care system, processing a large share of the country's medical claims, prescriptions, and payments. In February of twenty twenty-four, a ransomware group known as ALPHV, or BlackCat, broke in and shut it down.
+
+The effects were staggering. Pharmacies couldn't process insurance claims. Doctors' offices and small medical practices couldn't get paid, some for weeks, and some had to take out loans or dip into personal savings to make payroll. The company's parent, UnitedHealth Group, paid a ransom reported at twenty-two million dollars, and the total cost of the attack ran into the billions. And the personal and health information of roughly a hundred ninety million people, more than half the population of the United States, was eventually found to be affected, making it the largest health care data breach in the country's history.
+
+How did the attackers get in? UnitedHealth's chief executive told Congress that they used stolen credentials to log into a remote access portal, and that the portal did not have multi-factor authentication turned on.
+
+Colonial Pipeline. Snowflake's customers. Change Healthcare. Three of the most consequential cyberattacks of the decade, and in all three, the front door was a valid login with no second factor. If you remember nothing else from this lecture, remember that pattern.
+
+* * *
+
+Part Fourteen. Something You Are: A Word on Biometrics.
+
+We've talked a lot about something you know and something you have. Let's give the third factor, something you are, its due.
+
+Biometrics means authenticating with a physical characteristic: a fingerprint, your face, the pattern of your iris, your voice. You use biometrics every time you unlock your phone with your face or a fingerprint. They're convenient, and when used properly, they're quite secure.
+
+But it's important to understand how biometrics are used well. On a modern phone or laptop, your fingerprint or face never leaves the device. It's checked locally, inside secure hardware, and all it does is unlock something else, like the private key of a passkey. In that design, the biometric is a convenient way of proving to your own device that it's really you. That's excellent.
+
+Biometrics have real weaknesses when used differently. First, you can't change them. If a password leaks, you choose a new one. If a database of fingerprints leaks, you can't get new fingers. That's why systems that store biometric data centrally carry special risk, and why several jurisdictions have strict laws about collecting biometric information from employees and customers. If a vendor proposes a timekeeping system that scans employees' fingerprints, for example, talk to your lawyer first; some of those laws carry significant penalties per violation.
+
+Second, some biometrics can now be faked by artificial intelligence. Voice is the clearest example. A few years ago, some banks let customers authenticate by saying a phrase like "my voice is my password." Today, as we'll discuss in Lectures Eleven and Twelve, AI can clone a person's voice convincingly from a short recording. A voice on a phone call is no longer proof of identity, and any process, at your bank or at your company, that treats it as proof needs to change. Face verification over video faces similar pressure from deepfake technology, though well-designed systems use additional checks to tell a live person from a synthetic one.
+
+The practical summary: biometrics on your own device, unlocking a passkey or security key, are great. Biometrics as a remote proof of identity, especially voice, deserve real skepticism.
+
+* * *
+
+Part Fifteen. Machines Have Identities Too.
+
+So far, we've been talking about people. But in a modern business, people are outnumbered by machines that also log into things. Your accounting software connects to your bank. Your website connects to your payment processor. Your customer relationship system connects to your email marketing tool. Your backup system connects to your file server. Each of those connections requires credentials, often in the form of a long secret string called an API key or an access token. API, by the way, stands for application programming interface, which is simply the way one piece of software talks to another.
+
+Security people call these non-human identities, or machine identities, and in many organizations they now vastly outnumber the human accounts. They're also, very often, the least managed. They're created by a developer or a vendor during setup, given broad access to make sure things work, never set to expire, and then forgotten. Their secrets end up stored in configuration files, in spreadsheets, in chat messages, and sometimes, as we mentioned in the last lecture, accidentally published in public code repositories, where automated criminal tools find them within minutes.
+
+Here's why this matters more every month. Many recent breaches have involved stolen tokens for connections between cloud applications. An attacker who steals the token that lets one software service access another can often pull data out quietly, with no login screen, no MFA prompt, and nothing that looks like a human logging in at a strange hour. And because the connection is supposed to exist, it can be very hard to notice.
+
+And now there's a new kind of non-human identity arriving in businesses everywhere: the AI agent. When you give an AI assistant access to your email, your calendar, your files, or your customer database so it can act on your behalf, you're creating a new identity with new permissions. Everything in this lecture applies to it. It should have least privilege, only the access it needs. Its access should be reviewed. Its credentials should be protected. And, as we'll see in Lectures Eleven and Twelve, it has some unique weaknesses of its own, because, unlike your backup software, an AI agent can be talked into doing things by the content it reads.
+
+So when you think about identity in your business, don't just think about employees. Ask: what software connections do we have, what can each one access, who owns each one, and would we know if one of them started behaving strangely?
+
+* * *
+
+Part Sixteen. Identity Theft and Personal Information.
+
+One last set of terms, because they come up constantly in breach notifications and regulations.
+
+Personally identifiable information, abbreviated PII, means information that can identify a specific person, especially in combination: name, address, date of birth, Social Security number, driver's license number, account numbers, and so on. Many laws define specific categories of PII that, if breached, trigger notification requirements. Health information and financial information usually carry additional rules.
+
+Identity theft is using someone else's personal information to impersonate them, opening credit cards, filing fraudulent tax returns, taking out loans, or, increasingly, passing the identity checks at a phone carrier or a help desk. Stolen PII from breaches fuels identity theft, and identity theft in turn helps attackers defeat authentication elsewhere. It's a cycle.
+
+For your business, PII is both a liability and a responsibility. The less of it you collect and keep, the less you have to protect, and the less damage a breach can do. A surprisingly effective security measure is simply deleting customer and employee data you no longer need.
+
+* * *
+
+Part Seventeen. In the Boardroom.
+
+Let's bring this home.
+
+The central lesson of this lecture is that identity is the new perimeter. Many of the most damaging attacks of recent years began with a valid login. Your goal is to make sure a stolen password is never enough.
+
+Here's your action list and the questions to ask.
+
+One. Is multi-factor authentication required on every account that matters, with no exceptions? Specifically, email, remote access, VPN, cloud services, financial systems, payroll, and administrator accounts. Ask specifically about exceptions, because there are almost always a few, and those exceptions are exactly where attackers get in.
+
+Two. For our most critical accounts, are we using phishing-resistant MFA, meaning passkeys or security keys? If we use push approvals, is number matching on? Are we relying on text message codes anywhere important, and can we move away from them?
+
+Three. Do we provide a company password manager, and do employees actually use it?
+
+Four. Do we have single sign-on, and how are the administrator accounts on our identity provider protected?
+
+Five. How quickly is access removed when someone leaves? When was the last time we compared our account list to our employee list? Ask for that comparison this month.
+
+Six. Do administrators have separate administrator accounts? How many people have administrator access, and does each of them truly need it?
+
+Seven. What exactly does our help desk do to verify someone's identity before resetting a password or MFA? Could a well-prepared impostor pass it?
+
+Eight. Does our IT provider protect its own access to our systems with strong MFA?
+
+And for you personally. Your accounts are among the most valuable targets in the company. Use a password manager. Use passkeys or security keys on your email and financial accounts. Be especially careful with your mobile carrier account, and ask your carrier to add a PIN or other protection against SIM swaps. Your executive assistant's accounts deserve the same treatment, since they often have access to your email and calendar.
+
+* * *
+
+Part Eighteen. Lecture in Review.
+
+Let me pull this lecture together into five big ideas.
+
+First, identity is the new perimeter. Some of the most consequential attacks of the decade, Colonial Pipeline, Snowflake's customers, Change Healthcare, began with a valid login and no second factor.
+
+Second, passwords leak and get reused, and attackers test leaked credentials everywhere automatically. A password manager and unique passwords for everything are basic hygiene.
+
+Third, multi-factor authentication is essential, but not all of it is equal. Text message codes can be intercepted or phished; push approvals can be spammed. Passkeys and security keys resist phishing, and belong first on administrators, finance, executives, and email.
+
+Fourth, attackers can skip the login entirely by stealing session tokens, and they can bypass strong authentication by calling the help desk. Your account recovery process is part of your security.
+
+And fifth, authorization matters as much as authentication. Least privilege, separate administrator accounts, prompt removal of access for leavers, and careful management of machine and AI agent identities all limit the damage when an account is compromised.
+
+If you do one thing this week, ask for a list of every account that can log in without a second factor, and a comparison of active accounts against your current staff list.
+
+* * *
+
+Part Nineteen. Words to Know.
+
+Let's review today's vocabulary.
+
+Authentication. Proving you are who you claim to be.
+
+Authorization. Deciding what an authenticated person is allowed to do.
+
+Credentials. Whatever proves identity: usernames, passwords, tokens, keys.
+
+Identity and access management, or IAM. The policies and tools that control who has which accounts and what they can access.
+
+Brute force attack. Guessing passwords by trying enormous numbers of combinations.
+
+Credential stuffing. Trying username and password pairs leaked from one site on many other sites.
+
+Passphrase. A long password made of several words. Easier to remember, harder to crack.
+
+Password manager. Software that generates and stores a unique, strong password for every account.
+
+Multi-factor authentication, or MFA. Requiring two or more kinds of proof: something you know, something you have, something you are. Two-factor authentication is MFA with two factors.
+
+SIM swap. Tricking a phone carrier into moving a victim's number to the attacker's SIM card, to intercept text message codes.
+
+MFA fatigue, also called push bombing. Flooding a victim with login approval prompts until they approve one.
+
+Passkey. A phishing-resistant replacement for passwords, built on public-key cryptography and the FIDO2 standard.
+
+Session token. The digital wristband a site gives you after login, usually stored in a cookie. Stealing it can bypass passwords and MFA.
+
+Single sign-on, or SSO. One login that grants access to many applications.
+
+Least privilege. Giving every person and system only the access they need, and nothing more.
+
+Privileged account, or administrator account. An account with powerful rights to change systems.
+
+Privileged access management, or PAM. Tools and processes for tightly controlling and monitoring administrator accounts.
+
+Personally identifiable information, or PII. Information that can identify a specific person.
+
+Identity theft. Using someone else's personal information to impersonate them.
+
+Next time, we're going to look at how software breaks. Why is all software full of bugs? What turns a bug into a vulnerability, and a vulnerability into an exploit? What's a zero-day, and why do they sell for millions of dollars? We'll look at the vulnerability that one security leader called the most serious he'd seen in his career, hiding in a piece of free software almost nobody had heard of, and we'll talk about why updating your software is the least glamorous and most important thing your company does.
+
+Thank you for listening. I'll see you in Lecture Five.

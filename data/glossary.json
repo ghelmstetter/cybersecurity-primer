@@ -1,0 +1,1327 @@
+[
+ {
+  "term": "Cybersecurity",
+  "lecture": 1,
+  "def": "Protecting computers, networks, data and the people who use them from attack, damage or unauthorized access."
+ },
+ {
+  "term": "CIA triad",
+  "aka": "Confidentiality, Integrity, Availability",
+  "lecture": 1,
+  "def": "The three goals of security: keep data secret from those who shouldn't see it, keep it accurate and unaltered, and keep systems usable when needed."
+ },
+ {
+  "term": "Confidentiality",
+  "lecture": 1,
+  "def": "Only authorized people can see the information."
+ },
+ {
+  "term": "Integrity",
+  "lecture": 1,
+  "def": "Information is accurate and has not been tampered with."
+ },
+ {
+  "term": "Availability",
+  "lecture": 1,
+  "def": "Systems and data are working and reachable when the business needs them."
+ },
+ {
+  "term": "Threat",
+  "lecture": 1,
+  "def": "Anyone or anything that could cause harm: a criminal, a nation-state, a careless employee, a flood."
+ },
+ {
+  "term": "Vulnerability",
+  "lecture": 1,
+  "def": "A weakness that a threat could take advantage of."
+ },
+ {
+  "term": "Risk",
+  "lecture": 1,
+  "def": "The likelihood that a threat exploits a vulnerability, multiplied by how bad the damage would be."
+ },
+ {
+  "term": "Threat actor",
+  "lecture": 1,
+  "def": "The person or group behind an attack: cybercriminals, nation-states, hacktivists or insiders."
+ },
+ {
+  "term": "Attack surface",
+  "lecture": 1,
+  "def": "Every point where an attacker could try to get in: devices, accounts, apps, vendors, people."
+ },
+ {
+  "term": "Attack vector",
+  "aka": "threat vector",
+  "lecture": 1,
+  "def": "The specific route an attacker uses to get in, such as a phishing email or an unpatched server."
+ },
+ {
+  "term": "Threat model",
+  "lecture": 1,
+  "def": "A structured way of asking: what do we have, who would want it, how could they get it, and what would it cost us?"
+ },
+ {
+  "term": "Hacker",
+  "lecture": 1,
+  "def": "Someone skilled at making technology do unintended things; can be criminal or benign."
+ },
+ {
+  "term": "Black hat / white hat / gray hat",
+  "lecture": 1,
+  "def": "Criminal hackers, ethical hackers who work with permission, and those in between."
+ },
+ {
+  "term": "Hacktivist",
+  "lecture": 1,
+  "def": "An attacker motivated by a political or social cause."
+ },
+ {
+  "term": "Insider threat",
+  "lecture": 1,
+  "def": "Harm caused, intentionally or by accident, by someone with legitimate access: an employee, contractor or partner."
+ },
+ {
+  "term": "Cyber incident",
+  "lecture": 1,
+  "def": "An event that actually or potentially harms the security of a system or its data."
+ },
+ {
+  "term": "Data breach",
+  "lecture": 1,
+  "def": "A confirmed incident in which data is seen or stolen by an unauthorized party."
+ },
+ {
+  "term": "Network",
+  "lecture": 2,
+  "def": "Two or more computers connected so they can exchange data."
+ },
+ {
+  "term": "IP address",
+  "lecture": 2,
+  "def": "The numeric address that identifies a device on a network, like a street address for data."
+ },
+ {
+  "term": "Packet",
+  "lecture": 2,
+  "def": "A small chunk of data, with an address label, that travels across a network."
+ },
+ {
+  "term": "Port",
+  "lecture": 2,
+  "def": "A numbered door on a computer that a specific service listens on, such as web or email."
+ },
+ {
+  "term": "Router",
+  "lecture": 2,
+  "def": "A device that directs packets between networks."
+ },
+ {
+  "term": "DNS",
+  "aka": "Domain Name System",
+  "lecture": 2,
+  "def": "The internet's phone book, translating names like example.com into IP addresses."
+ },
+ {
+  "term": "HTTP / HTTPS",
+  "lecture": 2,
+  "def": "The language of the web; HTTPS is the encrypted version, shown by the padlock."
+ },
+ {
+  "term": "Protocol",
+  "lecture": 2,
+  "def": "An agreed set of rules for how computers communicate."
+ },
+ {
+  "term": "Firewall",
+  "lecture": 2,
+  "def": "A gatekeeper that allows or blocks network traffic based on rules."
+ },
+ {
+  "term": "Next-generation firewall",
+  "aka": "NGFW",
+  "lecture": 2,
+  "def": "A firewall that also inspects what traffic contains and which applications produce it."
+ },
+ {
+  "term": "VPN",
+  "aka": "Virtual Private Network",
+  "lecture": 2,
+  "def": "An encrypted tunnel across the internet, often used for remote access to a company network."
+ },
+ {
+  "term": "Remote access",
+  "lecture": 2,
+  "def": "Connecting to company systems from outside the office."
+ },
+ {
+  "term": "Wi-Fi",
+  "lecture": 2,
+  "def": "Wireless networking; must be encrypted and separated for guests and devices."
+ },
+ {
+  "term": "Internet of Things",
+  "aka": "IoT",
+  "lecture": 2,
+  "def": "Everyday devices connected to the internet: cameras, thermostats, printers, door locks."
+ },
+ {
+  "term": "Network segmentation",
+  "lecture": 2,
+  "def": "Dividing a network into separate zones so a break-in in one area can't spread everywhere."
+ },
+ {
+  "term": "Spoofing",
+  "lecture": 2,
+  "def": "Faking an identity, such as an email address, phone number, or IP address."
+ },
+ {
+  "term": "Adversary-in-the-middle",
+  "aka": "man-in-the-middle",
+  "lecture": 2,
+  "def": "An attacker secretly positioned between two parties, reading or altering their communication."
+ },
+ {
+  "term": "Denial of service",
+  "aka": "DoS",
+  "lecture": 2,
+  "def": "An attack that overwhelms a system so legitimate users can't reach it."
+ },
+ {
+  "term": "Distributed denial of service",
+  "aka": "DDoS",
+  "lecture": 2,
+  "def": "A denial-of-service attack launched from many machines at once, usually a botnet."
+ },
+ {
+  "term": "Botnet",
+  "lecture": 2,
+  "def": "A network of infected computers or devices controlled remotely by an attacker."
+ },
+ {
+  "term": "Allowlist / denylist",
+  "aka": "whitelist / blacklist",
+  "lecture": 2,
+  "def": "Lists of what is explicitly permitted or explicitly blocked."
+ },
+ {
+  "term": "Encryption",
+  "lecture": 3,
+  "def": "Scrambling information so only someone with the right key can read it."
+ },
+ {
+  "term": "Plaintext / ciphertext",
+  "lecture": 3,
+  "def": "The readable original, and its scrambled, encrypted form."
+ },
+ {
+  "term": "Key",
+  "lecture": 3,
+  "def": "The secret value that locks and unlocks encrypted data."
+ },
+ {
+  "term": "Symmetric encryption",
+  "lecture": 3,
+  "def": "Encryption where the same key locks and unlocks; fast, used for bulk data. AES is the standard."
+ },
+ {
+  "term": "AES",
+  "aka": "Advanced Encryption Standard",
+  "lecture": 3,
+  "def": "The world's most widely used symmetric cipher."
+ },
+ {
+  "term": "Public-key cryptography",
+  "aka": "asymmetric encryption",
+  "lecture": 3,
+  "def": "Encryption using a matched pair: a public key anyone can use to lock, and a private key only the owner holds to unlock."
+ },
+ {
+  "term": "RSA",
+  "lecture": 3,
+  "def": "A classic public-key algorithm whose security rests on the difficulty of factoring huge numbers."
+ },
+ {
+  "term": "Elliptic-curve cryptography",
+  "aka": "ECC",
+  "lecture": 3,
+  "def": "Public-key cryptography based on hard problems over curves; smaller keys than RSA."
+ },
+ {
+  "term": "Hashing",
+  "lecture": 3,
+  "def": "Turning any data into a fixed-length fingerprint; one-way and tamper-evident."
+ },
+ {
+  "term": "Salt",
+  "lecture": 3,
+  "def": "Random data added to a password before hashing so identical passwords produce different fingerprints."
+ },
+ {
+  "term": "Digital signature",
+  "lecture": 3,
+  "def": "A cryptographic seal proving who sent something and that it wasn't changed."
+ },
+ {
+  "term": "Digital certificate",
+  "lecture": 3,
+  "def": "An electronic ID card that binds a public key to an identity, vouched for by a certificate authority."
+ },
+ {
+  "term": "Public key infrastructure",
+  "aka": "PKI",
+  "lecture": 3,
+  "def": "The system of certificate authorities, certificates and rules that lets strangers trust each other's keys."
+ },
+ {
+  "term": "TLS",
+  "aka": "Transport Layer Security",
+  "lecture": 3,
+  "def": "The protocol behind the padlock that encrypts data in transit across the web."
+ },
+ {
+  "term": "End-to-end encryption",
+  "aka": "E2EE",
+  "lecture": 3,
+  "def": "Encryption where only the sender and recipient can read the message, not even the service provider."
+ },
+ {
+  "term": "Encryption at rest / in transit",
+  "lecture": 3,
+  "def": "Protecting stored data, and protecting data while it moves across networks."
+ },
+ {
+  "term": "Metadata",
+  "lecture": 3,
+  "def": "Data about data: who talked to whom, when and from where, even if the content is encrypted."
+ },
+ {
+  "term": "Authentication",
+  "lecture": 4,
+  "def": "Proving you are who you claim to be."
+ },
+ {
+  "term": "Authorization",
+  "lecture": 4,
+  "def": "Deciding what an authenticated person is allowed to do."
+ },
+ {
+  "term": "Identity and access management",
+  "aka": "IAM",
+  "lecture": 4,
+  "def": "The policies and tools that control who has which accounts and what they can access."
+ },
+ {
+  "term": "Credentials",
+  "lecture": 4,
+  "def": "Whatever proves identity: usernames, passwords, tokens, keys."
+ },
+ {
+  "term": "Passphrase",
+  "lecture": 4,
+  "def": "A long password made of several words; easier to remember and harder to crack."
+ },
+ {
+  "term": "Password manager",
+  "lecture": 4,
+  "def": "Software that generates and stores a unique strong password for every account."
+ },
+ {
+  "term": "Brute force attack",
+  "lecture": 4,
+  "def": "Guessing passwords by trying enormous numbers of combinations."
+ },
+ {
+  "term": "Credential stuffing",
+  "lecture": 4,
+  "def": "Trying username-password pairs leaked from one site on many other sites."
+ },
+ {
+  "term": "Multi-factor authentication",
+  "aka": "MFA, two-factor, 2FA",
+  "lecture": 4,
+  "def": "Requiring two or more kinds of proof: something you know, have, or are."
+ },
+ {
+  "term": "MFA fatigue",
+  "aka": "push bombing",
+  "lecture": 4,
+  "def": "Flooding a victim with login approval prompts until they tap approve."
+ },
+ {
+  "term": "SIM swap",
+  "lecture": 4,
+  "def": "Tricking a phone carrier into moving a victim's number to the attacker's SIM card to intercept text codes."
+ },
+ {
+  "term": "Passkey",
+  "aka": "FIDO2",
+  "lecture": 4,
+  "def": "A phishing-resistant replacement for passwords, built on public-key cryptography and tied to your device."
+ },
+ {
+  "term": "Single sign-on",
+  "aka": "SSO",
+  "lecture": 4,
+  "def": "One login that grants access to many applications."
+ },
+ {
+  "term": "Session token",
+  "aka": "cookie",
+  "lecture": 4,
+  "def": "The digital wristband a site gives you after login; stealing it can bypass passwords and MFA."
+ },
+ {
+  "term": "Least privilege",
+  "lecture": 4,
+  "def": "Giving every person and system only the access they need, nothing more."
+ },
+ {
+  "term": "Privileged account",
+  "aka": "administrator account",
+  "lecture": 4,
+  "def": "An account with powerful rights to change systems; the crown jewels for attackers."
+ },
+ {
+  "term": "Privileged access management",
+  "aka": "PAM",
+  "lecture": 4,
+  "def": "Tools and processes for tightly controlling and monitoring admin accounts."
+ },
+ {
+  "term": "Identity theft",
+  "lecture": 4,
+  "def": "Using someone else's personal information to impersonate them."
+ },
+ {
+  "term": "Personally identifiable information",
+  "aka": "PII",
+  "lecture": 4,
+  "def": "Information that identifies a person: name plus Social Security number, address, birthdate and so on."
+ },
+ {
+  "term": "Bug",
+  "lecture": 5,
+  "def": "A mistake in software."
+ },
+ {
+  "term": "Exploit",
+  "lecture": 5,
+  "def": "Code or a technique that takes advantage of a vulnerability."
+ },
+ {
+  "term": "Zero-day",
+  "lecture": 5,
+  "def": "A vulnerability unknown to the vendor, so there are zero days of warning and no patch."
+ },
+ {
+  "term": "N-day",
+  "lecture": 5,
+  "def": "A known vulnerability with a patch available that hasn't been applied yet."
+ },
+ {
+  "term": "CVE",
+  "aka": "Common Vulnerabilities and Exposures",
+  "lecture": 5,
+  "def": "The public catalog ID number assigned to each known vulnerability."
+ },
+ {
+  "term": "CVSS",
+  "lecture": 5,
+  "def": "A 0 to 10 severity score for vulnerabilities."
+ },
+ {
+  "term": "Known Exploited Vulnerabilities catalog",
+  "aka": "KEV",
+  "lecture": 5,
+  "def": "CISA's list of vulnerabilities actively being used by attackers; a patch-first list."
+ },
+ {
+  "term": "Patch",
+  "lecture": 5,
+  "def": "A software update that fixes a bug or vulnerability."
+ },
+ {
+  "term": "Patch management",
+  "lecture": 5,
+  "def": "The ongoing process of finding, testing and installing updates across the business."
+ },
+ {
+  "term": "End of life",
+  "aka": "EOL",
+  "lecture": 5,
+  "def": "Software or hardware the vendor no longer supports with security fixes."
+ },
+ {
+  "term": "Buffer overflow",
+  "lecture": 5,
+  "def": "A memory bug where data spills past its container and can overwrite instructions."
+ },
+ {
+  "term": "Memory safety",
+  "lecture": 5,
+  "def": "Programming languages and techniques that prevent buffer overflows and similar memory bugs by design."
+ },
+ {
+  "term": "SQL injection",
+  "lecture": 5,
+  "def": "Slipping database commands into a form field so the database obeys the attacker."
+ },
+ {
+  "term": "Cross-site scripting",
+  "aka": "XSS",
+  "lecture": 5,
+  "def": "Planting malicious script on a trusted website so it runs in visitors' browsers."
+ },
+ {
+  "term": "Remote code execution",
+  "aka": "RCE",
+  "lecture": 5,
+  "def": "A vulnerability that lets an attacker run their own commands on your machine from afar; the worst kind."
+ },
+ {
+  "term": "Privilege escalation",
+  "lecture": 5,
+  "def": "Turning limited access into administrator-level control."
+ },
+ {
+  "term": "Misconfiguration",
+  "lecture": 5,
+  "def": "A security weakness caused by settings, not code: an open storage bucket, a default password."
+ },
+ {
+  "term": "Zero-click attack",
+  "lecture": 5,
+  "def": "An attack that compromises a device without the victim doing anything at all."
+ },
+ {
+  "term": "Malware",
+  "lecture": 6,
+  "def": "Malicious software of any kind."
+ },
+ {
+  "term": "Virus",
+  "lecture": 6,
+  "def": "Malware that attaches itself to legitimate files and spreads when they're run."
+ },
+ {
+  "term": "Worm",
+  "lecture": 6,
+  "def": "Malware that spreads on its own across networks without human help."
+ },
+ {
+  "term": "Trojan horse",
+  "lecture": 6,
+  "def": "Malware disguised as something legitimate."
+ },
+ {
+  "term": "Spyware",
+  "lecture": 6,
+  "def": "Malware that secretly watches and reports on a victim."
+ },
+ {
+  "term": "Keylogger",
+  "lecture": 6,
+  "def": "Malware that records every keystroke, capturing passwords."
+ },
+ {
+  "term": "Infostealer",
+  "lecture": 6,
+  "def": "Malware built to harvest saved passwords, cookies and crypto wallets for resale."
+ },
+ {
+  "term": "Rootkit",
+  "lecture": 6,
+  "def": "Malware that hides deep in the operating system to stay invisible."
+ },
+ {
+  "term": "Backdoor",
+  "lecture": 6,
+  "def": "A hidden way into a system that bypasses normal security."
+ },
+ {
+  "term": "Command and control",
+  "aka": "C2",
+  "lecture": 6,
+  "def": "The attacker's server that sends orders to infected machines and receives stolen data."
+ },
+ {
+  "term": "Ransomware",
+  "lecture": 6,
+  "def": "Malware that encrypts your files and demands payment for the key."
+ },
+ {
+  "term": "Double extortion",
+  "lecture": 6,
+  "def": "Ransomware gangs stealing data before encrypting it, then threatening to publish it."
+ },
+ {
+  "term": "Ransomware-as-a-service",
+  "aka": "RaaS",
+  "lecture": 6,
+  "def": "A criminal franchise model: developers rent ransomware to affiliates for a cut."
+ },
+ {
+  "term": "Initial access broker",
+  "lecture": 6,
+  "def": "A criminal who breaks into companies and sells that access to other criminals."
+ },
+ {
+  "term": "Cryptojacking",
+  "lecture": 6,
+  "def": "Secretly using a victim's computers to mine cryptocurrency."
+ },
+ {
+  "term": "Wiper",
+  "lecture": 6,
+  "def": "Malware designed to destroy data permanently."
+ },
+ {
+  "term": "Antivirus / anti-malware",
+  "lecture": 6,
+  "def": "Software that detects and removes known malicious programs."
+ },
+ {
+  "term": "Dark web",
+  "lecture": 6,
+  "def": "Hidden websites reachable only with special software, home to criminal marketplaces."
+ },
+ {
+  "term": "Drive-by download",
+  "lecture": 6,
+  "def": "Malware installed just by visiting a compromised website."
+ },
+ {
+  "term": "Scareware",
+  "lecture": 6,
+  "def": "Fake alerts that frighten users into installing malware or paying."
+ },
+ {
+  "term": "Lateral movement",
+  "lecture": 6,
+  "def": "An attacker moving from the first machine they compromise to others inside the network."
+ },
+ {
+  "term": "Exfiltration",
+  "lecture": 6,
+  "def": "Copying data out of a victim's network."
+ },
+ {
+  "term": "Application allowlisting",
+  "lecture": 6,
+  "def": "Allowing only approved software to run on company computers."
+ },
+ {
+  "term": "Social engineering",
+  "lecture": 7,
+  "def": "Manipulating people, rather than machines, into breaking security."
+ },
+ {
+  "term": "Phishing",
+  "lecture": 7,
+  "def": "Fraudulent messages designed to trick people into clicking, paying or revealing secrets."
+ },
+ {
+  "term": "Spear phishing",
+  "lecture": 7,
+  "def": "Phishing tailored to a specific person using research about them."
+ },
+ {
+  "term": "Whaling",
+  "lecture": 7,
+  "def": "Spear phishing aimed at executives."
+ },
+ {
+  "term": "Smishing",
+  "lecture": 7,
+  "def": "Phishing by text message."
+ },
+ {
+  "term": "Vishing",
+  "lecture": 7,
+  "def": "Phishing by voice call."
+ },
+ {
+  "term": "Quishing",
+  "lecture": 7,
+  "def": "Phishing by QR code."
+ },
+ {
+  "term": "Pretexting",
+  "lecture": 7,
+  "def": "Inventing a believable scenario and role to extract information."
+ },
+ {
+  "term": "Business email compromise",
+  "aka": "BEC",
+  "lecture": 7,
+  "def": "Using a hijacked or spoofed business email account to redirect payments or data."
+ },
+ {
+  "term": "Typosquatting",
+  "lecture": 7,
+  "def": "Registering look-alike domains, like rnicrosoft.com, to fool people."
+ },
+ {
+  "term": "Deepfake",
+  "lecture": 7,
+  "def": "AI-generated audio, video or images that convincingly impersonate a real person."
+ },
+ {
+  "term": "Tech support scam",
+  "lecture": 7,
+  "def": "Criminals posing as tech support to gain remote access or payment."
+ },
+ {
+  "term": "Watering hole attack",
+  "lecture": 7,
+  "def": "Compromising a website your targets are known to visit."
+ },
+ {
+  "term": "Clickjacking",
+  "lecture": 7,
+  "def": "Tricking someone into clicking something hidden beneath what they think they're clicking."
+ },
+ {
+  "term": "Clone phishing",
+  "lecture": 7,
+  "def": "Copying a real message and swapping in a malicious link or attachment."
+ },
+ {
+  "term": "Display name spoofing",
+  "lecture": 7,
+  "def": "Setting an email's display name to impersonate someone while the real address is different."
+ },
+ {
+  "term": "Dual control",
+  "lecture": 7,
+  "def": "Requiring two people to complete a sensitive action, like approving a payment or changing bank details."
+ },
+ {
+  "term": "Advanced persistent threat",
+  "aka": "APT",
+  "lecture": 8,
+  "def": "A skilled, well-funded group, often state-backed, that breaks in quietly and stays for a long time."
+ },
+ {
+  "term": "Nation-state actor",
+  "lecture": 8,
+  "def": "A hacking group working for, or on behalf of, a government."
+ },
+ {
+  "term": "Attribution",
+  "lecture": 8,
+  "def": "Determining who is behind an attack; notoriously difficult."
+ },
+ {
+  "term": "Espionage",
+  "lecture": 8,
+  "def": "Stealing secrets for intelligence purposes."
+ },
+ {
+  "term": "Supply chain attack",
+  "lecture": 8,
+  "def": "Compromising a trusted vendor or software component to reach its customers."
+ },
+ {
+  "term": "Third-party risk",
+  "aka": "vendor risk",
+  "lecture": 8,
+  "def": "The security risk your suppliers and service providers bring into your business."
+ },
+ {
+  "term": "Living off the land",
+  "aka": "LOTL, LOLBins",
+  "lecture": 8,
+  "def": "Attackers using a victim's own built-in tools so their activity blends in."
+ },
+ {
+  "term": "Cloud computing",
+  "lecture": 8,
+  "def": "Renting computing, storage and software from a provider over the internet."
+ },
+ {
+  "term": "Software as a service",
+  "aka": "SaaS",
+  "lecture": 8,
+  "def": "Software you use through a browser, run by a vendor, such as email or CRM."
+ },
+ {
+  "term": "Shared responsibility model",
+  "lecture": 8,
+  "def": "The cloud rule that the provider secures the infrastructure and the customer secures their own data, accounts and settings."
+ },
+ {
+  "term": "Managed service provider",
+  "aka": "MSP",
+  "lecture": 8,
+  "def": "An outside company that runs IT for a business; a powerful partner and a powerful target."
+ },
+ {
+  "term": "Critical infrastructure",
+  "lecture": 8,
+  "def": "Systems so vital that their failure would harm national security, the economy or public safety."
+ },
+ {
+  "term": "Operational technology",
+  "aka": "OT, ICS",
+  "lecture": 8,
+  "def": "Computers that run physical processes: factories, pipelines, power grids."
+ },
+ {
+  "term": "Pre-positioning",
+  "lecture": 8,
+  "def": "Gaining hidden access to systems in order to disrupt them in a future conflict."
+ },
+ {
+  "term": "Shadow IT",
+  "lecture": 8,
+  "def": "Technology adopted by employees or departments without IT's knowledge."
+ },
+ {
+  "term": "SOC 2",
+  "lecture": 8,
+  "def": "An independent auditor's report on a service provider's security controls."
+ },
+ {
+  "term": "CMMC",
+  "lecture": 8,
+  "def": "Cybersecurity Maturity Model Certification: the security standard required of many US defense contractors."
+ },
+ {
+  "term": "Risk management",
+  "lecture": 9,
+  "def": "Identifying, assessing and deciding how to treat risks: reduce, transfer, avoid or accept."
+ },
+ {
+  "term": "NIST Cybersecurity Framework",
+  "aka": "CSF",
+  "lecture": 9,
+  "def": "A widely used framework organizing security into six functions: Govern, Identify, Protect, Detect, Respond, Recover."
+ },
+ {
+  "term": "CIS Controls",
+  "lecture": 9,
+  "def": "A prioritized checklist of security practices, with a starter set designed for small organizations."
+ },
+ {
+  "term": "Defense in depth",
+  "lecture": 9,
+  "def": "Layering multiple independent defenses so one failure isn't fatal."
+ },
+ {
+  "term": "Zero trust",
+  "aka": "ZTA, ZTNA",
+  "lecture": 9,
+  "def": "Never trust, always verify: every user, device and request is checked, regardless of location on the network."
+ },
+ {
+  "term": "Backups",
+  "lecture": 9,
+  "def": "Copies of data kept so it can be restored; the 3-2-1 rule and immutable copies defeat ransomware."
+ },
+ {
+  "term": "Immutable backup",
+  "lecture": 9,
+  "def": "A backup that cannot be altered or deleted, even by an administrator, for a set period."
+ },
+ {
+  "term": "Incident response",
+  "aka": "IR",
+  "lecture": 9,
+  "def": "The planned process for detecting, containing, eradicating and recovering from an attack."
+ },
+ {
+  "term": "Incident response plan",
+  "lecture": 9,
+  "def": "The written playbook for who does what when an incident happens."
+ },
+ {
+  "term": "Tabletop exercise",
+  "lecture": 9,
+  "def": "A rehearsal where leaders talk through a simulated incident to test the plan."
+ },
+ {
+  "term": "Digital forensics",
+  "lecture": 9,
+  "def": "Collecting and analyzing digital evidence to understand what happened."
+ },
+ {
+  "term": "Indicator of compromise",
+  "aka": "IOC",
+  "lecture": 9,
+  "def": "A clue that a system has been breached: a suspicious file, address or behavior."
+ },
+ {
+  "term": "Logging",
+  "lecture": 9,
+  "def": "Recording events across systems so attacks can be detected and investigated."
+ },
+ {
+  "term": "SIEM",
+  "aka": "Security Information and Event Management",
+  "lecture": 9,
+  "def": "A system that collects logs from everywhere and looks for signs of attack."
+ },
+ {
+  "term": "Security operations center",
+  "aka": "SOC",
+  "lecture": 9,
+  "def": "The team, in-house or outsourced, that watches for and responds to threats around the clock."
+ },
+ {
+  "term": "Endpoint",
+  "lecture": 9,
+  "def": "Any device at the edge of the network: laptops, phones, servers."
+ },
+ {
+  "term": "EDR",
+  "aka": "Endpoint Detection and Response",
+  "lecture": 9,
+  "def": "Software that watches endpoint behavior for attacks and can isolate a device."
+ },
+ {
+  "term": "XDR",
+  "aka": "Extended Detection and Response",
+  "lecture": 9,
+  "def": "Detection and response that combines signals from endpoints, email, network and cloud."
+ },
+ {
+  "term": "MDR",
+  "aka": "Managed Detection and Response",
+  "lecture": 9,
+  "def": "An outsourced service that runs detection and response for you; the SMB's rented SOC."
+ },
+ {
+  "term": "MSSP",
+  "aka": "Managed Security Service Provider",
+  "lecture": 9,
+  "def": "An outside firm that provides ongoing security services."
+ },
+ {
+  "term": "Virtual CISO",
+  "aka": "vCISO",
+  "lecture": 9,
+  "def": "A part-time, outsourced chief information security officer."
+ },
+ {
+  "term": "Cyber insurance",
+  "lecture": 9,
+  "def": "Insurance that covers losses from cyber incidents, increasingly conditioned on controls like MFA and backups."
+ },
+ {
+  "term": "Compliance",
+  "lecture": 9,
+  "def": "Meeting legal, regulatory or contractual security requirements such as PCI DSS, HIPAA, SOC 2 or CMMC."
+ },
+ {
+  "term": "Material incident",
+  "aka": "material breach",
+  "lecture": 9,
+  "def": "An incident significant enough that a reasonable investor would want to know; public companies must disclose it."
+ },
+ {
+  "term": "Security awareness training",
+  "lecture": 9,
+  "def": "Teaching staff to recognize and report attacks."
+ },
+ {
+  "term": "Threat intelligence",
+  "lecture": 9,
+  "def": "Information about attackers, their tools and their targets, used to sharpen defenses."
+ },
+ {
+  "term": "Threat hunting",
+  "lecture": 9,
+  "def": "Proactively searching your systems for attackers who have slipped past your alarms."
+ },
+ {
+  "term": "Recovery time objective / recovery point objective",
+  "aka": "RTO / RPO",
+  "lecture": 9,
+  "def": "How fast a system must be restored, and how much data (measured in time) you can afford to lose."
+ },
+ {
+  "term": "Penetration testing",
+  "aka": "pen test",
+  "lecture": 10,
+  "def": "An authorized, simulated attack by ethical hackers to find and prove weaknesses before criminals do."
+ },
+ {
+  "term": "Vulnerability scan",
+  "lecture": 10,
+  "def": "An automated sweep for known weaknesses; broad but shallow."
+ },
+ {
+  "term": "Vulnerability assessment",
+  "lecture": 10,
+  "def": "A review that identifies and ranks weaknesses without exploiting them."
+ },
+ {
+  "term": "Vulnerability management",
+  "lecture": 10,
+  "def": "The ongoing cycle of finding, prioritizing and fixing weaknesses."
+ },
+ {
+  "term": "Black box / white box / gray box testing",
+  "lecture": 10,
+  "def": "Testing with no inside knowledge, full inside knowledge, or partial knowledge."
+ },
+ {
+  "term": "Scope",
+  "lecture": 10,
+  "def": "The written boundaries of what testers may and may not touch."
+ },
+ {
+  "term": "Rules of engagement",
+  "lecture": 10,
+  "def": "The agreed conditions of a test: timing, methods, contacts and stop conditions."
+ },
+ {
+  "term": "Reconnaissance",
+  "aka": "recon",
+  "lecture": 10,
+  "def": "The information-gathering phase of an attack or test."
+ },
+ {
+  "term": "Red team",
+  "lecture": 10,
+  "def": "Testers who emulate a real adversary to test detection and response, not just find holes."
+ },
+ {
+  "term": "Blue team",
+  "lecture": 10,
+  "def": "The defenders."
+ },
+ {
+  "term": "Purple team",
+  "lecture": 10,
+  "def": "Red and blue teams working together in real time to improve defenses."
+ },
+ {
+  "term": "Bug bounty",
+  "lecture": 10,
+  "def": "A program that pays outside researchers for responsibly reporting vulnerabilities."
+ },
+ {
+  "term": "Responsible disclosure",
+  "aka": "coordinated vulnerability disclosure",
+  "lecture": 10,
+  "def": "Reporting a vulnerability privately to the vendor and giving them time to fix it before going public."
+ },
+ {
+  "term": "Exploitation",
+  "lecture": 10,
+  "def": "The phase where a tester or attacker actually uses a vulnerability to gain access."
+ },
+ {
+  "term": "Post-exploitation",
+  "lecture": 10,
+  "def": "What happens after initial access: escalating privileges, moving laterally, reaching the crown jewels."
+ },
+ {
+  "term": "Remediation",
+  "lecture": 10,
+  "def": "Fixing the weaknesses a test or incident revealed."
+ },
+ {
+  "term": "MITRE ATT&CK",
+  "lecture": 10,
+  "def": "A public encyclopedia of real attacker tactics and techniques used to plan tests and defenses."
+ },
+ {
+  "term": "Honeypot",
+  "lecture": 10,
+  "def": "A decoy system that lures attackers so defenders can detect and study them."
+ },
+ {
+  "term": "Sandbox",
+  "lecture": 10,
+  "def": "An isolated environment for safely running suspicious files or code."
+ },
+ {
+  "term": "Open-source intelligence",
+  "aka": "OSINT",
+  "lecture": 10,
+  "def": "Information about a target gathered from public sources."
+ },
+ {
+  "term": "Vulnerability disclosure policy",
+  "lecture": 10,
+  "def": "A public statement telling researchers how to report security problems to you and what you promise in return."
+ },
+ {
+  "term": "Artificial intelligence",
+  "aka": "AI",
+  "lecture": 11,
+  "def": "Computer systems that perform tasks normally requiring human intelligence."
+ },
+ {
+  "term": "Large language model",
+  "aka": "LLM",
+  "lecture": 11,
+  "def": "An AI system trained on vast text that can write, reason and use tools, like Claude or Gemini."
+ },
+ {
+  "term": "Generative AI",
+  "lecture": 11,
+  "def": "AI that creates new content: text, images, audio, video, code."
+ },
+ {
+  "term": "Agentic AI",
+  "aka": "AI agent",
+  "lecture": 11,
+  "def": "AI that plans and takes actions on its own, using tools, over many steps."
+ },
+ {
+  "term": "Prompt injection",
+  "lecture": 11,
+  "def": "Hiding instructions in content an AI reads so it obeys the attacker instead of its user."
+ },
+ {
+  "term": "Indirect prompt injection",
+  "lecture": 11,
+  "def": "Prompt injection delivered through a document, web page or email the AI processes, not typed by the attacker."
+ },
+ {
+  "term": "Jailbreak",
+  "lecture": 11,
+  "def": "Tricking an AI into ignoring its safety rules."
+ },
+ {
+  "term": "Data poisoning",
+  "lecture": 11,
+  "def": "Corrupting the data an AI learns from or retrieves so it behaves badly."
+ },
+ {
+  "term": "Shadow AI",
+  "lecture": 11,
+  "def": "Employees using AI tools the company hasn't approved or doesn't know about."
+ },
+ {
+  "term": "Voice cloning",
+  "lecture": 11,
+  "def": "AI that reproduces a specific person's voice from a short sample."
+ },
+ {
+  "term": "Promptware",
+  "lecture": 11,
+  "def": "Prompt injection payloads sophisticated enough to behave like malware."
+ },
+ {
+  "term": "Model supply chain",
+  "lecture": 11,
+  "def": "The models, datasets, plug-ins and packages an AI system depends on, any of which can be compromised."
+ },
+ {
+  "term": "Hallucination",
+  "lecture": 11,
+  "def": "When an AI confidently produces false information."
+ },
+ {
+  "term": "Model Context Protocol",
+  "aka": "MCP",
+  "lecture": 11,
+  "def": "A common standard for connecting AI agents to tools and data sources."
+ },
+ {
+  "term": "Retrieval-augmented generation",
+  "lecture": 11,
+  "def": "An AI looking up information in your documents or databases to answer questions."
+ },
+ {
+  "term": "Slopsquatting",
+  "lecture": 11,
+  "def": "Registering malicious software packages under names that AI coding tools tend to hallucinate."
+ },
+ {
+  "term": "Excessive agency",
+  "lecture": 11,
+  "def": "Giving an AI system more permissions or autonomy than its task requires."
+ },
+ {
+  "term": "Lethal trifecta",
+  "lecture": 12,
+  "def": "An AI agent that has access to private data, reads untrusted content, and can send data outward; the combination that makes prompt injection dangerous."
+ },
+ {
+  "term": "Guardrails",
+  "lecture": 12,
+  "def": "Controls that constrain what an AI system will accept, say or do."
+ },
+ {
+  "term": "Human in the loop",
+  "lecture": 12,
+  "def": "Requiring a person to approve consequential AI actions."
+ },
+ {
+  "term": "AI red teaming",
+  "lecture": 12,
+  "def": "Attacking AI systems deliberately to find ways they can be misused or manipulated."
+ },
+ {
+  "term": "AI governance",
+  "lecture": 12,
+  "def": "The policies, inventory and oversight a company applies to its use of AI."
+ },
+ {
+  "term": "Acceptable use policy",
+  "lecture": 12,
+  "def": "Written rules on what employees may and may not do with company systems and AI tools."
+ },
+ {
+  "term": "NIST AI Risk Management Framework",
+  "aka": "AI RMF",
+  "lecture": 12,
+  "def": "A voluntary framework for managing AI risks: Govern, Map, Measure, Manage."
+ },
+ {
+  "term": "Content provenance",
+  "aka": "C2PA, content credentials",
+  "lecture": 12,
+  "def": "Tamper-evident records attached to media that show where it came from and how it was edited."
+ },
+ {
+  "term": "Out-of-band verification",
+  "lecture": 12,
+  "def": "Confirming a request through a separate, pre-established channel, such as calling a known number."
+ },
+ {
+  "term": "Alert fatigue",
+  "lecture": 12,
+  "def": "The overwhelm caused by large numbers of security alerts, most of them false alarms."
+ },
+ {
+  "term": "MITRE ATLAS",
+  "lecture": 12,
+  "def": "A knowledge base of real-world attack techniques against AI systems."
+ },
+ {
+  "term": "Quantum computer",
+  "lecture": 13,
+  "def": "A computer that uses quantum physics to solve certain math problems vastly faster than ordinary computers."
+ },
+ {
+  "term": "Qubit",
+  "lecture": 13,
+  "def": "The basic unit of quantum information."
+ },
+ {
+  "term": "Shor's algorithm",
+  "lecture": 13,
+  "def": "A quantum algorithm that would break RSA and elliptic-curve cryptography on a large enough quantum computer."
+ },
+ {
+  "term": "Grover's algorithm",
+  "lecture": 13,
+  "def": "A quantum search speed-up that weakens symmetric encryption somewhat; fixed by using longer keys."
+ },
+ {
+  "term": "Cryptographically relevant quantum computer",
+  "aka": "CRQC",
+  "lecture": 13,
+  "def": "A quantum computer powerful enough to break today's public-key cryptography."
+ },
+ {
+  "term": "Harvest now, decrypt later",
+  "lecture": 13,
+  "def": "Stealing encrypted data today to decrypt it once a quantum computer or new math makes it possible."
+ },
+ {
+  "term": "Post-quantum cryptography",
+  "aka": "PQC",
+  "lecture": 13,
+  "def": "New public-key algorithms designed to resist both ordinary and quantum computers."
+ },
+ {
+  "term": "Lattice-based cryptography",
+  "lecture": 13,
+  "def": "Cryptography built on hard problems involving grids of points in many dimensions; the basis of most new standards."
+ },
+ {
+  "term": "ML-KEM",
+  "lecture": 13,
+  "def": "NIST's standard post-quantum algorithm for establishing shared keys (formerly Kyber)."
+ },
+ {
+  "term": "ML-DSA",
+  "lecture": 13,
+  "def": "NIST's standard post-quantum digital signature algorithm (formerly Dilithium)."
+ },
+ {
+  "term": "SLH-DSA",
+  "lecture": 13,
+  "def": "A hash-based post-quantum signature standard, a conservative backup."
+ },
+ {
+  "term": "Hybrid cryptography",
+  "lecture": 13,
+  "def": "Using a classic and a post-quantum algorithm together so an attacker must break both."
+ },
+ {
+  "term": "Crypto-agility",
+  "lecture": 13,
+  "def": "Designing systems so cryptographic algorithms can be swapped quickly when one is weakened."
+ },
+ {
+  "term": "Cryptographic inventory",
+  "lecture": 13,
+  "def": "A list of every place your business uses cryptography, and which algorithms; step one of migration."
+ },
+ {
+  "term": "CNSA 2.0",
+  "lecture": 13,
+  "def": "The NSA's required set of quantum-resistant algorithms for national security systems.",
+  "aka": "CNSA two point oh"
+ },
+ {
+  "term": "Cryptanalysis",
+  "lecture": 13,
+  "def": "The science of finding weaknesses in cryptographic algorithms."
+ },
+ {
+  "term": "Mosca's inequality",
+  "lecture": 13,
+  "def": "If the years data must stay secret plus the years migration takes exceed the years until the threat arrives, you're already late."
+ },
+ {
+  "term": "Hardware root of trust",
+  "lecture": 13,
+  "def": "The security foundation built into a device's hardware that verifies its firmware and software are genuine."
+ },
+ {
+  "term": "Offense-defense balance",
+  "lecture": 14,
+  "def": "Whether, at a given moment, it is easier and cheaper to attack or to defend."
+ },
+ {
+  "term": "Secure by design",
+  "lecture": 14,
+  "def": "Building products so they are secure out of the box, rather than relying on customers to fix them."
+ },
+ {
+  "term": "Formal verification",
+  "lecture": 14,
+  "def": "Mathematically proving that software does exactly what it should and nothing else."
+ },
+ {
+  "term": "Cyber resilience",
+  "lecture": 14,
+  "def": "The ability to keep operating through an attack and recover quickly afterward."
+ },
+ {
+  "term": "Memory-safe languages",
+  "lecture": 14,
+  "def": "Programming languages that prevent memory bugs by design."
+ },
+ {
+  "term": "Legacy",
+  "lecture": 14,
+  "def": "Older systems and software still in use, often built with weaker practices and harder to update."
+ },
+ {
+  "term": "Managed equilibrium",
+  "lecture": 14,
+  "def": "A stable state in which an arms race continues but attacks are held at a tolerable level by structural, continually maintained defenses."
+ }
+]
