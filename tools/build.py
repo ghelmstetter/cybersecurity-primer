@@ -40,6 +40,40 @@ _dead = set()  # keys whose daily quota is exhausted
 
 class QuotaExhausted(Exception):
     pass
+
+
+def _quota_day():
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
+def _usage_path():
+    return os.path.join(SITE, "qa", "usage.json")
+
+
+def load_usage():
+    """Requests already used today (per key) by earlier runs, so several runs in one day share one budget."""
+    try:
+        u = json.load(open(_usage_path()))
+    except Exception:
+        u = {}
+    day = u.get(_quota_day(), {})
+    for i in range(len(API_KEYS)):
+        _prior[i] = int(day.get(str(i), 0))
+
+
+def save_usage():
+    try:
+        u = json.load(open(_usage_path()))
+    except Exception:
+        u = {}
+    today = _quota_day()
+    u = {today: {str(i): _prior.get(i, 0) + _used.get(i, 0) for i in range(len(API_KEYS))}}
+    os.makedirs(os.path.dirname(_usage_path()), exist_ok=True)
+    json.dump(u, open(_usage_path(), "w"))
+
+
+_prior = {}
 WPM = float(os.environ.get("EXPECTED_WPM", "150"))
 TITLE = "Locks, Keys, and Machines That Think"
 FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
@@ -142,10 +176,10 @@ def tts(text):
         }),
     ]
     errors = []
-    live = [i for i in range(len(API_KEYS)) if i not in _dead and _used.get(i, 0) < MAX_REQUESTS]
+    live = [i for i in range(len(API_KEYS)) if i not in _dead and _prior.get(i, 0) + _used.get(i, 0) < MAX_REQUESTS]
     if not live:
         raise QuotaExhausted("request budget for this run is used up")
-    ki = min(live, key=lambda i: _used.get(i, 0))
+    ki = min(live, key=lambda i: _prior.get(i, 0) + _used.get(i, 0))
     key = API_KEYS[ki]
     for name, url, body in attempts:
         for attempt in range(4):
@@ -344,6 +378,8 @@ def main():
     wanted = set(open(os.path.join(ROOT, "redo.txt")).read().split()) if os.path.exists(os.path.join(ROOT, "redo.txt")) else set()
     forced = set(x.strip() for x in os.environ.get("REDO", "").split(",") if x.strip())
     done = redone()
+    load_usage()
+    log(f"Requests already used today: {sum(_prior.values())} (daily budget {MAX_REQUESTS} per key)")
     made = 0
     for n in range(1, 15):
         if not os.path.exists(os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")):
@@ -368,7 +404,9 @@ def main():
             done[str(n)] = str(int(done.get(str(n), "1")) + 1)
             open(os.path.join(QA_DIR, "redone.txt"), "w").write("\n".join(f"{k} {v}" for k, v in done.items()) + "\n")
         made += 1
+        save_usage()
         build_feed()  # keep the feed current even if a later lecture times out
+    save_usage()
     build_feed()
     remaining = [n for n in range(1, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
     open(os.path.join(ROOT, ".remaining"), "w").write(" ".join(map(str, remaining)))

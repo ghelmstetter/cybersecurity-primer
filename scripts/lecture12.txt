@@ -300,6 +300,6 @@ Content provenance, also called content credentials, or C2PA. Tamper-evident rec
 
 Out-of-band verification. Confirming a request through a separate, trusted channel that the requester didn't provide.
 
-We've now seen AI on both sides of the battle. Next time, we take on the story that was breaking as this course was being written: the National Security Agency's advisory urging an immediate move to post-quantum cryptography. We'll go back to the hard math problems from Lecture Three and ask what happens if they stop being hard, whether because of quantum computers or because of AI-assisted mathematical discovery. We'll explain the new algorithms, the deadlines, and why "harvest now, decrypt later" should concern any business with secrets that need to stay secret for years. And we'll lay out what you should actually do about it.
+We've now seen AI on both sides of the battle. Next time, we take on the National Security Agency's December second, twenty twenty-six advisory urging an immediate move to post-quantum cryptography. We'll go back to the hard math problems from Lecture Three and ask what happens if they stop being hard, whether because of quantum computers or because of AI-assisted mathematical discovery. We'll explain the new algorithms, the deadlines, and why "harvest now, decrypt later" should concern any business with secrets that need to stay secret for years. And we'll lay out what you should actually do about it.
 
 Thank you for listening. I'll see you in Lecture Thirteen.

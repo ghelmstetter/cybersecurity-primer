@@ -294,6 +294,6 @@ Wi-Fi. Wireless networking, which must be encrypted, updated, and separated for 
 
 Internet of Things, or IoT. Everyday devices connected to the internet, from cameras to thermostats to printers.
 
-In the next lecture, we're going to tackle the technology that makes the modern internet trustworthy at all: cryptography. We'll talk about how encryption actually works, using plain language and no math, why your browser's padlock matters and what it does and doesn't guarantee, and how a few very hard math problems came to protect nearly all the world's secrets. Pay attention to that last part, because it sets up the story we'll finish in Lecture Thirteen, about quantum computers, AI-discovered mathematics, and today's warning from the National Security Agency.
+In the next lecture, we're going to tackle the technology that makes the modern internet trustworthy at all: cryptography. We'll talk about how encryption actually works, using plain language and no math, why your browser's padlock matters and what it does and doesn't guarantee, and how a few very hard math problems came to protect nearly all the world's secrets. Pay attention to that last part, because it sets up the story we'll finish in Lecture Thirteen, about quantum computers, AI-discovered mathematics, and the National Security Agency's December twenty twenty-six warning.
 
 Thank you for listening. I'll see you in Lecture Three.

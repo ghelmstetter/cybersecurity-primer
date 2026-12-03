@@ -320,6 +320,6 @@ Endpoint detection and response, or EDR. Software that watches device behavior f
 
 Application allowlisting. Allowing only approved software to run.
 
-Next time, we turn from machines to people. We'll explore why the human mind is the most exploited system in cybersecurity: phishing, spear phishing, whaling, smishing, vishing, and the business email compromise schemes that cost American businesses about three billion dollars in reported losses last year alone. We'll study the phone call that took down a casino empire, and a video conference where every single person on the screen, except the victim, was fake.
+Next time, we turn from machines to people. We'll explore why the human mind is the most exploited system in cybersecurity: phishing, spear phishing, whaling, smishing, vishing, and the business email compromise schemes that cost American businesses about three billion dollars in reported losses in twenty twenty-five alone. We'll study the phone call that took down a casino empire, and a video conference where every single person on the screen, except the victim, was fake.
 
 Thank you for listening. I'll see you in Lecture Seven.
