@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Locks, Keys, and Machines That Think</title>
+    <link>https://ghelmstetter.github.io/cybersecurity-primer/</link>
+    <atom:link href="https://ghelmstetter.github.io/cybersecurity-primer/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized businesses: from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 09 Dec 2026 08:50:59 +0000</lastBuildDate>
+    <itunes:author>Locks, Keys, and Machines That Think</itunes:author>
+    <itunes:image href="https://ghelmstetter.github.io/cybersecurity-primer/cover.png"/>
+    <itunes:type>serial</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <itunes:category text="Technology"/>
+    <item>
+      <title>Lecture 14: Where the Arms Race Settles, If It Ever Does</title>
+      <itunes:episode>14</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Lessons from other arms races; the cases for attackers and defenders; the dangerous transition; four possible futures; a managed equilibrium; signposts; leading through the transition. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2014%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2014%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-14</guid>
+      <pubDate>Wed, 02 Dec 2026 12:14:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture14.mp3" length="23579173" type="audio/mpeg"/>
+      <itunes:duration>49:07</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 13: The Cryptographic Reckoning: Quantum &amp; AI-Discovered Math</title>
+      <itunes:episode>13</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Quantum computing, Shor and Grover, harvest now decrypt later, ML-KEM and ML-DSA, AI cryptanalysis, the December 2 NSA advisory, and what an SMB should do. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2013%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2013%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-13</guid>
+      <pubDate>Wed, 02 Dec 2026 12:13:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture13.mp3" length="23945332" type="audio/mpeg"/>
+      <itunes:duration>49:53</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 12: Fighting Back: AI Countermeasures</title>
+      <itunes:episode>12</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Project Glasswing; AI in the SOC; AI against fraud; AI governance; ten design rules for safe AI agents; the lethal trifecta; AI red teaming; deepfake defenses. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2012%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2012%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-12</guid>
+      <pubDate>Wed, 02 Dec 2026 12:12:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture12.mp3" length="22920216" type="audio/mpeg"/>
+      <itunes:duration>47:44</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 11: AI as Weapon, AI as Target</title>
+      <itunes:episode>11</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The first AI-orchestrated espionage campaign; how attackers use AI; machines that find zero-days; prompt injection, jailbreaks, poisoning and the AI supply chain; shadow AI. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2011%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2011%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-11</guid>
+      <pubDate>Wed, 02 Dec 2026 12:11:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture11.mp3" length="23550545" type="audio/mpeg"/>
+      <itunes:duration>49:03</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 10: Hiring the Burglars: Penetration Testing and Red Teams</title>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Scope and authorization; scans vs. pen tests vs. red teams; how a test unfolds; reading the report; purple teams; bug bounties; buying a test; AI-driven testing. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2010%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2010%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-10</guid>
+      <pubDate>Wed, 02 Dec 2026 12:10:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture10.mp3" length="23274090" type="audio/mpeg"/>
+      <itunes:duration>48:29</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 9: Defense in Depth: Running a Security Program as a Chief Executive</title>
+      <itunes:episode>9</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Governance, the NIST CSF, zero trust, backups that survive, detection and MDR, incident response, tabletop exercises, cyber insurance, compliance, metrics, and a 90-day plan. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2009%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2009%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-09</guid>
+      <pubDate>Wed, 02 Dec 2026 12:09:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture09.mp3" length="24538997" type="audio/mpeg"/>
+      <itunes:duration>51:07</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 8: Nation-States, Supply Chains, and the Cloud</title>
+      <itunes:episode>8</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>XZ Utils, Stuxnet, SolarWinds and Volt Typhoon; advanced persistent threats; supply chain attacks; the shared responsibility model; managing third-party risk. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2008%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2008%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-08</guid>
+      <pubDate>Wed, 02 Dec 2026 12:08:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture08.mp3" length="24479264" type="audio/mpeg"/>
+      <itunes:duration>50:59</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 7: The Human Layer: Social Engineering</title>
+      <itunes:episode>7</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The Arup deepfake video call and the MGM help-desk call; the psychology of manipulation; the phishing family; business email compromise; deepfakes; process over perception. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2007%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2007%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-07</guid>
+      <pubDate>Wed, 02 Dec 2026 12:07:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture07.mp3" length="22878360" type="audio/mpeg"/>
+      <itunes:duration>47:39</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 6: Malware and the Ransomware Economy</title>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Kaseya, WannaCry and NotPetya; a field guide to malware; anatomy of a ransomware attack; the ransomware-as-a-service industry; whether to pay; the first six hours. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2006%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2006%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-06</guid>
+      <pubDate>Wed, 02 Dec 2026 12:06:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture06.mp3" length="22710741" type="audio/mpeg"/>
+      <itunes:duration>47:18</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 5: How Software Breaks</title>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Log4Shell and Equifax; bugs, vulnerabilities and exploits; zero-days and the KEV list; the shrinking patch window; AI-found flaws; end-of-life systems; patch management. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2005%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2005%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-05</guid>
+      <pubDate>Wed, 02 Dec 2026 12:05:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture05.mp3" length="23503495" type="audio/mpeg"/>
+      <itunes:duration>48:57</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 4: Who Are You? Identity, Passwords, and Authentication</title>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Colonial Pipeline and Change Healthcare; password cracking and reuse; why not all MFA is equal; passkeys; session theft; least privilege; machine and AI identities. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2004%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2004%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-04</guid>
+      <pubDate>Wed, 02 Dec 2026 12:04:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture04.mp3" length="22836904" type="audio/mpeg"/>
+      <itunes:duration>47:34</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 3: Secrets and Math: The Foundations of Cryptography</title>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Enigma, symmetric and public-key encryption, the hard math problems underneath, hashing, signatures, certificates, TLS, Heartbleed, and six myths about encryption. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2003%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2003%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-03</guid>
+      <pubDate>Wed, 02 Dec 2026 12:03:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture03.mp3" length="22320038" type="audio/mpeg"/>
+      <itunes:duration>46:29</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 2: How the Internet Works, and Where It Leaks</title>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>Packets, ports, DNS, email and routing, and where the internet trusts instead of verifies. The Mirai botnet, the Target breach, firewalls, VPNs and segmentation. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2002%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2002%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-02</guid>
+      <pubDate>Wed, 02 Dec 2026 12:02:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture02.mp3" length="21488669" type="audio/mpeg"/>
+      <itunes:duration>44:45</itunes:duration>
+    </item>
+    <item>
+      <title>Lecture 1: Thinking Like an Attacker</title>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The Morris Worm; the CIA triad; threats, vulnerabilities and risk; who attacks and why small businesses get hit; forty years of cyber threats; threat modeling for CEOs. Companion guide (PDF): https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2001%20Companion%20Guide.pdf</description>
+      <link>https://ghelmstetter.github.io/cybersecurity-primer/guides/Lecture%2001%20Companion%20Guide.pdf</link>
+      <guid isPermaLink="false">cybersecurity-primer-lecture-01</guid>
+      <pubDate>Wed, 02 Dec 2026 12:01:00 +0000</pubDate>
+      <enclosure url="https://ghelmstetter.github.io/cybersecurity-primer/episodes/lecture01.mp3" length="22927500" type="audio/mpeg"/>
+      <itunes:duration>47:45</itunes:duration>
+    </item>
+  </channel>
+</rss>
