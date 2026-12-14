@@ -1,0 +1,64 @@
+{
+ "groups": [
+  {
+   "id": "g01",
+   "part": 1,
+   "scenes": [
+    "i01",
+    "i02",
+    "i03",
+    "i04",
+    "c01",
+    "c02",
+    "c03",
+    "c04"
+   ],
+   "texts": [
+    "This is a short course for anyone who needs to walk into a conversation about healthcare data and hold their own. In about twenty minutes, you'll meet five names that show up in almost every health tech job description: H.L. seven version two, fire, C.C.D.A., I.C.D. ten, and C.P.T..",
+    "Healthcare runs on two kinds of data standards, and people constantly mix them up. The first kind is about moving information: how a lab result gets from the lab into the health record, or how a patient's history follows them to a new doctor. H.L. seven version two, C.C.D.A. and fire are in this family. They're the envelope, and the layout of the letter.",
+    "The second kind is about meaning. If one doctor writes heart attack, another writes M.I., and a third writes acute myocardial infarction, a computer needs to know those are the same thing. Code sets give every diagnosis and procedure a standard code. I.C.D. ten and C.P.T. are in this family.",
+    "So remember this. H.L. seven, C.C.D.A. and fire are how healthcare data travels. I.C.D. ten and C.P.T. are the vocabulary it's written in. A perfectly delivered message full of codes nobody agrees on is useless, and so is a perfect code that never arrives. Let's start with the oldest messaging standard.",
+    "Next, C.C.D.A.: the Consolidated Clinical Document Architecture. Where version two is a stream of small event messages, C.C.D.A. is a whole document: a structured summary of a patient, the kind of thing you'd hand to the next doctor.",
+    "The most common type is the Continuity of Care Document: a snapshot of problems, medications, allergies, lab results, immunizations, and recent procedures. Others include discharge summaries, referral notes, and progress notes.",
+    "C.C.D.A. documents are X.M.L., so they're readable by people and by machines. They're organized into standard sections, each built from reusable templates and tagged with standard codes. Here's a slice of an allergy section.",
+    "Why does it matter? Federal policy. Starting around twenty eleven, the government paid doctors and hospitals to adopt electronic health records, under a program then called Meaningful Use. To qualify, systems had to produce and exchange these documents at referrals and discharges. So C.C.D.A. became the backbone of record exchange between organizations, and it still is."
+   ]
+  },
+  {
+   "id": "g02",
+   "part": 1,
+   "scenes": [
+    "c05",
+    "c06",
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06"
+   ],
+   "texts": [
+    "The common complaint: C.C.D.A.s are long, repetitive, and filled in inconsistently. A doctor receives a forty-page document and can't find the one allergy that matters. Products that ingest them spend real effort pulling out the useful parts and removing duplicates.",
+    "The takeaway: C.C.D.A. carries a patient's summary between organizations, as a whole document, usually at a moment of handoff.",
+    "Now fire, spelled F.H.I.R.: Fast Healthcare Interoperability Resources. It's the one you'll hear about most, because it's where the industry is heading. H.L. seven created it in the early twenty-tens with a simple goal: make healthcare data work the way the rest of the modern web works.",
+    "fire breaks healthcare into small building blocks called resources. Patient. Observation, for lab values and vital signs. Condition, for diagnoses. Medication Request. Encounter, for a visit. Appointment. And about a hundred and fifty more.",
+    "You get at them through a modern web A.P.I.. To fetch a patient's glucose results, an app sends one request, and the server answers with Jay-son. Here's the same glucose value from our H.L. seven message, as a fire Observation. A developer who has never worked in healthcare can follow this in an afternoon. That's the revolution.",
+    "Base fire is deliberately flexible, which risks the same every-site-is-different problem version two had. So communities publish implementation guides that pin it down. In the U.S., the key one is U.S. Core. When someone says they support fire, the sharp follow-up is: which version, and which implementation guide?",
+    "Then there's Smart on fire: the standard way for an outside app to connect to a health record system, ask permission, and read data, much like signing in with Google. It's how third-party apps launch inside Epic or Oracle Health, and how patients connect apps to their own records. Bulk fire exports data on whole patient populations, which matters for analytics and A.I..",
+    "Policy made this mandatory. The twenty-first Century Cures Act of twenty sixteen, and the rules that followed, required certified health record systems to offer standard fire A.P.I.s, and banned information blocking. Federal rules are also pushing insurers toward fire, for things like prior authorization."
+   ]
+  },
+  {
+   "id": "g03",
+   "part": 1,
+   "scenes": [
+    "f07",
+    "f08"
+   ],
+   "texts": [
+    "Here's the honest picture, worth saying out loud in an interview. fire hasn't replaced the older standards. Inside the hospital, version two still carries most real-time traffic. Between organizations, C.C.D.A. documents still flow in huge volumes. And what a hospital exposes through fire can be limited or read-only. Real products use all three: fire where it's available, version two or C.C.D.A. where it's not.",
+    "The takeaway: fire is the modern, web-style way into healthcare data, one resource at a time. Mandated, growing, and the future, but it lives alongside the older standards rather than replacing them."
+   ]
+  }
+ ]
+}
