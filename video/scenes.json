@@ -1,0 +1,27 @@
+{
+ "title": "Healthcare Data, Visualized: HL7 version 2 (test segment)",
+ "scenes": [
+  {"id": "s01", "text": "HL7 version two. If you've heard anyone say \"HL7\" with no other qualifier, this is almost certainly what they meant. It's the oldest of the healthcare messaging standards, first published around 1989, and it's still everywhere.",
+   "tts": "H.L. seven, version two. If you've heard anyone say H.L. seven with no other qualifier, this is almost certainly what they meant. It's the oldest of the healthcare messaging standards, first published around nineteen eighty-nine, and it's still everywhere."},
+  {"id": "s02", "text": "Picture a hospital as a set of separate systems: registration, the lab, pharmacy, radiology, billing, and the main health record. They all need to stay in sync. Version two is the stream of small messages that keeps them in step, thousands of times an hour.",
+   "tts": "Picture a hospital as a set of separate systems: registration, the lab, pharmacy, radiology, billing, and the main health record. They all need to stay in sync. Version two is the stream of small messages that keeps them in step, thousands of times an hour."},
+  {"id": "s03", "text": "Here's what one looks like. It's plain text, one line per segment. If it looks like a cat walked across the keyboard, you're reading it correctly.",
+   "tts": "Here's what one looks like. It's plain text, one line per segment. If it looks like a cat walked across the keyboard, you're reading it correctly."},
+  {"id": "s04", "text": "Every segment starts with a three-letter code. MSH is the message header: who sent this, who it's for, and what kind of message it is. This one is a lab result.",
+   "tts": "Every segment starts with a three-letter code. M.S.H. is the message header: who sent this, who it's for, and what kind of message it is. This one is a lab result."},
+  {"id": "s05", "text": "PID identifies the patient: medical record number, name, and date of birth.",
+   "tts": "P.I.D. identifies the patient: medical record number, name, and date of birth."},
+  {"id": "s06", "text": "And the OBX segments carry the actual results, one line per value. Here, a glucose and a potassium, each with its units and normal range.",
+   "tts": "And the O.B.X. segments carry the actual results, one line per value. Here, a glucose and a potassium, each with its units and normal range."},
+  {"id": "s07", "text": "Inside each segment, the vertical bars separate fields, and the carets split a field into parts, like last name and first name. That's the whole trick.",
+   "tts": "Inside each segment, the vertical bars separate fields, and the carets split a field into parts, like last name and first name. That's the whole trick."},
+  {"id": "s08", "text": "Messages are tied to real events. A patient is admitted, transferred, or discharged: those are ADT messages. A test is ordered: an order message goes out. The result is ready: a result message comes back.",
+   "tts": "Messages are tied to real events. A patient is admitted, transferred, or discharged: those are A.D.T. messages. A test is ordered: an order message goes out. The result is ready: a result message comes back."},
+  {"id": "s09", "text": "Now the part people who've worked with it will nod at. Version two is loose. Lots of fields are optional, and hospitals add their own custom segments, called Z segments. So the same event looks a little different at every site. The industry joke: once you've seen one HL7 interface, you've seen one HL7 interface.",
+   "tts": "Now the part people who've worked with it will nod at. Version two is loose. Lots of fields are optional, and hospitals add their own custom segments, called Zee segments. So the same event looks a little different at every site. The industry joke: once you've seen one H.L. seven interface, you've seen one H.L. seven interface."},
+  {"id": "s10", "text": "That's why hospitals run interface engines: middleware that receives these messages, translates each flavor, and routes them where they need to go. Connecting a new product usually means mapping and testing that one hospital's version.",
+   "tts": "That's why hospitals run interface engines: middleware that receives these messages, translates each flavor, and routes them where they need to go. Connecting a new product usually means mapping and testing that one hospital's version."},
+  {"id": "s11", "text": "The takeaway: version two is the real-time plumbing inside the hospital. Reliable, universal, and every connection is a small custom project.",
+   "tts": "The takeaway: version two is the real-time plumbing inside the hospital. Reliable, universal, and every connection is a small custom project."}
+ ]
+}
