@@ -59,6 +59,64 @@
     "Here's the honest picture, worth saying out loud in an interview. fire hasn't replaced the older standards. Inside the hospital, version two still carries most real-time traffic. Between organizations, C.C.D.A. documents still flow in huge volumes. And what a hospital exposes through fire can be limited or read-only. Real products use all three: fire where it's available, version two or C.C.D.A. where it's not.",
     "The takeaway: fire is the modern, web-style way into healthcare data, one resource at a time. Mandated, growing, and the future, but it lives alongside the older standards rather than replacing them."
    ]
+  },
+  {
+   "id": "g04",
+   "part": 2,
+   "scenes": [
+    "k01",
+    "k02",
+    "k03",
+    "k04",
+    "k05",
+    "k06",
+    "k07"
+   ],
+   "texts": [
+    "Now the vocabulary. Two code sets matter most, and they answer two different questions. I.C.D. ten answers: why was the patient seen? C.P.T. answers: what was done for them?",
+    "I.C.D. ten is the International Classification of Diseases, tenth revision, maintained by the World Health Organization. The U.S. uses its own expanded version for diagnoses, called I.C.D. ten C.M., and switched to it in October twenty fifteen, a famously painful transition. There are roughly seventy thousand codes.",
+    "Codes are three to seven characters, and the first is a letter pointing to a chapter. Take S fifty-two point five two one A. S means an injury. S fifty-two narrows it to a fracture of the forearm. The next characters pin down the exact break, a torus fracture of the lower radius, and the right arm. And the final A says this is the initial visit for this injury.",
+    "The detail is legendary. There are codes for being struck by a duck, and for injuries involving an orca. People love quoting them. The serious point: this precision exists because these codes carry money and public health statistics.",
+    "There's a separate part, I.C.D. ten P.C.S., used only for procedures on hospital inpatients. Everywhere else, procedures are coded with C.P.T..",
+    "Why do diagnosis codes matter so much? First, every insurance claim needs them to justify the care. Second, they drive payment: hospital stays are grouped into payment categories called D.R.G.s, and Medicare Advantage plans are paid more for sicker members, measured through diagnosis codes. That makes accurate coding worth a lot of money, and a target for audits. Third, they're the backbone of public health data. And one note: the World Health Organization has released I.C.D. eleven, but the U.S. switch is still years away.",
+    "C.P.T., Current Procedural Terminology, describes what a clinician did: an office visit, an X-ray, a blood draw, a knee surgery. The main codes are five digits, there are over ten thousand, and they're updated every year. C.P.T. is owned by the American Medical Association, which licenses it, so using C.P.T. in a product requires a license."
+   ]
+  },
+  {
+   "id": "g05",
+   "part": 2,
+   "scenes": [
+    "k08",
+    "k09",
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "w01"
+   ],
+   "texts": [
+    "A few terms you'll hear constantly. Office visits use E. and M. codes, for evaluation and management, in levels set by complexity or time. Modifiers are two-character add-ons that change a code's meaning, like fifty for both sides of the body. And every code has a value in relative value units, which Medicare uses to set what it pays. You'll also hear H.C.P.C.S., pronounced hick-picks: Medicare's umbrella system. Level one is just C.P.T.; level two covers ambulance rides, medical equipment, and many drugs.",
+    "Here's how the two meet. Every claim pairs them: C.P.T. says what was done, I.C.D. ten says why. The insurer checks that the pair makes sense. A knee X-ray with a diagnosis of knee pain gets paid. The same X-ray with a sore throat gets denied.",
+    "Let's put it all together by following one patient. Maria walks into an urgent care clinic with chest pain. At registration, an A.D.T. message tells the health record and billing that she's here.",
+    "The doctor orders blood work and an E.K.G.. An order message goes to the lab, and the results come back as H.L. seven result messages, straight into her chart.",
+    "After the exam, a coder, or increasingly an A.I. coding tool, turns the doctor's note into codes: I.C.D. ten for the chest pain, C.P.T. for the visit and the E.K.G.. They go out on the claim to her insurer.",
+    "The doctor refers Maria to a cardiologist at another health system, and a C.C.D.A. summary of her visit travels with the referral.",
+    "That evening, Maria connects a health app on her phone to the clinic using Smart on fire, and the app pulls her lab results as fire Observations. One patient, one afternoon, all five standards.",
+    "Two last things. I.C.D. ten and C.P.T. are the billing vocabulary, but clinical data uses others too. Snow-med C.T., for problems and findings inside the record. Loink, for naming lab tests: you saw it in both our lab examples. And R.X. Norm, for drugs. A lot of interoperability work is mapping between these."
+   ]
+  },
+  {
+   "id": "g06",
+   "part": 2,
+   "scenes": [
+    "w02",
+    "w03"
+   ],
+   "texts": [
+    "Where are the real problems? Data quality: the same thing coded differently, fields left blank, local customizations. Access: contracts, security reviews, and each hospital's I.T. team, often harder than the format itself. Uneven fire coverage, so real products mix all three standards. And A.I. raises the stakes, because it now reads notes, suggests codes, and drafts summaries, so accuracy and auditing are front and center.",
+    "That's the map. H.L. seven version two keeps systems inside the hospital in sync. C.C.D.A. carries a patient's summary between organizations. fire is the modern web A.P.I. that's becoming the standard way in. I.C.D. ten says why. C.P.T. says what. If you can explain that, and say where the friction is, you're familiar."
+   ]
   }
  ]
 }
