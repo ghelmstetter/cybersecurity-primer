@@ -20,7 +20,10 @@ for g in groups:
     if not os.path.exists(wj):
         from faster_whisper import WhisperModel
         m = WhisperModel("base.en", device="cpu", compute_type="int8")
-        segs, _ = m.transcribe(wav, word_timestamps=True, language="en")
+        import subprocess, numpy as np
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", wav, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        segs, _ = m.transcribe(np.frombuffer(raw, np.float32), word_timestamps=True, language="en")
         words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
         json.dump(words, open(wj, "w"))
 build.log("requests made this run:", made)
