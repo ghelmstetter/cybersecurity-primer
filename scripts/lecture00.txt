@@ -1,0 +1,41 @@
+Lecture Zero. Welcome to the Course.
+
+Welcome to Locks, Keys, and Machines That Think. This is a short introduction, just a few minutes long, to tell you what this course is, who it's for, and how to get the most out of it. Then you'll be ready for Lecture One.
+
+This course is for people who run businesses. In particular, it's for the chief executive of a small or medium-sized company: a firm of ten people, or fifty, or a few hundred. You're comfortable with technology and you use it all day, but you're not an engineer, and you probably don't have a security team. Maybe you have an IT provider, or one capable person on staff who handles the computers along with five other jobs. When the subject of cybersecurity comes up, you know it matters, and you suspect you're not doing enough, but you're not sure what enough looks like, or how to tell whether the people advising you are right.
+
+That's exactly the gap this course is meant to close. It has two goals. The first is understanding: how attacks really work, why they succeed, and what actually stops them. The second is fluency. Cybersecurity is a field full of jargon and acronyms, and a lot of what makes it intimidating is that the experts talk in code. By the end of this course, you'll speak that code well enough to ask sharp questions of your IT provider, your insurance broker, your lawyers and your board, and to understand the answers.
+
+* * *
+
+Here is the road ahead. The course has fourteen lectures, each about forty-five minutes to an hour long, and they build on each other, so they're best taken in order.
+
+We start with foundations. Lecture One teaches you to think like an attacker. Lecture Two explains how the internet works and where it leaks. Lecture Three covers cryptography, the mathematics of keeping secrets. Lecture Four is about identity: passwords, authentication, and proving who you are. And Lecture Five explains how software breaks.
+
+Then we meet the threats. Lecture Six covers malware and the ransomware economy. Lecture Seven turns to the human layer: phishing, scams and social engineering. Lecture Eight takes on nation-states, supply chains and the cloud.
+
+Then we turn to defense. Lecture Nine is about running a security program as a chief executive. Lecture Ten explains penetration testing: hiring ethical hackers to break in before the criminals do.
+
+The last four lectures are about the era we've just entered. Lecture Eleven covers artificial intelligence as a weapon and as a target. Lecture Twelve covers how AI is being used to fight back. Lecture Thirteen is about the reckoning coming for cryptography, from quantum computers and from mathematics discovered by AI. And Lecture Fourteen asks where the arms race between attackers and defenders settles, if it ever does.
+
+* * *
+
+A few notes on how each lecture works. Every lecture opens with a story, usually a real incident, because stories are how these ideas stick. Near the end of each lecture there's a section called In the Boardroom, with the specific questions to ask and actions to take at your own company. Then a short review of the key ideas, and finally a section called Words to Know, where I run through the vocabulary from that lecture one more time.
+
+Each lecture also has a companion guide, a short printable PDF with the key ideas, the stories, the boardroom questions and every new term with its definition. You'll find the link in each episode's description. There's also a full course glossary and a course guide. You don't need them to follow along, but they're useful for review, and for handing to a colleague.
+
+One more note. This course is educational. It isn't legal, insurance or financial advice, and when a decision depends on your particular situation, I'll tell you who to ask.
+
+* * *
+
+The course is complete in itself, but cybersecurity doesn't stand still, and neither does this podcast. After the fourteen lectures, it continues with three kinds of episodes.
+
+Every Monday there's a weekly security briefing: the handful of stories from the past week that matter to a business your size, what they mean, and what, if anything, you should do about them.
+
+When something big happens, the kind of thing you shouldn't wait until Monday to hear about, there's an alert episode: short, urgent, and focused on what to do right away. Those should be rare.
+
+And every Wednesday there's a Deep Dive: a new full-length lecture, in the same style as the course, on a topic that has become too important to leave out. Things like what to do in the first seventy-two hours of a cyberattack, what your cyber insurance really covers, and how to stop wire fraud. These are written the week they air, so they reflect the world as it is, not as it was.
+
+So you can take the course at your own pace, and then stay current with the briefings and the Deep Dives as long as you like.
+
+That's the map. Let's begin. I'll see you in Lecture One.

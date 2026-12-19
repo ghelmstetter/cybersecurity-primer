@@ -321,15 +321,18 @@ def build_feed():
     for mp3 in sorted(glob.glob(os.path.join(EP_DIR, "lecture*.mp3")), reverse=True):
         n = int(re.search(r"(\d+)", os.path.basename(mp3)).group(1))
         title, desc = meta(n)
-        guide = f"{BASE_URL}/guides/Lecture {n:02d} Companion Guide.pdf".replace(" ", "%20")
-        desc_full = f"{desc} Companion guide (PDF): {guide}"
+        if n == 0:  # Lecture 0 is the course trailer; it points to the course guide
+            guide = f"{BASE_URL}/guides/Course Guide.pdf".replace(" ", "%20")
+            desc_full = f"{desc} Course guide (PDF): {guide}"
+        else:
+            guide = f"{BASE_URL}/guides/Lecture {n:02d} Companion Guide.pdf".replace(" ", "%20")
+            desc_full = f"{desc} Companion guide (PDF): {guide}"
         secs = int(wav_seconds(mp3))
         pub = base_date + dt.timedelta(minutes=n)  # strictly increasing so apps keep course order
         items.append(f"""    <item>
       <title>{html.escape(title)}</title>
-      <itunes:season>1</itunes:season>
-      <itunes:episode>{n}</itunes:episode>
-      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>{f"{chr(10)}      <itunes:episode>{n}</itunes:episode>" if n else ""}
+      <itunes:episodeType>{"trailer" if n == 0 else "full"}</itunes:episodeType>
       <description>{html.escape(desc_full)}</description>
       <link>{guide}</link>
       <guid isPermaLink="false">cybersecurity-primer-lecture-{n:02d}{redo_suffix(n)}</guid>
@@ -472,7 +475,7 @@ def main():
     load_usage()
     log(f"Requests already used today: {sum(_prior.values())} (daily budget {MAX_REQUESTS} per key)")
     made = 0
-    for n in range(1, 15):
+    for n in range(0, 15):
         if not os.path.exists(os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")):
             continue
         mp3 = os.path.join(EP_DIR, f"lecture{n:02d}.mp3")
@@ -500,7 +503,7 @@ def main():
     build_news()
     save_usage()
     build_feed()
-    remaining = [n for n in range(1, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
+    remaining = [n for n in range(0, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
     open(os.path.join(ROOT, ".remaining"), "w").write(" ".join(map(str, remaining)))
     log(f"Done: {made} new lecture(s); requests used: {sum(_used.values())}; remaining: {remaining or 'none'}; feed at {BASE_URL}/feed.xml")
 
