@@ -30,7 +30,8 @@ Audience: chief executives of small and medium-sized businesses (roughly 10 to 5
    - **Word of the week:** one or two terms from the stories, defined plainly (the course aims at fluency in the jargon).
    - **One thing to do this week:** the single most useful action.
    - Close: "That's the briefing for this week." Nothing that assumes where or when they listen.
-4. Write `scripts/news/YYYY-MM-DD.json`: `{"title": "Week of <Mon D>: <2-3 headline topics>", "description": "<2-3 plain sentences summarizing the stories and the action of the week>"}`. No source names here either.
+4. **Deep Dive candidates:** if a theme has come up repeatedly in the briefings and the course doesn't cover it in depth, add it (one line, with why) under "Flagged by briefings" in `data/deepdive_topics.md`. Only themes substantive enough for a 45-minute lecture.
+5. Write `scripts/news/YYYY-MM-DD.json`: `{"title": "Week of <Mon D>: <2-3 headline topics>", "description": "<2-3 plain sentences summarizing the stories and the action of the week>"}`. No source names here either.
 
 ## Alert check (other days)
 

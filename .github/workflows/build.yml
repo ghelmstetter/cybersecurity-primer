@@ -44,9 +44,11 @@ jobs:
         run: |
           n=$(ls site/episodes/lecture*.mp3 2>/dev/null | wc -l)
           pending=0
-          for f in scripts/news/*.txt; do
-            [ -e "$f" ] || continue
-            b=$(basename "$f" .txt); [ -f "site/episodes/news/$b.mp3" ] || pending=1
+          for d in news deepdives; do
+            for f in scripts/$d/*.txt; do
+              [ -e "$f" ] || continue
+              b=$(basename "$f" .txt); [ -f "site/episodes/$d/$b.mp3" ] || pending=1
+            done
           done
           if [ "$n" -ge 14 ] && [ "$pending" = 0 ] && [ -z "${{ github.event.inputs.redo }}" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "done=true" >> "$GITHUB_OUTPUT"
@@ -64,7 +66,8 @@ jobs:
         if: steps.check.outputs.done != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q faster-whisper
+          pip install -q faster-whisper reportlab
+          sudo apt-get install -y -qq fonts-dejavu-core fonts-dejavu-extra || true
 
       - name: Cache speech-check model
         if: steps.check.outputs.done != 'true'
@@ -73,6 +76,10 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-base-en
 
+      - name: Build Deep Dive companion PDFs
+        if: steps.check.outputs.done != 'true'
+        run: python3 tools/deepdive_pdf.py .guides-built --force || echo "PDF build failed; episodes will publish without guides"
+
       - name: Generate audio and feed (within today's request budget)
         if: steps.check.outputs.done != 'true'
         env:
@@ -80,7 +87,7 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           REDO: ${{ github.event.inputs.redo }}
-          MAX_REQUESTS: "80"
+          MAX_REQUESTS: "72"   # leaves room for the AI News Digest on the same key
         run: python3 tools/build.py
 
       - name: Save finished audio chunks for the next run

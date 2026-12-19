@@ -2,3 +2,4 @@ site/
 .parts*/
 .remaining
 __pycache__/
+.guides-built/

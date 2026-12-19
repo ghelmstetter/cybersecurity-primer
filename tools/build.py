@@ -79,9 +79,8 @@ TITLE = "Locks, Keys, and Machines That Think"
 FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
              "businesses: from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography. "
              "Season 1 is the course. Season 2 is a weekly security briefing every Monday, plus alert episodes "
-             "when something big happens.")
-NEWS_SRC = os.path.join(ROOT, "scripts", "news")     # YYYY-MM-DD.txt (weekly) or YYYY-MM-DD-alert[-N].txt, + .json
-NEWS_DIR = os.path.join(EP_DIR, "news")
+             "when something big happens. Season 3 is Deep Dives: new long-form lectures on Wednesdays.")
+
 RATE = 24000
 
 
@@ -366,57 +365,85 @@ def build_feed():
     open(os.path.join(SITE, ".nojekyll"), "w").close()
 
 
-def news_meta(slug):
-    m = json.load(open(os.path.join(NEWS_SRC, f"{slug}.json")))
+# Series beyond the course: (source dir, episode subdir, season, guid prefix)
+SERIES = {
+    "news": (os.path.join(ROOT, "scripts", "news"), "news", 2, "news"),
+    "deepdives": (os.path.join(ROOT, "scripts", "deepdives"), "deepdives", 3, "deepdive"),
+}
+
+
+def series_meta(name, slug):
+    src_dir = SERIES[name][0]
+    m = json.load(open(os.path.join(src_dir, f"{slug}.json")))
     pub = m.get("pubdate")
     if pub:
         pub = dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))
-    else:  # weekly: Monday 6 am Mountain (13:00 UTC); alerts sort just after their day's weekly slot
+    elif name == "news":  # weekly: Monday 6 am Mountain (13:00 UTC); alerts sort just after their day's slot
         d = dt.datetime.strptime(slug[:10], "%Y-%m-%d").replace(hour=13, tzinfo=dt.timezone.utc)
         pub = d + dt.timedelta(hours=6 if "alert" in slug else 0)
-    return m["title"], m["description"], pub
+    elif m.get("date"):
+        pub = dt.datetime.strptime(m["date"], "%Y-%m-%d").replace(hour=13, tzinfo=dt.timezone.utc)
+    else:
+        pub = dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(src_dir, f"{slug}.txt")), dt.timezone.utc)
+    return m, pub
+
+
+def deepdive_guide_name(slug):
+    n = int(re.search(r"(\d+)", slug).group(1))
+    return f"Deep Dive {n:02d} Companion Guide.pdf"
 
 
 def news_items():
     items = []
-    for mp3 in sorted(glob.glob(os.path.join(NEWS_DIR, "*.mp3")), reverse=True):
-        slug = os.path.basename(mp3)[:-4]
-        if not os.path.exists(os.path.join(NEWS_SRC, f"{slug}.json")):
-            continue
-        title, desc, pub = news_meta(slug)
-        secs = int(wav_seconds(mp3))
-        kind = "bonus" if "alert" in slug else "full"
-        items.append((pub, f"""    <item>
-      <title>{html.escape(title)}</title>
-      <itunes:season>2</itunes:season>
+    for name, (src_dir, sub, season, prefix) in SERIES.items():
+        for mp3 in glob.glob(os.path.join(EP_DIR, sub, "*.mp3")):
+            slug = os.path.basename(mp3)[:-4]
+            if not os.path.exists(os.path.join(src_dir, f"{slug}.json")):
+                continue
+            m, pub = series_meta(name, slug)
+            desc, extra = m["description"], ""
+            if name == "deepdives":
+                n = int(re.search(r"(\d+)", slug).group(1))
+                guide = f"{BASE_URL}/guides/{deepdive_guide_name(slug)}".replace(" ", "%20")
+                if os.path.exists(os.path.join(SITE, "guides", deepdive_guide_name(slug))):
+                    desc = f"{desc} Companion guide (PDF): {guide}"
+                    extra += f"\n      <link>{guide}</link>"
+                extra += f"\n      <itunes:episode>{n}</itunes:episode>"
+            secs = int(wav_seconds(mp3))
+            kind = "bonus" if "alert" in slug else "full"
+            items.append((pub, f"""    <item>
+      <title>{html.escape(m["title"])}</title>
+      <itunes:season>{season}</itunes:season>{extra}
       <itunes:episodeType>{kind}</itunes:episodeType>
       <description>{html.escape(desc)}</description>
-      <guid isPermaLink="false">cybersecurity-primer-news-{slug}</guid>
+      <guid isPermaLink="false">cybersecurity-primer-{prefix}-{slug}</guid>
       <pubDate>{email.utils.format_datetime(pub)}</pubDate>
-      <enclosure url="{BASE_URL}/episodes/news/{slug}.mp3" length="{os.path.getsize(mp3)}" type="audio/mpeg"/>
+      <enclosure url="{BASE_URL}/episodes/{sub}/{slug}.mp3" length="{os.path.getsize(mp3)}" type="audio/mpeg"/>
       <itunes:duration>{secs // 60}:{secs % 60:02d}</itunes:duration>
     </item>"""))
     return [x for _, x in sorted(items, key=lambda t: t[0], reverse=True)]
 
 
 def build_news():
-    """Voice any news script that has no MP3 yet (oldest first). Returns False if the quota ran out."""
-    for src in sorted(glob.glob(os.path.join(NEWS_SRC, "*.txt"))):
-        slug = os.path.basename(src)[:-4]
-        if os.path.exists(os.path.join(NEWS_DIR, f"{slug}.mp3")) or not os.path.exists(src[:-4] + ".json"):
-            continue
-        if not API_KEYS and not FAKE:
-            sys.exit("GEMINI_API_KEY secret is not set")
-        log(f"Generating news episode {slug}")
-        report = []
-        try:
-            make_episode(None, report, src=src, slug=slug, out_dir=NEWS_DIR)
-        except QuotaExhausted as e:
-            log(f"Stopping for today ({e}); finished chunks are cached for the next run.")
-            return False
-        open(os.path.join(QA_DIR, f"news-{slug}.txt"), "w").write("\n".join(report) + "\n")
-        save_usage()
-        build_feed()
+    """Voice any news or deep-dive script that has no MP3 yet (oldest first). Returns False if the quota ran out."""
+    for name, (src_dir, sub, season, prefix) in SERIES.items():
+        out_dir = os.path.join(EP_DIR, sub)
+        for src in sorted(glob.glob(os.path.join(src_dir, "*.txt"))):
+            slug = os.path.basename(src)[:-4]
+            if os.path.exists(os.path.join(out_dir, f"{slug}.mp3")) or not os.path.exists(src[:-4] + ".json"):
+                continue
+            if not API_KEYS and not FAKE:
+                sys.exit("GEMINI_API_KEY secret is not set")
+            log(f"Generating {name} episode {slug}")
+            report = []
+            try:
+                make_episode(None, report, src=src, slug=slug, out_dir=out_dir)
+            except QuotaExhausted as e:
+                log(f"Stopping for today ({e}); finished chunks are cached for the next run.")
+                return False
+            open(os.path.join(QA_DIR, f"{prefix}-{slug}.txt"), "w").write("\n".join(report) + "\n")
+            save_usage()
+            build_feed()
     return True
 
 
@@ -433,7 +460,7 @@ def redo_suffix(n):
 def main():
     os.makedirs(EP_DIR, exist_ok=True); os.makedirs(QA_DIR, exist_ok=True)
     os.makedirs(os.path.join(SITE, "guides"), exist_ok=True)
-    for f in glob.glob(os.path.join(ROOT, "guides", "*.pdf")):
+    for f in glob.glob(os.path.join(ROOT, "guides", "*.pdf")) + glob.glob(os.path.join(ROOT, ".guides-built", "*.pdf")):
         shutil.copy(f, os.path.join(SITE, "guides"))
     cover = os.path.join(ROOT, "tools", "cover.png")
     if os.path.exists(cover):

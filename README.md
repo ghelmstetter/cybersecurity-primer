@@ -27,3 +27,7 @@ Add its number to `redo.txt` and push, or run the workflow manually with `redo` 
 ## Season 2: weekly briefings and alerts
 
 News episodes live in `scripts/news/` and are voiced by the same build into `episodes/news/` on the same feed. Scheduled tasks follow `NEWS.md`: a weekly briefing every Monday (ready by 6 am Mountain) and a daily alert check that publishes only when something big happens.
+
+## Season 3: Deep Dives
+
+New long-form lectures on topics beyond the course, one a week on Wednesdays, produced the week they air. Scripts in `scripts/deepdives/` (ddNN.txt, .json, .guide.json for the companion PDF built by `tools/deepdive_pdf.py`). Procedure in `DEEPDIVE.md`; topic backlog in `data/deepdive_topics.md`.
