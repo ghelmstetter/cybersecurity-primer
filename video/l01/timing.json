@@ -1,0 +1,500 @@
+{
+ "b01": {
+  "Locks,": 4.92,
+  "Keys,": 5.62,
+  "and Machines That Think": 6.32
+ },
+ "b02": {
+  "chief executive of a small": 10.75,
+  "comfortable with technology": 28.13,
+  "not an engineer": 31.77,
+  "nagging feeling": 42.01
+ },
+ "b03": {
+  "how attacks actually work": 9.3,
+  "know the vocabulary": 16.74,
+  "what questions to ask": 26.88
+ },
+ "b04": {
+  "drowning in jargon": 4.5,
+  "introduce new terms": 16.64,
+  "at least twice": 25.02,
+  "companion guide": 27.56
+ },
+ "b05": {
+  "how the internet works": 4.79,
+  "malware, ransomware, scams, and spies": 12.43,
+  "run a security program": 17.59,
+  "artificial intelligence as both a weapon": 27.03
+ },
+ "b06": {},
+ "b07": {},
+ "b08": {
+  "universities, research labs": 4.9,
+  "sixty thousand computers": 10.02,
+  "built on trust": 17.46
+ },
+ "b09": {
+  "copy itself from computer to computer": 15.17,
+  "hop to a machine": 22.29,
+  "check whether that machine was already infected": 23.35,
+  "move on": 26.31
+ },
+ "b10": {
+  "He worried": 2.68,
+  "one time in seven": 10.54,
+  "again, and again": 20.82,
+  "slowed to a crawl": 28.42
+ },
+ "b11": {
+  "six thousand machines": 2.05,
+  "about one in ten": 4.27,
+  "unplugged themselves": 8.93,
+  "clogged by his own creation": 24.57
+ },
+ "b12": {
+  "first person convicted": 5.18,
+  "respected professor at MIT": 12.56
+ },
+ "b13": {
+  "First, the internet": 8.23,
+  "Second, small weaknesses": 15.21,
+  "Third, scale": 27.57,
+  "Fourth, intent": 38.77
+ },
+ "b14": {
+  "Before that night": 8.54,
+  "After that night": 13.32
+ },
+ "b15": {
+  "first computer emergency response team": 5.58,
+  "a plan and a team ready": 15.74
+ },
+ "b16": {
+  "Let's get precise": 6.58
+ },
+ "b17": {
+  "Confidentiality": 12.03,
+  "Integrity": 13.49,
+  "Availability": 14.65,
+  "nothing to do with the intelligence agency": 8.61
+ },
+ "b18": {
+  "only authorized people": 1.61,
+  "customer list": 4.73,
+  "payroll": 5.93,
+  "medical records": 7.47
+ },
+ "b19": {
+  "accurate and hasn't been tampered": 2.96,
+  "bank account number on a vendor": 15.64,
+  "dosage in a pharmacy system": 20.7,
+  "Something was changed": 39.1
+ },
+ "b20": {
+  "working and reachable": 3.38,
+  "ordering system goes down": 6.92,
+  "Ransomware": 15.68,
+  "The Morris Worm was an availability attack": 23.64
+ },
+ "b21": {
+  "What if the wrong people": 9.67,
+  "What if someone could change": 14.63,
+  "What if this stopped working": 19.25
+ },
+ "b22": {
+  "marketing website": 3.54,
+  "payroll system": 13.18
+ },
+ "b23": {},
+ "b24": {
+  "three words": 8.16
+ },
+ "b25": {
+  "anyone or anything that could cause harm": 4.07,
+  "criminal gang": 7.79,
+  "foreign intelligence": 9.59,
+  "flood in your server room": 17.05
+ },
+ "b26": {
+  "weakness that a threat could take advantage of": 5.19,
+  "broken lock": 9.05,
+  "hasn't been updated": 10.89,
+  "A password that is": 16.59
+ },
+ "b27": {
+  "risk equals likelihood times impact": 15.52,
+  "how likely": 6.34,
+  "how bad would it be": 11.08
+ },
+ "b28": {
+  "very different risk": 34.99,
+  "back door with a cheap lock": 6.73,
+  "Burglars exist": 10.51,
+  "the risk depends": 14.99
+ },
+ "b29": {
+  "which risks to reduce": 16.84,
+  "which to transfer": 18.58,
+  "which to avoid": 22.68,
+  "which to simply accept": 26.86,
+  "leadership function, not a technical one": 34.92
+ },
+ "b30": {
+  "threat actors": 9.5,
+  "want different things": 17.42
+ },
+ "b31": {
+  "is the cybercriminal": 3.65,
+  "specialization": 21.53,
+  "customer service": 24.51,
+  "franchise models": 25.19
+ },
+ "b32": {
+  "China, Russia, Iran, and North Korea": 8.63,
+  "want secrets": 21.63,
+  "cause disruption in a future conflict": 26.53,
+  "North Korea is an interesting exception": 29.85
+ },
+ "b33": {
+  "supplier to a defense contractor": 7.91,
+  "intellectual property in a strategic industry": 11.95,
+  "convenient stepping stone": 16.33
+ },
+ "b34": {
+  "deface your website": 7.64,
+  "leak your emails": 8.96,
+  "knock your site offline": 10.16,
+  "political or social cause": 5.18
+ },
+ "b35": {
+  "Some insiders are malicious": 19.82,
+  "downloads the entire customer list": 23.36,
+  "many insider incidents are accidental": 27.96,
+  "salary data to the wrong": 33.44,
+  "misconfigures a cloud storage": 37.14
+ },
+ "b36": {
+  "black hat hacker is a criminal": 9.48,
+  "white hat hacker is an ethical": 12.38,
+  "gray hat is somewhere": 20.86,
+  "listen for context": 43.42
+ },
+ "b37": {
+  "it is wrong": 19.68
+ },
+ "b38": {
+  "chooses yours": 8.06,
+  "They are opportunistic": 21.58
+ },
+ "b39": {
+  "tries door handles": 5.85,
+  "scan for every computer": 22.27,
+  "same phishing email to a hundred thousand": 26.73,
+  "try stolen passwords": 30.09
+ },
+ "b40": {
+  "Large companies have": 6.15,
+  "Small companies often have none": 11.93
+ },
+ "b41": {
+  "ransomware remains the dominant threat": 15.47,
+  "large majority of ransomware victims": 21.23,
+  "overtaken stolen passwords": 29.11,
+  "nearly half of breaches involved a third party": 33.91
+ },
+ "b42": {
+  "more than a million complaints": 7.02,
+  "nearly twenty-one billion dollars": 13.26,
+  "about three billion dollars": 23.76,
+  "overwhelmingly ordinary businesses": 27.72
+ },
+ "b43": {
+  "An attacker who wants": 18.41,
+  "break into you first": 22.45,
+  "supply chain attacks": 27.13
+ },
+ "b44": {},
+ "b45": {
+  "only has to be right once": 14.09
+ },
+ "b46": {
+  "protect every account": 3.03,
+  "only needs one gap": 10.11,
+  "leads to despair": 22.63
+ },
+ "b47": {
+  "the defender only has to catch them once": 25.87,
+  "find what they want": 7.17,
+  "take control of more systems": 8.71,
+  "avoid being noticed": 10.35,
+  "get the data or money out": 11.99
+ },
+ "b48": {
+  "There's a moat": 9.53,
+  "outer wall": 10.97,
+  "then a keep": 13.19,
+  "guards at the treasury door": 14.39
+ },
+ "b49": {
+  "A handful of basic measures": 19.03,
+  "keep walking": 34.39
+ },
+ "b50": {
+  "Each era added a new idea": 20.05
+ },
+ "b51": {
+  "attaches itself to a legitimate file": 8.84,
+  "floppy disks": 18.42,
+  "hobbyists showing off": 22.18,
+  "antivirus software": 30.6
+ },
+ "b52": {
+  "spreads by itself across networks": 13.16,
+  "within hours": 24.58,
+  "I love you": 32.32,
+  "directly from computer to computer": 34.4
+ },
+ "b53": {
+  "known, fixable problems": 12.84
+ },
+ "b54": {
+  "organized crime moved in": 9.96,
+  "quiet, persistent access": 16.02,
+  "underground marketplaces": 33.74,
+  "phishing became common": 39.0
+ },
+ "b55": {
+  "Stuxnet": 5.04,
+  "United States and Israel": 17.32,
+  "Chinese espionage campaigns": 33.56,
+  "every serious organization": 42.08
+ },
+ "b56": {
+  "multibillion-dollar industry": 26.77,
+  "lock up a victim's files": 11.63,
+  "demand payment for the key": 13.65,
+  "Cryptocurrency": 15.99
+ },
+ "b57": {
+  "In twenty seventeen": 0.67,
+  "In twenty twenty-one": 10.23,
+  "By the early twenty twenties": 19.93
+ },
+ "b58": {
+  "supply chain attack": 29.32,
+  "Russian intelligence": 9.36,
+  "called SolarWinds": 15.68,
+  "thousands of organizations": 18.76
+ },
+ "b59": {
+  "convincing phishing emails": 8.88,
+  "clone a person's voice": 12.0,
+  "create video of an executive": 15.06
+ },
+ "b60": {
+  "More recently": 0.08,
+  "In late twenty twenty-five": 12.5,
+  "And in twenty twenty-six": 26.82,
+  "in December of twenty twenty-six": 41.9
+ },
+ "b61": {
+  "AI amplifies all of it": 17.73,
+  "old attacks done faster": 25.61
+ },
+ "b62": {
+  "Think about attackers economically": 11.05
+ },
+ "b63": {
+  "It has costs": 3.0,
+  "tools, infrastructure": 4.16,
+  "staff": 6.1,
+  "the risk of arrest": 7.14,
+  "It has revenue": 8.78,
+  "ransoms paid": 10.3,
+  "money stolen": 11.8,
+  "data sold": 13.04
+ },
+ "b64": {
+  "First, criminals prefer cheap": 0.53,
+  "Second, criminals prefer victims who will pay": 26.01,
+  "Third, criminals avoid unnecessary risk": 49.57
+ },
+ "b65": {
+  "not worth it, try the next one": 29.35,
+  "Multi-factor authentication": 7.55,
+  "Updated software": 11.97,
+  "Good backups": 15.67,
+  "Trained employees": 18.99
+ },
+ "b66": {
+  "detecting them quickly": 13.7
+ },
+ "b67": {
+  "Two more terms": 6.23
+ },
+ "b68": {
+  "Every computer connected": 5.04,
+  "Every employee email address": 8.34,
+  "Every account on every cloud service": 10.68,
+  "Every vendor with access": 13.76,
+  "every printer": 18.48,
+  "Every person who can be phoned": 21.16
+ },
+ "b69": {
+  "Every new software subscription": 8.99,
+  "what did this just add": 23.35
+ },
+ "b70": {
+  "Turn off services": 6.0,
+  "Close accounts": 7.46,
+  "Cancel the software trial": 10.16
+ },
+ "b71": {
+  "specific route an attacker uses": 3.84,
+  "phishing email": 7.24,
+  "unpatched server": 9.62,
+  "malicious USB drive": 17.58
+ },
+ "b72": {
+  "stolen or guessed passwords": 24.83,
+  "tricking people": 27.03,
+  "exploiting software that wasn't updated": 29.09
+ },
+ "b73": {
+  "a threat model": 10.34
+ },
+ "b74": {
+  "four questions": 12.23
+ },
+ "b75": {
+  "includes money": 8.82,
+  "data about customers": 12.26,
+  "intellectual property": 16.46,
+  "and operations": 22.82,
+  "Be specific": 27.74
+ },
+ "b76": {
+  "A criminal wants": 7.63,
+  "competitor or a nation-state": 16.23,
+  "An insider might want": 20.87
+ },
+ "b77": {
+  "steal money from this company": 8.36,
+  "lock up operations": 21.08,
+  "customer list, who has access": 33.44
+ },
+ "b78": {
+  "reduce, transfer, avoid, or accept": 24.44,
+  "A week of downtime": 12.18,
+  "A leaked marketing plan": 18.86
+ },
+ "b79": {
+  "Crown jewels:": 6.68,
+  "Who wants them?": 18.46,
+  "How could they get in?": 31.52,
+  "What would it cost?": 46.66
+ },
+ "b80": {
+  "strong second-factor logins": 2.43,
+  "back up client files": 6.21,
+  "train staff": 9.35,
+  "buy cyber insurance": 12.49
+ },
+ "b81": {
+  "imagine the worst": 6.24
+ },
+ "b82": {
+  "sometimes legally": 15.81
+ },
+ "b83": {
+  "A cyber incident": 0.92,
+  "malware infection on one laptop": 9.84,
+  "falling for a phishing email": 13.3,
+  "A data breach is more specific": 19.42,
+  "Not every incident is a breach": 28.4
+ },
+ "b84": {
+  "notification requirements": 6.34,
+  "You never want to be the executive": 14.0
+ },
+ "b85": {
+  "A data exposure": 5.25,
+  "A data leak": 13.03
+ },
+ "b86": {
+  "actions and questions": 11.24
+ },
+ "b87": {
+  "know what your crown jewels are": 17.84,
+  "who's responsible": 19.64,
+  "how you'd know": 21.76
+ },
+ "b88": {
+  "If the answer is vague": 9.61
+ },
+ "b89": {
+  "A backup that has never been tested": 12.77
+ },
+ "b90": {
+  "one of the most effective protections": 13.0
+ },
+ "b91": {
+  "when someone gets around to it": 9.03
+ },
+ "b92": {
+  "A culture where mistakes get hidden": 12.48
+ },
+ "b93": {
+  "multi-factor authentication": 8.96,
+  "Keep software updated": 11.9,
+  "Keep backups": 16.3,
+  "Train your people": 20.88,
+  "know who to call": 28.6
+ },
+ "b94": {
+  "five big ideas": 9.79
+ },
+ "b95": {
+  "First, security": 0.51,
+  "Second, keep threat": 14.31,
+  "Third, most attacks": 33.87,
+  "Fourth, attackers": 48.67,
+  "And fifth, each era": 58.65
+ },
+ "b96": {
+  "what they are": 6.45,
+  "where they live": 7.41,
+  "who would want them": 8.71
+ },
+ "b97": {
+  "Repeat these to yourself": 8.11
+ },
+ "w01": {},
+ "w02": {},
+ "w03": {},
+ "w04": {},
+ "w05": {},
+ "w06": {},
+ "w07": {},
+ "w08": {},
+ "w09": {},
+ "w10": {},
+ "w11": {},
+ "w12": {},
+ "w13": {},
+ "w14": {},
+ "w15": {},
+ "w16": {},
+ "b98": {
+  "How does a message actually get": 4.73,
+  "Where along that journey is trust assumed": 10.05,
+  "how have attackers learned": 13.87,
+  "words like packet": 25.95
+ },
+ "b99": {
+  "Where are the doors": 8.22,
+  "Which ones are locked": 9.92,
+  "assume were locked": 12.38
+ }
+}

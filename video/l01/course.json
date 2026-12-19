@@ -1,0 +1,3231 @@
+{
+ "scenes": [
+  {
+   "id": "b01",
+   "type": "title",
+   "text": "Lecture One. Thinking Like an Attacker. Welcome to Locks, Keys, and Machines That Think, a course in cybersecurity for people who run businesses.",
+   "part": 1,
+   "kicker": "LECTURE 1 \u00b7 THINKING LIKE AN ATTACKER",
+   "groups": [
+    [
+     "Locks,",
+     "Locks,",
+     0
+    ],
+    [
+     "Keys,",
+     "Keys,",
+     0
+    ],
+    [
+     "and Machines That Think",
+     "and Machines That Think",
+     1
+    ]
+   ],
+   "subtitle": "A course in cybersecurity for people who run businesses"
+  },
+  {
+   "id": "b02",
+   "type": "cards",
+   "text": "I'm going to be your guide for fourteen lectures, and I want to begin by telling you who this course is for, because that shapes everything that follows. This course is for the chief executive of a small or medium-sized company. Maybe you run a manufacturing firm with eighty employees, or a dental group with four offices, or a logistics company, or an accounting practice, or a software startup that just crossed fifty people. You are smart, you are comfortable with technology, you use it every day. But you are not an engineer, and you don't have a dedicated security team. You might have an IT person, or an outside IT company, or a nephew who set up the Wi-Fi. And you have a nagging feeling that this whole cybersecurity thing is a big risk you don't fully understand.",
+   "part": 1,
+   "kicker": "WHO IT'S FOR",
+   "title": "The CEO without a security team",
+   "cards": [
+    [
+     "@0.6",
+     "Small and mid-size CEOs",
+     "Manufacturing, dental, logistics, accounting, software",
+     "teal"
+    ],
+    [
+     "comfortable with technology",
+     "Comfortable with tech",
+     "You use it every day",
+     "teal"
+    ],
+    [
+     "not an engineer",
+     "Not an engineer",
+     "And no dedicated security team",
+     "amber"
+    ],
+    [
+     "nagging feeling",
+     "A nagging feeling",
+     "A big risk you don't fully understand",
+     "coral"
+    ]
+   ],
+   "footer": [],
+   "cols": 2
+  },
+  {
+   "id": "b03",
+   "type": "cards",
+   "text": "By the end of this course, that feeling will be replaced with something better. Not fear, and not false confidence, but fluency. You'll understand how attacks actually work, from the plumbing of the internet all the way up to artificial intelligence systems that can hack on their own. You'll know the vocabulary well enough to have a real conversation with your IT provider, your insurance broker, your auditor, or a security vendor trying to sell you something. And you'll know what questions to ask, which is the single most valuable skill a leader can have in this field.",
+   "part": 1,
+   "kicker": "THE GOAL",
+   "title": "Not fear. Fluency.",
+   "cards": [
+    [
+     "@0.6",
+     "Understanding",
+     "How attacks work, from the internet's plumbing to AI",
+     "teal"
+    ],
+    [
+     "know the vocabulary",
+     "Vocabulary",
+     "Real conversations with IT, insurers, auditors, vendors",
+     "amber"
+    ],
+    [
+     "what questions to ask",
+     "The right questions",
+     "The most valuable skill a leader can have",
+     "violet"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "b04",
+   "type": "bullets",
+   "text": "A word about the vocabulary. Cybersecurity is a field drowning in jargon and acronyms. Part of what makes it intimidating is that the experts talk in a code. So one of the goals of this course is to teach you that code. Every lecture will introduce new terms, and I will tell you clearly when a term is one you should remember. At the end of every lecture I'll run through those words again, so you hear each one at least twice. There's also a companion guide for each lecture with the key ideas and definitions, if you like to read along.",
+   "part": 1,
+   "kicker": "THE VOCABULARY",
+   "title": "Learning the experts' code",
+   "items": [
+    [
+     "drowning in jargon",
+     "A field drowning in jargon",
+     "coral"
+    ],
+    [
+     "introduce new terms",
+     "New terms flagged in every lecture",
+     "teal"
+    ],
+    [
+     "at least twice",
+     "You'll hear each one at least twice",
+     "teal"
+    ],
+    [
+     "companion guide",
+     "A companion guide to read along",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b05",
+   "type": "flow",
+   "text": "We're going to start at the foundations and build steadily. The early lectures cover how the internet works, how encryption works, how identity works, and how software breaks. The middle lectures cover malware, ransomware, scams, and spies. Then we'll talk about how to actually run a security program as a chief executive, and how to hire ethical hackers to test your defenses. And the final lectures bring us right up to the present moment, to artificial intelligence as both a weapon and a shield, and to the National Security Agency's December second, twenty twenty-six advisory telling organizations to move to new, quantum-resistant encryption immediately, partly because of discoveries made by AI systems. We'll end with a look at where this whole arms race might settle, if it ever does.",
+   "part": 1,
+   "kicker": "THE ROAD AHEAD",
+   "title": "Fourteen lectures, four parts",
+   "nodes": [
+    [
+     "how the internet works",
+     "Foundations",
+     "internet, encryption, identity, software"
+    ],
+    [
+     "malware, ransomware, scams, and spies",
+     "Threats",
+     "malware, ransomware, scams, spies"
+    ],
+    [
+     "run a security program",
+     "Defense",
+     "security programs and ethical hackers"
+    ],
+    [
+     "artificial intelligence as both a weapon",
+     "The AI era",
+     "AI, new encryption, the arms race"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b06",
+   "type": "section",
+   "text": "So let's begin. Today's lecture is called Thinking Like an Attacker. It's the most important mental shift in the whole course.",
+   "part": 1,
+   "kicker": "LECTURE 1",
+   "title": "Thinking Like an Attacker",
+   "subtitle": "the most important mental shift in the course",
+   "chips": [],
+   "size": 110
+  },
+  {
+   "id": "b07",
+   "type": "section",
+   "text": "Part One. A Worm in the Night. Let me take you back to the evening of November second, nineteen eighty-eight.",
+   "part": 1,
+   "kicker": "PART ONE",
+   "title": "A Worm in the Night",
+   "subtitle": "",
+   "chips": [
+    [
+     "nineteen eighty-eight",
+     "November 2, 1988"
+    ]
+   ],
+   "size": 120
+  },
+  {
+   "id": "b08",
+   "type": "cards",
+   "text": "The internet at that time was a small and friendly place. It connected universities, research labs, and military facilities, perhaps sixty thousand computers in total. The people who used it mostly knew each other, at least by reputation. The whole system was built on trust. If a computer asked another computer to do something, the second computer generally did it.",
+   "part": 1,
+   "kicker": "THE INTERNET IN 1988",
+   "title": "Small, friendly, built on trust",
+   "cards": [
+    [
+     "universities, research labs",
+     "Universities and labs",
+     "plus military facilities",
+     "teal"
+    ],
+    [
+     "sixty thousand computers",
+     "60,000 computers",
+     "in total",
+     "amber"
+    ],
+    [
+     "built on trust",
+     "Built on trust",
+     "computers did what they were asked",
+     "violet"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "b09",
+   "type": "flow",
+   "text": "That evening, a twenty-three-year-old graduate student at Cornell University named Robert Morris released a small program onto this network. By his later account, he wanted to measure how big the internet was. The program was designed to copy itself from computer to computer, quietly, using a few known weaknesses in common software. It would hop to a machine, check whether that machine was already infected, and move on.",
+   "part": 1,
+   "kicker": "NOVEMBER 2, 1988",
+   "title": "Robert Morris releases a program",
+   "nodes": [
+    [
+     "@0.6",
+     "Copy",
+     "itself to the next computer"
+    ],
+    [
+     "hop to a machine",
+     "Hop",
+     "using known weaknesses"
+    ],
+    [
+     "check whether that machine was already infected",
+     "Check",
+     "already infected?"
+    ],
+    [
+     "move on",
+     "Move on",
+     "quietly"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b10",
+   "type": "bullets",
+   "text": "But Morris made a mistake. He worried that administrators might fake the \"already infected\" signal to block his program. So he told it to copy itself anyway, roughly one time in seven, even when a machine said it already had a copy. On a small network, that seemingly modest decision was a disaster. Machines got infected again, and again, and again. Each copy consumed computing power. Within hours, computers across the country slowed to a crawl and then stopped responding altogether.",
+   "part": 1,
+   "kicker": "THE MISTAKE",
+   "title": "One time in seven",
+   "items": [
+    [
+     "He worried",
+     "He feared admins would fake the signal",
+     "amber"
+    ],
+    [
+     "one time in seven",
+     "So: copy anyway, one time in seven",
+     "coral"
+    ],
+    [
+     "again, and again",
+     "Machines reinfected, again and again",
+     "coral"
+    ],
+    [
+     "slowed to a crawl",
+     "Computers crawled, then stopped",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b11",
+   "type": "cards",
+   "text": "By the next morning, something like six thousand machines, about one in ten computers on the entire internet, had been affected. Universities unplugged themselves from the network to stop the spread. Administrators stayed up for days. Morris himself, horrified, tried to send out instructions to stop it, but the very network he needed to send the warning on was clogged by his own creation.",
+   "part": 1,
+   "kicker": "BY THE NEXT MORNING",
+   "title": "One in ten computers on the internet",
+   "cards": [
+    [
+     "six thousand machines",
+     "About 6,000",
+     "machines affected",
+     "coral"
+    ],
+    [
+     "about one in ten",
+     "1 in 10",
+     "of the whole internet",
+     "coral"
+    ],
+    [
+     "unplugged themselves",
+     "Unplugged",
+     "universities cut themselves off",
+     "amber"
+    ]
+   ],
+   "footer": [
+    [
+     "clogged by his own creation",
+     "His warning was stuck in his own traffic jam",
+     "muted"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "b12",
+   "type": "cards",
+   "text": "This event came to be called the Morris Worm. Morris became the first person convicted under the United States' new federal computer crime law. He went on, by the way, to become a respected professor at MIT, which tells you something about how ambiguous the line between curiosity and harm can be in this field.",
+   "part": 1,
+   "kicker": "THE MORRIS WORM",
+   "title": "Curiosity, or harm?",
+   "cards": [
+    [
+     "first person convicted",
+     "First conviction",
+     "under the new federal computer crime law",
+     "coral"
+    ],
+    [
+     "respected professor at MIT",
+     "Later, an MIT professor",
+     "the line between curiosity and harm is blurry",
+     "teal"
+    ]
+   ],
+   "footer": [],
+   "cols": 2
+  },
+  {
+   "id": "b13",
+   "type": "rows",
+   "text": "Why start here? Because the Morris Worm contains, in miniature, almost every lesson in this course. First, the internet was built for trust, not for security. That design choice still haunts us. Second, small weaknesses compound. Morris didn't use some exotic superweapon. He used a few known flaws in everyday software, things that could have been fixed. Third, scale changes everything. A program that would be a minor nuisance on one computer became a national emergency when it could copy itself automatically. Fourth, intent doesn't determine damage. Morris did not mean to take down the internet. But the internet went down anyway.",
+   "part": 1,
+   "kicker": "LESSONS FROM 1988",
+   "title": "The whole course, in miniature",
+   "headers": [
+    "#",
+    "Lesson",
+    ""
+   ],
+   "rows": [
+    [
+     "@0.6",
+     [
+      "1",
+      "Built for trust, not for security",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Second, small weaknesses",
+     [
+      "2",
+      "Small weaknesses compound",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Third, scale",
+     [
+      "3",
+      "Scale changes everything",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fourth, intent",
+     [
+      "4",
+      "Intent doesn't determine damage",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b14",
+   "type": "compare",
+   "text": "And fifth, and most important for us: the people defending those computers had to start thinking differently. Before that night, most administrators asked, \"Does this system work?\" After that night, they had to ask, \"How could this system be abused?\" That is the shift we're going to make today. From thinking like a builder to thinking like an attacker.",
+   "part": 1,
+   "kicker": "LESSON 5 \u00b7 THE BIG ONE",
+   "title": "From builder to attacker",
+   "cols": [
+    {
+     "phrase": "@0.6",
+     "title": "Builder",
+     "sub": "Does this system work?",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "After that night",
+     "title": "Attacker",
+     "sub": "How could it be abused?",
+     "color": "amber",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b15",
+   "type": "cards",
+   "text": "One footnote. In response to the Morris Worm, the government funded the creation of the first computer emergency response team, at Carnegie Mellon University, a group whose job was to coordinate the response to incidents like this one. The idea that you need a plan and a team ready before the emergency happens is one we'll return to in Lecture Nine.",
+   "part": 1,
+   "kicker": "A FOOTNOTE",
+   "title": "The first emergency response team",
+   "cards": [
+    [
+     "first computer emergency response team",
+     "The first CERT",
+     "at Carnegie Mellon University",
+     "teal"
+    ],
+    [
+     "a plan and a team ready",
+     "Ready before the emergency",
+     "a plan and a team (Lecture 9)",
+     "amber"
+    ]
+   ],
+   "footer": [],
+   "cols": 2
+  },
+  {
+   "id": "b16",
+   "type": "section",
+   "text": "Part Two. What Does Secure Actually Mean? Let's get precise. When we say a system is secure, what do we actually mean?",
+   "part": 1,
+   "kicker": "PART TWO",
+   "title": "What Does Secure Actually Mean?",
+   "subtitle": "",
+   "chips": [
+    [
+     "Let's get precise",
+     "Let's get precise"
+    ]
+   ],
+   "size": 90
+  },
+  {
+   "id": "b17",
+   "type": "cards",
+   "text": "Security professionals use a simple model called the CIA triad. That's C, I, A, and it has nothing to do with the intelligence agency. It stands for Confidentiality, Integrity, and Availability. These are the three things we're trying to protect. Almost every attack you will ever hear about damages at least one of them.",
+   "part": 1,
+   "kicker": "THE CIA TRIAD",
+   "title": "Three things to protect",
+   "cards": [
+    [
+     "Confidentiality",
+     "Confidentiality",
+     "who can see it",
+     "teal"
+    ],
+    [
+     "Integrity",
+     "Integrity",
+     "is it accurate",
+     "amber"
+    ],
+    [
+     "Availability",
+     "Availability",
+     "does it work",
+     "violet"
+    ]
+   ],
+   "footer": [
+    [
+     "nothing to do with the intelligence agency",
+     "Nothing to do with the intelligence agency",
+     "muted"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "b18",
+   "type": "cards",
+   "text": "Confidentiality means that only authorized people can see the information. Your customer list, your payroll, your patients' medical records, your product designs, your bid on a big contract. When confidentiality fails, secrets get out. A stolen database of customer credit cards is a confidentiality failure.",
+   "part": 1,
+   "kicker": "C \u00b7 CONFIDENTIALITY",
+   "title": "Only the right people can see it",
+   "cards": [
+    [
+     "only authorized people",
+     "Confidentiality",
+     "Only authorized people can see the information. When it fails, secrets get out.",
+     "teal"
+    ],
+    [
+     "customer list",
+     "Customer list",
+     "",
+     "muted"
+    ],
+    [
+     "payroll",
+     "Payroll",
+     "",
+     "muted"
+    ],
+    [
+     "medical records",
+     "Medical records",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b19",
+   "type": "bullets",
+   "text": "Integrity means that information is accurate and hasn't been tampered with. This one is subtler and in some ways scarier. Imagine an attacker who doesn't steal your accounting data, but quietly changes it. Changes the bank account number on a vendor's invoice so your next payment goes to them. Changes a dosage in a pharmacy system. Changes a few numbers in a financial report. An integrity failure means you can no longer trust your own data. Notice that the classic invoice fraud, which we'll study in Lecture Seven, is an integrity attack. Nothing was stolen, exactly. Something was changed.",
+   "part": 1,
+   "kicker": "I \u00b7 INTEGRITY",
+   "title": "Can you trust your own data?",
+   "items": [
+    [
+     "accurate and hasn't been tampered",
+     "Accurate and untampered",
+     "amber"
+    ],
+    [
+     "bank account number on a vendor",
+     "A vendor's bank number, quietly changed",
+     "coral"
+    ],
+    [
+     "dosage in a pharmacy system",
+     "A dosage in a pharmacy system",
+     "coral"
+    ],
+    [
+     "Something was changed",
+     "Nothing stolen. Something changed.",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b20",
+   "type": "bullets",
+   "text": "Availability means that systems and data are working and reachable when you need them. If your ordering system goes down for three days, you haven't lost any secrets, and nothing has been altered, but your business is still bleeding. Ransomware, which we'll study in depth in Lecture Six, is at heart an availability attack. It locks you out of your own systems. The Morris Worm was an availability attack too, even though it wasn't meant to be.",
+   "part": 1,
+   "kicker": "A \u00b7 AVAILABILITY",
+   "title": "Is it working when you need it?",
+   "items": [
+    [
+     "working and reachable",
+     "Working and reachable",
+     "violet"
+    ],
+    [
+     "ordering system goes down",
+     "Orders down three days: the business bleeds",
+     "coral"
+    ],
+    [
+     "Ransomware",
+     "Ransomware is an availability attack",
+     "coral"
+    ],
+    [
+     "The Morris Worm was an availability attack",
+     "So was the Morris Worm",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b21",
+   "type": "rows",
+   "text": "Here's a useful exercise. Take any business process you care about, say, taking customer orders, and ask three questions. What if the wrong people could see this? That's confidentiality. What if someone could change this without our knowing? That's integrity. What if this stopped working for a week? That's availability.",
+   "part": 1,
+   "kicker": "TRY IT",
+   "title": "Three questions for any process",
+   "headers": [
+    "Property",
+    "Question",
+    ""
+   ],
+   "rows": [
+    [
+     "@0.6",
+     [
+      "Confidentiality",
+      "What if the wrong people could see this?",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "What if someone could change",
+     [
+      "Integrity",
+      "What if someone changed it unnoticed?",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "What if this stopped working",
+     [
+      "Availability",
+      "What if it stopped for a week?",
+      ""
+     ],
+     "violet"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b22",
+   "type": "rows",
+   "text": "You'll find that different processes have very different profiles. Your marketing website probably isn't confidential at all, but you'd care about its integrity, because you don't want someone defacing it, and you might care about its availability. Your payroll system is highly confidential, and integrity matters enormously, but if it went down for a day you could probably cope.",
+   "part": 1,
+   "kicker": "DIFFERENT PROFILES",
+   "title": "Every system cares differently",
+   "headers": [
+    "System",
+    "Cares most about",
+    ""
+   ],
+   "rows": [
+    [
+     "marketing website",
+     [
+      "Website",
+      "Integrity, and some availability",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "payroll system",
+     [
+      "Payroll",
+      "Confidentiality and integrity",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b23",
+   "type": "takeaway",
+   "text": "This is how security people think. They don't ask \"Is it secure?\" as a yes-or-no question. They ask \"Secure against what, for which of these three properties, and how much does each one matter?\"",
+   "part": 1,
+   "kicker": "HOW SECURITY PEOPLE THINK",
+   "lines": [
+    [
+     "@0",
+     "Not \"Is it secure?\"",
+     "muted"
+    ],
+    [
+     "@0",
+     "Secure against what?",
+     "teal"
+    ],
+    [
+     "@0",
+     "Which property, and how much does it matter?",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "b24",
+   "type": "section",
+   "text": "Part Three. Threats, Vulnerabilities, and Risk. Now let me give you three words that people mix up constantly, even in boardrooms, even in news articles. If you get these three straight, you'll immediately sound more fluent than most people talking about security.",
+   "part": 1,
+   "kicker": "PART THREE",
+   "title": "Threats, Vulnerabilities, and Risk",
+   "subtitle": "",
+   "chips": [
+    [
+     "three words",
+     "Three words people mix up"
+    ]
+   ],
+   "size": 84
+  },
+  {
+   "id": "b25",
+   "type": "cards",
+   "text": "The first word is threat. A threat is anyone or anything that could cause harm. A criminal gang is a threat. A foreign intelligence service is a threat. A disgruntled employee is a threat. A careless employee is a threat. A flood in your server room is a threat. Threats are, in a sense, outside your control. You can't make criminals stop existing.",
+   "part": 1,
+   "kicker": "WORD 1",
+   "title": "Threat",
+   "cards": [
+    [
+     "anyone or anything that could cause harm",
+     "Threat",
+     "Anyone or anything that could cause harm. Largely outside your control.",
+     "coral"
+    ],
+    [
+     "criminal gang",
+     "Criminal gangs",
+     "",
+     "muted"
+    ],
+    [
+     "foreign intelligence",
+     "Foreign spies",
+     "",
+     "muted"
+    ],
+    [
+     "flood in your server room",
+     "A flood",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b26",
+   "type": "cards",
+   "text": "The second word is vulnerability. A vulnerability is a weakness that a threat could take advantage of. A door with a broken lock. Software that hasn't been updated. An employee who has never been trained to spot a scam. A password that is the word \"password.\" Vulnerabilities are largely within your control. That's the good news.",
+   "part": 1,
+   "kicker": "WORD 2",
+   "title": "Vulnerability",
+   "cards": [
+    [
+     "weakness that a threat could take advantage of",
+     "Vulnerability",
+     "A weakness a threat could take advantage of. Largely within your control.",
+     "amber"
+    ],
+    [
+     "broken lock",
+     "A broken lock",
+     "",
+     "muted"
+    ],
+    [
+     "hasn't been updated",
+     "Unpatched software",
+     "",
+     "muted"
+    ],
+    [
+     "A password that is",
+     "\"password\"",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b27",
+   "type": "compare",
+   "text": "The third word is risk. Risk is what you get when you combine a threat with a vulnerability and ask: how likely is it that this threat will exploit this weakness, and how bad would it be if it did? The simple formula that people use is that risk equals likelihood times impact.",
+   "part": 1,
+   "kicker": "WORD 3",
+   "title": "Risk",
+   "cols": [
+    {
+     "phrase": "how likely",
+     "title": "Likelihood",
+     "sub": "how likely is it?",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "how bad would it be",
+     "title": "Impact",
+     "sub": "how bad would it be?",
+     "color": "amber",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "risk equals likelihood times impact",
+     "Risk = likelihood \u00d7 impact",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "b28",
+   "type": "flow",
+   "text": "Let me make this concrete with a non-computer example. Your office has a back door with a cheap lock. That's a vulnerability. Burglars exist in your city. That's a threat. Now, the risk depends on things like: Is your office in a high-crime area? What's inside? If the office is a storage room full of old paper files, the impact of a break-in is low. If it's where you keep the company's laptops and a safe, the impact is high. Same vulnerability, same threat, very different risk.",
+   "part": 1,
+   "kicker": "AN EXAMPLE",
+   "title": "The back door",
+   "nodes": [
+    [
+     "back door with a cheap lock",
+     "Vulnerability",
+     "a cheap lock on the back door"
+    ],
+    [
+     "Burglars exist",
+     "Threat",
+     "burglars in your city"
+    ],
+    [
+     "the risk depends",
+     "Risk",
+     "depends on what's inside"
+    ]
+   ],
+   "footer": [
+    [
+     "very different risk",
+     "Same threat, same weakness, very different risk",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "b29",
+   "type": "cards",
+   "text": "Why does this distinction matter to a chief executive? Because your job isn't to eliminate every vulnerability. That's impossible, and if a vendor tells you otherwise, you should be suspicious. Your job is to manage risk. To decide, with clear eyes, which risks to reduce, which to transfer, for instance by buying insurance, which to avoid entirely by not doing a risky thing, and which to simply accept because the cost of fixing them is greater than the harm they'd cause. That's called risk management, and it's a leadership function, not a technical one. We'll build a whole framework for it in Lecture Nine.",
+   "part": 1,
+   "kicker": "YOUR JOB",
+   "title": "Manage risk, don't eliminate it",
+   "cards": [
+    [
+     "@0.6",
+     "Reduce",
+     "fix it",
+     "teal"
+    ],
+    [
+     "which to transfer",
+     "Transfer",
+     "e.g. insurance",
+     "amber"
+    ],
+    [
+     "which to avoid",
+     "Avoid",
+     "don't do the risky thing",
+     "violet"
+    ],
+    [
+     "which to simply accept",
+     "Accept",
+     "when fixing costs more",
+     "muted"
+    ]
+   ],
+   "footer": [
+    [
+     "leadership function, not a technical one",
+     "A leadership function, not a technical one",
+     "teal"
+    ]
+   ],
+   "cols": 4
+  },
+  {
+   "id": "b30",
+   "type": "section",
+   "text": "Part Four. Who Is Attacking, and Why? Let's talk about attackers. Security people call them threat actors. That's the formal term for the person or group behind an attack. It's useful to know the main categories, because they want different things and behave differently.",
+   "part": 1,
+   "kicker": "PART FOUR",
+   "title": "Who Is Attacking, and Why?",
+   "subtitle": "",
+   "chips": [
+    [
+     "threat actors",
+     "Threat actors"
+    ],
+    [
+     "want different things",
+     "They want different things"
+    ]
+   ],
+   "size": 100
+  },
+  {
+   "id": "b31",
+   "type": "cards",
+   "text": "The first and by far the most common category, for a business like yours, is the cybercriminal. Cybercriminals want money. That's it. They are not interested in your company personally. They're interested in your bank account, your customers' credit card numbers, your ability to pay a ransom, or data they can resell. Modern cybercrime is an industry, with specialization, supply chains, customer service, and franchise models. We'll study that industry in Lecture Six. The key insight is that criminals are economically rational. They go where the return is highest and the effort is lowest.",
+   "part": 1,
+   "kicker": "THREAT ACTOR 1 \u00b7 BY FAR THE MOST COMMON",
+   "title": "The cybercriminal",
+   "cards": [
+    [
+     "is the cybercriminal",
+     "Cybercriminals",
+     "They want money. Economically rational: highest return, lowest effort.",
+     "coral"
+    ],
+    [
+     "specialization",
+     "Specialization",
+     "",
+     "muted"
+    ],
+    [
+     "customer service",
+     "Customer service",
+     "",
+     "muted"
+    ],
+    [
+     "franchise models",
+     "Franchises",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b32",
+   "type": "bullets",
+   "text": "The second category is the nation-state actor, meaning hackers who work for or on behalf of a government. China, Russia, Iran, and North Korea are the countries most often named, though many nations, including Western democracies, have sophisticated hacking capabilities. Nation-states usually want secrets, which is espionage, or they want to position themselves to cause disruption in a future conflict. North Korea is an interesting exception, because it also steals money, particularly cryptocurrency, to fund the regime.",
+   "part": 1,
+   "kicker": "THREAT ACTOR 2",
+   "title": "The nation-state",
+   "items": [
+    [
+     "@0.6",
+     "China, Russia, Iran, North Korea",
+     "violet"
+    ],
+    [
+     "want secrets",
+     "Espionage: they want secrets",
+     "violet"
+    ],
+    [
+     "cause disruption in a future conflict",
+     "Positioning for a future conflict",
+     "violet"
+    ],
+    [
+     "North Korea is an interesting exception",
+     "North Korea also steals money",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b33",
+   "type": "bullets",
+   "text": "You might think a small business is irrelevant to a nation-state. Usually that's true. But not always. If you're a supplier to a defense contractor, or to a utility, or you hold intellectual property in a strategic industry, or you're simply a convenient stepping stone into a bigger target, you can absolutely end up in a nation-state's sights. That's Lecture Eight.",
+   "part": 1,
+   "kicker": "WHY A SMALL BUSINESS?",
+   "title": "Usually irrelevant. Not always.",
+   "items": [
+    [
+     "supplier to a defense contractor",
+     "A supplier to defense or utilities",
+     "coral"
+    ],
+    [
+     "intellectual property in a strategic industry",
+     "Strategic intellectual property",
+     "coral"
+    ],
+    [
+     "convenient stepping stone",
+     "A stepping stone to a bigger target",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b34",
+   "type": "cards",
+   "text": "The third category is the hacktivist. Hacktivists are motivated by a political or social cause. They might deface your website, leak your emails, or knock your site offline to embarrass you over something your company did, or something they believe your company did, or simply because you're in a country or industry they're protesting.",
+   "part": 1,
+   "kicker": "THREAT ACTOR 3",
+   "title": "The hacktivist",
+   "cards": [
+    [
+     "deface your website",
+     "Deface your site",
+     "",
+     "coral"
+    ],
+    [
+     "leak your emails",
+     "Leak your emails",
+     "",
+     "coral"
+    ],
+    [
+     "knock your site offline",
+     "Knock you offline",
+     "",
+     "coral"
+    ]
+   ],
+   "footer": [
+    [
+     "political or social cause",
+     "Driven by a political or social cause",
+     "violet"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "b35",
+   "type": "compare",
+   "text": "The fourth category, and one that people consistently underestimate, is the insider threat. An insider threat is harm caused by someone who already has legitimate access: an employee, a former employee whose account was never turned off, a contractor, a business partner. Some insiders are malicious, like the salesperson who downloads the entire customer list on their way out the door to a competitor. But many insider incidents are accidental. The employee who emails a spreadsheet of salary data to the wrong \"John.\" The administrator who misconfigures a cloud storage account so that it's open to the whole internet. Accidents count. They count a lot.",
+   "part": 1,
+   "kicker": "THREAT ACTOR 4 \u00b7 UNDERESTIMATED",
+   "title": "The insider threat",
+   "cols": [
+    {
+     "phrase": "@0.6",
+     "title": "Malicious",
+     "sub": "intentional harm",
+     "color": "coral",
+     "items": [
+      [
+       "downloads the entire customer list",
+       "Takes the customer list"
+      ]
+     ]
+    },
+    {
+     "phrase": "many insider incidents are accidental",
+     "title": "Accidental",
+     "sub": "honest mistakes",
+     "color": "amber",
+     "items": [
+      [
+       "salary data to the wrong",
+       "Salaries to the wrong John"
+      ],
+      [
+       "misconfigures a cloud storage",
+       "Cloud storage left open"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b36",
+   "type": "cards",
+   "text": "You'll also hear people talk about hackers in terms of hats, borrowed from old Western movies, where the villain wore a black hat and the hero wore a white one. A black hat hacker is a criminal. A white hat hacker is an ethical hacker who works with permission, often hired to test defenses, which is the subject of Lecture Ten. And a gray hat is somewhere in between, someone who might break into a system without permission but then report the problem rather than exploit it. The word hacker itself, by the way, originally meant someone skilled at making technology do clever, unintended things. It wasn't necessarily criminal. Many security professionals proudly call themselves hackers. So when you hear the word, listen for context.",
+   "part": 1,
+   "kicker": "HACKER HATS",
+   "title": "Black, white, and gray",
+   "cards": [
+    [
+     "@0.6",
+     "Black hat",
+     "criminal",
+     "coral"
+    ],
+    [
+     "white hat hacker is an ethical",
+     "White hat",
+     "ethical, with permission",
+     "teal"
+    ],
+    [
+     "gray hat is somewhere",
+     "Gray hat",
+     "in between",
+     "muted"
+    ]
+   ],
+   "footer": [
+    [
+     "listen for context",
+     "\"Hacker\" isn't always criminal: listen for context",
+     "muted"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "b37",
+   "type": "section",
+   "text": "Part Five. \"Why Would Anyone Target Us?\" I want to spend some time on a sentence I have heard from more business owners than I can count. \"Why would anyone attack us? We're too small to matter.\" This sentence is understandable, and it is wrong. Let me explain why, because understanding the reason will change how you think about your own exposure.",
+   "part": 1,
+   "kicker": "PART FIVE",
+   "title": "\"Why Would Anyone Target Us?\"",
+   "subtitle": "We're too small to matter.",
+   "chips": [
+    [
+     "it is wrong",
+     "Understandable, and wrong"
+    ]
+   ],
+   "size": 90
+  },
+  {
+   "id": "b38",
+   "type": "compare",
+   "text": "The mistake is imagining that attacks are personal. That somewhere, a villain sits in a dark room, looks at a list of companies, and chooses yours because of who you are. That does happen, occasionally. But the overwhelming majority of attacks on small and medium-sized businesses are not targeted at all, at least not at the start. They are opportunistic.",
+   "part": 1,
+   "kicker": "THE MISTAKE",
+   "title": "Imagining attacks are personal",
+   "cols": [
+    {
+     "phrase": "@0.6",
+     "title": "Targeted",
+     "sub": "occasionally",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "They are opportunistic",
+     "title": "Opportunistic",
+     "sub": "the overwhelming majority",
+     "color": "amber",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b39",
+   "type": "bullets",
+   "text": "Think of it this way. A burglar walking down a street at night doesn't care whose house it is. He tries door handles. When one opens, he goes in. Modern cybercriminals do exactly the same thing, except their street is the entire internet, and their hands are automated programs that can try millions of door handles an hour. They scan for every computer running a piece of software with a known weakness. They send the same phishing email to a hundred thousand addresses. They try stolen passwords on every login page they can find. Whoever's door is open gets visited.",
+   "part": 1,
+   "kicker": "THE DOOR-HANDLE TEST",
+   "title": "Trying every door on the internet",
+   "items": [
+    [
+     "tries door handles",
+     "A burglar tries door handles",
+     "muted"
+    ],
+    [
+     "scan for every computer",
+     "Scan the internet for known weaknesses",
+     "coral"
+    ],
+    [
+     "same phishing email to a hundred thousand",
+     "Phish a hundred thousand inboxes at once",
+     "coral"
+    ],
+    [
+     "try stolen passwords",
+     "Try stolen passwords on every login",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b40",
+   "type": "compare",
+   "text": "In that world, being small doesn't make you invisible. It makes you easy. Large companies have security teams, monitoring systems, and incident responders. Small companies often have none of those things. Criminals know that.",
+   "part": 1,
+   "kicker": "BEING SMALL",
+   "title": "Not invisible. Easy.",
+   "cols": [
+    {
+     "phrase": "Large companies have",
+     "title": "Large companies",
+     "sub": "security teams, monitoring, responders",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "Small companies often have none",
+     "title": "Small companies",
+     "sub": "often none of those",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b41",
+   "type": "rows",
+   "text": "And the data bears it out. Verizon publishes an annual study called the Data Breach Investigations Report, which analyzes tens of thousands of real security incidents. In its two thousand twenty-six edition, the report found that ransomware remains the dominant threat facing small businesses, and that small organizations make up the large majority of ransomware victims in its data. The same report found that exploiting unpatched weaknesses in software had overtaken stolen passwords as the most common way attackers first got in, and that nearly half of breaches involved a third party, such as a vendor or partner. We'll come back to every one of those findings.",
+   "part": 1,
+   "kicker": "VERIZON DATA BREACH INVESTIGATIONS REPORT, 2026",
+   "title": "What the data says",
+   "headers": [
+    "#",
+    "Finding",
+    ""
+   ],
+   "rows": [
+    [
+     "@0.6",
+     [
+      "1",
+      "Ransomware: the dominant threat to small businesses",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "large majority of ransomware victims",
+     [
+      "2",
+      "Small organizations: the large majority of victims",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "overtaken stolen passwords",
+     [
+      "3",
+      "Unpatched software is now the top way in",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "nearly half of breaches involved a third party",
+     [
+      "4",
+      "Nearly half of breaches involve a third party",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b42",
+   "type": "cards",
+   "text": "Meanwhile, the FBI's Internet Crime Complaint Center, which collects reports from victims across the United States, received more than a million complaints for the year two thousand twenty-five, for the first time ever, with reported losses of nearly twenty-one billion dollars. One category alone, business email compromise, which is essentially sophisticated invoice and payment fraud, accounted for about three billion dollars of losses. Those victims are overwhelmingly ordinary businesses.",
+   "part": 1,
+   "kicker": "FBI INTERNET CRIME COMPLAINT CENTER, 2025",
+   "title": "A record year",
+   "cards": [
+    [
+     "more than a million complaints",
+     "1 million+",
+     "complaints, a first",
+     "amber"
+    ],
+    [
+     "nearly twenty-one billion dollars",
+     "~$21 billion",
+     "in reported losses",
+     "coral"
+    ],
+    [
+     "about three billion dollars",
+     "~$3 billion",
+     "business email compromise",
+     "coral"
+    ]
+   ],
+   "footer": [
+    [
+     "overwhelmingly ordinary businesses",
+     "Overwhelmingly ordinary businesses",
+     "muted"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "b43",
+   "type": "flow",
+   "text": "There's a second reason small companies get targeted, which is that they're often a doorway to someone bigger. If you provide services to a large company, you may have a network connection to them, or access to their data, or simply a trusted email relationship. An attacker who wants the big company may find it easier to break into you first. We'll see dramatic examples of this when we talk about supply chain attacks.",
+   "part": 1,
+   "kicker": "THE SECOND REASON",
+   "title": "A doorway to someone bigger",
+   "nodes": [
+    [
+     "@0.6",
+     "Attacker",
+     "wants the big company"
+    ],
+    [
+     "break into you first",
+     "You",
+     "the easier way in"
+    ],
+    [
+     "supply chain attacks",
+     "Big company",
+     "a supply chain attack"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b44",
+   "type": "takeaway",
+   "text": "So the right sentence isn't \"Why would anyone target us?\" The right sentence is \"When the automated door-checkers come down our street, and they will, what will they find?\"",
+   "part": 1,
+   "kicker": "THE RIGHT QUESTION",
+   "lines": [
+    [
+     "@0",
+     "Not \"Why would anyone target us?\"",
+     "muted"
+    ],
+    [
+     "@0",
+     "But \"When the door-checkers come,",
+     "teal"
+    ],
+    [
+     "@0",
+     "what will they find?\"",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "b45",
+   "type": "section",
+   "text": "Part Six. The Asymmetry Problem, and Why It's Not Hopeless. There's a famous saying in security: the defender has to be right every time, but the attacker only has to be right once.",
+   "part": 1,
+   "kicker": "PART SIX",
+   "title": "The Asymmetry Problem",
+   "subtitle": "and why it's not hopeless",
+   "chips": [
+    [
+     "only has to be right once",
+     "Defender: right every time. Attacker: right once."
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "id": "b46",
+   "type": "bullets",
+   "text": "It captures something real. You have to protect every account, every laptop, every piece of software, every employee's inbox. An attacker only needs one gap. That's called asymmetry, and it's the reason security can feel like a losing game. But I want to push back on that saying a little, because taken too literally, it leads to despair, and despair leads to doing nothing.",
+   "part": 1,
+   "kicker": "ASYMMETRY",
+   "title": "Why security feels like a losing game",
+   "items": [
+    [
+     "protect every account",
+     "You protect everything",
+     "teal"
+    ],
+    [
+     "only needs one gap",
+     "They need one gap",
+     "coral"
+    ],
+    [
+     "leads to despair",
+     "And despair leads to doing nothing",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b47",
+   "type": "flow",
+   "text": "Here's the counterpoint. Getting in is usually just the beginning for an attacker. Once inside, they have to find what they want, take control of more systems, avoid being noticed, and get the data or money out. Each of those steps is another chance for the defender to catch them. Security people sometimes flip the saying around: the attacker has to be right every time, at every step of a long chain, and the defender only has to catch them once. Both versions are true. Which one describes your company depends on whether you've built defenses beyond the front door.",
+   "part": 1,
+   "kicker": "THE COUNTERPOINT",
+   "title": "Getting in is just the beginning",
+   "nodes": [
+    [
+     "find what they want",
+     "Find",
+     "what they want"
+    ],
+    [
+     "take control of more systems",
+     "Spread",
+     "to more systems"
+    ],
+    [
+     "avoid being noticed",
+     "Hide",
+     "avoid being noticed"
+    ],
+    [
+     "get the data or money out",
+     "Get out",
+     "with data or money"
+    ]
+   ],
+   "footer": [
+    [
+     "the defender only has to catch them once",
+     "The defender only has to catch them once",
+     "teal"
+    ]
+   ]
+  },
+  {
+   "id": "b48",
+   "type": "flow",
+   "text": "This idea, that you should have multiple layers so that one failure isn't fatal, is called defense in depth. Think of a medieval castle. There's a moat, then an outer wall, then an inner wall, then a keep, then guards at the treasury door. An attacker who gets across the moat still has a lot of work to do. You'll hear the term defense in depth throughout this course.",
+   "part": 1,
+   "kicker": "DEFENSE IN DEPTH",
+   "title": "Layers, so one failure isn't fatal",
+   "nodes": [
+    [
+     "@0.6",
+     "Moat",
+     "the first barrier"
+    ],
+    [
+     "outer wall",
+     "Walls",
+     "outer, then inner"
+    ],
+    [
+     "then a keep",
+     "Keep",
+     "the stronghold"
+    ],
+    [
+     "guards at the treasury door",
+     "Guards",
+     "at the treasury door"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b49",
+   "type": "takeaway",
+   "text": "And here's the most encouraging fact in all of cybersecurity. Because most attacks on small businesses are opportunistic, you don't have to be impenetrable. You have to be harder to break into than the next company down the street. Criminals optimize for effort. A handful of basic measures, and I'll give you the list at the end of this lecture, defeats a large fraction of the attacks a typical small business will ever face. You're not trying to stop the world's best hackers. You're trying to make sure the automated door-checkers keep walking.",
+   "part": 1,
+   "kicker": "THE MOST ENCOURAGING FACT",
+   "lines": [
+    [
+     "@0",
+     "You don't have to be impenetrable.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Just harder than the next company.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "A handful of basic measures",
+     "A few basics defeat most attacks"
+    ],
+    [
+     "keep walking",
+     "Make the door-checkers keep walking"
+    ]
+   ]
+  },
+  {
+   "id": "b50",
+   "type": "section",
+   "text": "Part Seven. Forty Years in Fifteen Minutes. Before we go further, I want to give you a quick tour of how we got from the Morris Worm to today. Not because you need to memorize dates, but because the history explains why the threats look the way they do now. Each era added a new idea that is still with us.",
+   "part": 1,
+   "kicker": "PART SEVEN",
+   "title": "Forty Years in Fifteen Minutes",
+   "subtitle": "",
+   "chips": [
+    [
+     "Each era added a new idea",
+     "Each era added a new idea, still with us"
+    ]
+   ],
+   "size": 96
+  },
+  {
+   "id": "b51",
+   "type": "cards",
+   "text": "In the late nineteen eighties and the nineteen nineties, the dominant threat was the computer virus. A virus is a piece of malicious code that attaches itself to a legitimate file, like a program or a document, and spreads when that file is opened or shared. In the early days, viruses traveled on floppy disks passed from hand to hand. Many were written by hobbyists showing off. Some displayed jokes or messages. Some quietly destroyed files. The response to this era was antivirus software, programs that scanned your files looking for the fingerprints of known viruses. That model, recognize the known bad thing and block it, dominated security thinking for twenty years, and it's still part of the toolbox today, though as we'll see, it's no longer nearly enough.",
+   "part": 1,
+   "kicker": "LATE 1980s AND 1990s",
+   "title": "The computer virus",
+   "cards": [
+    [
+     "@0.6",
+     "Virus",
+     "Malicious code attached to a legitimate file. It spreads when the file is opened or shared.",
+     "teal"
+    ],
+    [
+     "floppy disks",
+     "Floppy disks",
+     "",
+     "muted"
+    ],
+    [
+     "hobbyists showing off",
+     "Hobbyists",
+     "",
+     "muted"
+    ],
+    [
+     "antivirus software",
+     "Antivirus",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b52",
+   "type": "cards",
+   "text": "Around the year two thousand, as businesses and homes connected to the internet in large numbers, viruses gave way to worms. Remember, a worm is malware that spreads by itself across networks, with no human needing to open anything. The early two thousands saw a series of fast-moving worms that infected hundreds of thousands of computers within hours, sometimes within minutes. Some spread through email, tricking people with subject lines like \"I love you.\" Others spread directly from computer to computer through weaknesses in widely used software. These events taught the industry a hard lesson about software updates.",
+   "part": 1,
+   "kicker": "AROUND 2000",
+   "title": "The worm",
+   "cards": [
+    [
+     "@0.6",
+     "Worm",
+     "Malware that spreads by itself across networks. No one has to open anything.",
+     "teal"
+    ],
+    [
+     "within hours",
+     "Hours, even minutes",
+     "",
+     "muted"
+    ],
+    [
+     "I love you",
+     "\"I love you\"",
+     "",
+     "muted"
+    ],
+    [
+     "directly from computer to computer",
+     "Computer to computer",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b53",
+   "type": "takeaway",
+   "text": "In many cases, the fix for the weakness the worm exploited had been available for weeks or months. People just hadn't installed it. That lesson, that most damage comes from known, fixable problems, is still the most important practical lesson in security.",
+   "part": 1,
+   "kicker": "THE LESSON OF THE WORMS",
+   "lines": [
+    [
+     "@0",
+     "The fix was already available.",
+     "teal"
+    ],
+    [
+     "@0",
+     "People hadn't installed it.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "known, fixable problems",
+     "Most damage comes from known, fixable problems"
+    ]
+   ]
+  },
+  {
+   "id": "b54",
+   "type": "cards",
+   "text": "In the mid two thousands, something fundamental changed. Hacking professionalized. Criminals realized there was serious money to be made, and organized crime moved in. Instead of flashy worms that announced themselves, attackers wanted quiet, persistent access. They wanted to steal banking passwords and credit card numbers and keep stealing them for as long as possible. This is the era of large credit card breaches at retailers, of networks of infected home computers rented out for sending spam, and of underground marketplaces where stolen data was bought and sold. It's also when the term phishing became common, describing fake emails designed to trick people into giving up their passwords. Phishing works on people rather than machines, and as we'll see in Lecture Seven, it's still one of the top ways attackers get in.",
+   "part": 1,
+   "kicker": "MID-2000s",
+   "title": "Hacking turns professional",
+   "cards": [
+    [
+     "@0.6",
+     "Organized crime",
+     "moves in for the money",
+     "coral"
+    ],
+    [
+     "quiet, persistent access",
+     "Quiet, persistent access",
+     "banking passwords, card numbers",
+     "coral"
+    ],
+    [
+     "underground marketplaces",
+     "Underground markets",
+     "stolen data bought and sold",
+     "amber"
+    ],
+    [
+     "phishing became common",
+     "Phishing",
+     "fake emails that work on people",
+     "violet"
+    ]
+   ],
+   "footer": [],
+   "cols": 2
+  },
+  {
+   "id": "b55",
+   "type": "cards",
+   "text": "Around twenty ten, governments came out of the shadows. A piece of malware called Stuxnet was discovered, and it turned out to be a sophisticated weapon designed to sabotage Iran's nuclear enrichment program by physically damaging centrifuges. It was widely attributed to the United States and Israel. Stuxnet showed the world that code could cause physical destruction, and that nation-states were investing in cyber capabilities on a scale no criminal could match. Around the same time, security firms began publishing detailed reports on long-running Chinese espionage campaigns that had quietly stolen intellectual property from hundreds of companies. Nation-state hacking became something every serious organization had to think about. That's Lecture Eight.",
+   "part": 1,
+   "kicker": "AROUND 2010",
+   "title": "Governments step out of the shadows",
+   "cards": [
+    [
+     "Stuxnet",
+     "Stuxnet",
+     "Malware built to sabotage Iran's nuclear centrifuges. Code that causes physical destruction.",
+     "violet"
+    ],
+    [
+     "United States and Israel",
+     "Attributed: US and Israel",
+     "",
+     "muted"
+    ],
+    [
+     "Chinese espionage campaigns",
+     "Chinese espionage",
+     "",
+     "muted"
+    ],
+    [
+     "every serious organization",
+     "Everyone's concern",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b56",
+   "type": "flow",
+   "text": "From roughly twenty thirteen onward, ransomware took over. Criminals discovered that instead of stealing data and trying to sell it, which was a lot of work, they could simply lock up a victim's files and demand payment for the key. Cryptocurrency made it possible to collect ransoms across borders, relatively anonymously. Ransomware grew from a nuisance aimed at individuals into a multibillion-dollar industry aimed squarely at businesses, hospitals, schools, and local governments.",
+   "part": 1,
+   "kicker": "2013 ONWARD",
+   "title": "Ransomware takes over",
+   "nodes": [
+    [
+     "@0.6",
+     "Lock files",
+     "no need to sell stolen data"
+    ],
+    [
+     "demand payment for the key",
+     "Demand payment",
+     "for the key"
+    ],
+    [
+     "Cryptocurrency",
+     "Crypto",
+     "collect across borders"
+    ]
+   ],
+   "footer": [
+    [
+     "multibillion-dollar industry",
+     "A multibillion-dollar industry",
+     "coral"
+    ]
+   ]
+  },
+  {
+   "id": "b57",
+   "type": "rows",
+   "text": "In twenty seventeen, a ransomware worm called WannaCry spread around the world in a single day, hitting hospitals in Britain and factories across Asia. In twenty twenty-one, a ransomware attack on Colonial Pipeline led to fuel shortages along the east coast of the United States. By the early twenty twenties, ransomware gangs operated like franchises, with developers, affiliates, negotiators, and even help desks for victims. That's Lecture Six.",
+   "part": 1,
+   "kicker": "RANSOMWARE",
+   "title": "Milestones",
+   "headers": [
+    "Year",
+    "Event",
+    ""
+   ],
+   "rows": [
+    [
+     "In twenty seventeen",
+     [
+      "2017",
+      "WannaCry circles the world in a day",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "In twenty twenty-one",
+     [
+      "2021",
+      "Colonial Pipeline: fuel shortages",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "By the early twenty twenties",
+     [
+      "2020s",
+      "Gangs run like franchises",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b58",
+   "type": "flow",
+   "text": "In the same period, attackers learned to come through the side door, by compromising trusted suppliers. In twenty twenty, it was discovered that Russian intelligence had slipped malicious code into an update for a widely used network management product called SolarWinds, which was then installed by thousands of organizations, including government agencies. You trusted your vendor, your vendor was compromised, so you were compromised. That's called a supply chain attack, and it's one reason why Verizon now finds that nearly half of breaches involve a third party.",
+   "part": 1,
+   "kicker": "2020",
+   "title": "Through the side door",
+   "nodes": [
+    [
+     "@0.6",
+     "Attackers",
+     "Russian intelligence"
+    ],
+    [
+     "called SolarWinds",
+     "Vendor update",
+     "SolarWinds, poisoned"
+    ],
+    [
+     "thousands of organizations",
+     "Customers",
+     "thousands installed it"
+    ]
+   ],
+   "footer": [
+    [
+     "supply chain attack",
+     "A supply chain attack",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "b59",
+   "type": "cards",
+   "text": "And now, in the mid twenty twenties, we have entered the era of artificial intelligence. Generative AI tools can write convincing phishing emails in any language, clone a person's voice from a few seconds of audio, and create video of an executive saying things they never said.",
+   "part": 1,
+   "kicker": "MID-2020s",
+   "title": "The AI era",
+   "cards": [
+    [
+     "@0.6",
+     "Phishing",
+     "convincing, in any language",
+     "violet"
+    ],
+    [
+     "clone a person's voice",
+     "Voice clones",
+     "from seconds of audio",
+     "violet"
+    ],
+    [
+     "create video of an executive",
+     "Deepfake video",
+     "of an executive",
+     "violet"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "b60",
+   "type": "rows",
+   "text": "More recently, AI systems have become capable of carrying out large parts of a hacking campaign on their own: scanning for weaknesses, writing the code to exploit them, and moving through a network. In late twenty twenty-five, the AI company Anthropic reported what it described as the first documented large-scale cyberattack carried out largely by AI, run by a group it assessed to be Chinese state-sponsored. And in twenty twenty-six, frontier AI systems began finding serious security flaws in widely used software, by the thousands, faster than humans could fix them, and even making progress on the mathematics behind encryption. Which is part of why, in December of twenty twenty-six, the National Security Agency told organizations to accelerate their move to new encryption. Lectures Eleven through Fourteen cover all of this.",
+   "part": 1,
+   "kicker": "THE AI ERA",
+   "title": "AI starts hacking",
+   "headers": [
+    "When",
+    "What",
+    ""
+   ],
+   "rows": [
+    [
+     "More recently",
+     [
+      "Recently",
+      "AI runs much of a hacking campaign itself",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "In late twenty twenty-five",
+     [
+      "Late 2025",
+      "First large AI-run cyberattack reported",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "And in twenty twenty-six",
+     [
+      "2026",
+      "AI finds serious flaws by the thousands",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "in December of twenty twenty-six",
+     [
+      "Dec 2026",
+      "NSA: speed up the move to new encryption",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b61",
+   "type": "takeaway",
+   "text": "Notice the pattern. Each era didn't replace the one before it. It added a layer. Viruses still exist. Worms still exist. Phishing is more effective than ever. Ransomware is still dominant. Nation-states are still active. And now AI amplifies all of it. That's why the foundations still matter. AI-powered attacks are, for the most part, old attacks done faster, cheaper, and at greater scale. If you understand the old attacks, you understand most of what AI is being used to do.",
+   "part": 1,
+   "kicker": "THE PATTERN",
+   "lines": [
+    [
+     "@0",
+     "Each era added a layer.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Nothing went away.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "AI amplifies all of it",
+     "AI amplifies all of it"
+    ],
+    [
+     "old attacks done faster",
+     "Mostly old attacks, done faster and cheaper"
+    ]
+   ]
+  },
+  {
+   "id": "b62",
+   "type": "section",
+   "text": "Part Eight. The Economics of Attack. One more lens before we get practical, because I think it's the most useful one for a business leader. Think about attackers economically.",
+   "part": 1,
+   "kicker": "PART EIGHT",
+   "title": "The Economics of Attack",
+   "subtitle": "",
+   "chips": [
+    [
+     "Think about attackers economically",
+     "Think about attackers economically"
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "id": "b63",
+   "type": "compare",
+   "text": "A professional criminal group is a business. It has costs: tools, infrastructure, staff, the risk of arrest. It has revenue: ransoms paid, money stolen, data sold. It wants the highest return on its investment, just like you do. And that means it makes choices that are, in a grim way, predictable.",
+   "part": 1,
+   "kicker": "A CRIMINAL GROUP IS A BUSINESS",
+   "title": "Costs and revenue",
+   "cols": [
+    {
+     "phrase": "It has costs",
+     "title": "Costs",
+     "sub": "",
+     "color": "coral",
+     "items": [
+      [
+       "tools, infrastructure",
+       "Tools and infrastructure"
+      ],
+      [
+       "staff",
+       "Staff"
+      ],
+      [
+       "the risk of arrest",
+       "Risk of arrest"
+      ]
+     ]
+    },
+    {
+     "phrase": "It has revenue",
+     "title": "Revenue",
+     "sub": "",
+     "color": "teal",
+     "items": [
+      [
+       "ransoms paid",
+       "Ransoms paid"
+      ],
+      [
+       "money stolen",
+       "Money stolen"
+      ],
+      [
+       "data sold",
+       "Data sold"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b64",
+   "type": "rows",
+   "text": "First, criminals prefer cheap, repeatable attacks. Sending a million phishing emails costs almost nothing. Scanning the entire internet for a particular unpatched weakness costs almost nothing. Trying stolen passwords against login pages costs almost nothing. These attacks have a low success rate, but at scale, a low success rate is plenty. Second, criminals prefer victims who will pay. That's why ransomware gangs have historically gone after hospitals, schools, local governments, and businesses whose operations can't stop: organizations under heavy pressure to get back online quickly. It's also why they research how much cyber insurance a victim has, and price their ransom demand accordingly. Third, criminals avoid unnecessary risk. Many ransomware groups avoid attacking targets in their own countries, which keeps their own governments relaxed about them. Many back away from targets that seem likely to draw intense law enforcement attention.",
+   "part": 1,
+   "kicker": "PREDICTABLE CHOICES",
+   "title": "How criminals choose",
+   "headers": [
+    "#",
+    "Preference",
+    ""
+   ],
+   "rows": [
+    [
+     "First, criminals prefer cheap",
+     [
+      "1",
+      "Cheap, repeatable attacks at scale",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Second, criminals prefer victims who will pay",
+     [
+      "2",
+      "Victims who will pay, and fast",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Third, criminals avoid unnecessary risk",
+     [
+      "3",
+      "No unnecessary risk",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b65",
+   "type": "rows",
+   "text": "Here's the practical takeaway. Every defensive measure you put in place raises the attacker's cost. Multi-factor authentication means a stolen password isn't enough. Updated software means the cheap scanning attack fails. Good backups mean the ransom demand loses its power. Trained employees mean the phishing email gets reported instead of clicked. None of these makes you invulnerable. But each one moves you from the \"cheap and easy\" pile into the \"not worth it, try the next one\" pile. And for the great majority of criminal operations, that's where you want to be.",
+   "part": 1,
+   "kicker": "THE PRACTICAL TAKEAWAY",
+   "title": "Every defense raises their cost",
+   "headers": [
+    "Defense",
+    "What it breaks",
+    ""
+   ],
+   "rows": [
+    [
+     "Multi-factor authentication",
+     [
+      "MFA",
+      "A stolen password isn't enough",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Updated software",
+     [
+      "Updates",
+      "The cheap scanning attack fails",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Good backups",
+     [
+      "Backups",
+      "The ransom loses its power",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Trained employees",
+     [
+      "Training",
+      "Phishing gets reported, not clicked",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": [
+    [
+     "not worth it, try the next one",
+     "Into the \"not worth it\" pile",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "b66",
+   "type": "compare",
+   "text": "Nation-state attackers are different. They have bigger budgets and more patience, and if they truly want into your company specifically, they may well get in. For that threat, the goal shifts from keeping them out entirely to detecting them quickly and limiting what they can reach. We'll cover that in Lectures Eight and Nine.",
+   "part": 1,
+   "kicker": "NATION-STATES ARE DIFFERENT",
+   "title": "Bigger budgets, more patience",
+   "cols": [
+    {
+     "phrase": "@0",
+     "title": "Criminals",
+     "sub": "keep them out",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "@0.6",
+     "title": "Nation-states",
+     "sub": "detect fast, limit reach",
+     "color": "violet",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b67",
+   "type": "section",
+   "text": "Part Nine. Attack Surface and Attack Vectors. Two more terms, both very useful for thinking like an attacker.",
+   "part": 1,
+   "kicker": "PART NINE",
+   "title": "Attack Surface and Attack Vectors",
+   "subtitle": "",
+   "chips": [
+    [
+     "Two more terms",
+     "Two more terms"
+    ]
+   ],
+   "size": 84
+  },
+  {
+   "id": "b68",
+   "type": "cards",
+   "text": "Your attack surface is the sum of every point where an attacker could try to get in. Every computer connected to the internet. Every employee email address. Every account on every cloud service. Every vendor with access to your systems. Every website, every app, every printer, every smart thermostat. Every person who can be phoned and persuaded.",
+   "part": 1,
+   "kicker": "ATTACK SURFACE",
+   "title": "Every point where they could try to get in",
+   "cards": [
+    [
+     "Every computer connected",
+     "Online computers",
+     "",
+     "teal"
+    ],
+    [
+     "Every employee email address",
+     "Email addresses",
+     "",
+     "teal"
+    ],
+    [
+     "Every account on every cloud service",
+     "Cloud accounts",
+     "",
+     "teal"
+    ],
+    [
+     "Every vendor with access",
+     "Vendor access",
+     "",
+     "teal"
+    ],
+    [
+     "every printer",
+     "Printers, gadgets",
+     "",
+     "teal"
+    ],
+    [
+     "Every person who can be phoned",
+     "People, by phone",
+     "",
+     "teal"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "b69",
+   "type": "takeaway",
+   "text": "When you think about it this way, you'll notice something uncomfortable. Your attack surface grows every time your business adopts a new tool. Every new software subscription, every new remote employee, every new integration between systems adds surface. That doesn't mean you shouldn't adopt new tools. It means every new tool should come with a little question: what did this just add to our attack surface, and is it worth it?",
+   "part": 1,
+   "kicker": "IT KEEPS GROWING",
+   "lines": [
+    [
+     "@0",
+     "Every new tool adds surface.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "Every new software subscription",
+     "New subscriptions, remote staff, integrations"
+    ],
+    [
+     "what did this just add",
+     "Ask: what did this add, and is it worth it?"
+    ]
+   ]
+  },
+  {
+   "id": "b70",
+   "type": "bullets",
+   "text": "One of the simplest and most effective things you can do is reduce attack surface. Turn off services you don't use. Close accounts for people who have left. Cancel the software trial from two years ago that still has access to your files.",
+   "part": 1,
+   "kicker": "SHRINK IT",
+   "title": "Reduce your attack surface",
+   "items": [
+    [
+     "Turn off services",
+     "Turn off services you don't use",
+     "teal"
+    ],
+    [
+     "Close accounts",
+     "Close accounts of people who left",
+     "teal"
+    ],
+    [
+     "Cancel the software trial",
+     "Cancel the forgotten software trial",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b71",
+   "type": "cards",
+   "text": "An attack vector, sometimes called a threat vector, is a specific route an attacker uses to get in. A phishing email is an attack vector. An unpatched server is an attack vector. A stolen password used on your remote access system is an attack vector. A malicious USB drive left in your parking lot is an attack vector. If the attack surface is the whole wall of your castle, an attack vector is one particular ladder.",
+   "part": 1,
+   "kicker": "ATTACK VECTOR",
+   "title": "One particular ladder",
+   "cards": [
+    [
+     "specific route an attacker uses",
+     "Attack vector",
+     "A specific route an attacker uses to get in. Also called a threat vector.",
+     "amber"
+    ],
+    [
+     "phishing email",
+     "Phishing email",
+     "",
+     "muted"
+    ],
+    [
+     "unpatched server",
+     "Unpatched server",
+     "",
+     "muted"
+    ],
+    [
+     "malicious USB drive",
+     "USB in the parking lot",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b72",
+   "type": "rows",
+   "text": "When security people investigate an incident, one of the first questions they ask is \"What was the initial attack vector?\" In other words, how did they get in? Verizon's data, which I mentioned earlier, is essentially a giant statistical summary of initial attack vectors, and the top answers year after year are depressingly familiar: stolen or guessed passwords, tricking people, and exploiting software that wasn't updated.",
+   "part": 1,
+   "kicker": "THE INITIAL ATTACK VECTOR",
+   "title": "How did they get in?",
+   "headers": [
+    "#",
+    "Top answers, year after year",
+    ""
+   ],
+   "rows": [
+    [
+     "@0.6",
+     [
+      "1",
+      "Stolen or guessed passwords",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "tricking people",
+     [
+      "2",
+      "Tricking people",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "exploiting software that wasn't updated",
+     [
+      "3",
+      "Software that wasn't updated",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b73",
+   "type": "section",
+   "text": "Part Ten. Threat Modeling for Chief Executives. Now let's put this together into a practical tool. It's called a threat model.",
+   "part": 1,
+   "kicker": "PART TEN",
+   "title": "Threat Modeling for Chief Executives",
+   "subtitle": "",
+   "chips": [
+    [
+     "a threat model",
+     "The threat model"
+    ]
+   ],
+   "size": 80
+  },
+  {
+   "id": "b74",
+   "type": "rows",
+   "text": "That sounds technical, but at its heart, a threat model is just a structured conversation. Security engineers have elaborate methods for it, but the version that matters for you is four questions. I'd encourage you to literally write them down and walk through them with your leadership team and whoever handles your IT.",
+   "part": 1,
+   "kicker": "A STRUCTURED CONVERSATION",
+   "title": "Four questions",
+   "headers": [
+    "#",
+    "Question",
+    ""
+   ],
+   "rows": [
+    [
+     "@0.6",
+     [
+      "1",
+      "What do we have that's valuable?",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "four questions",
+     [
+      "2",
+      "Who would want it?",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "four questions",
+     [
+      "3",
+      "How could they get it?",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "four questions",
+     [
+      "4",
+      "What would it cost us?",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b75",
+   "type": "cards",
+   "text": "Question one: What do we have that's valuable? These are sometimes called your crown jewels. For most businesses, the list includes money, meaning your bank accounts and payment processes; data about customers, patients, or employees; intellectual property such as designs, formulas, source code, pricing models; and operations, the systems you need to stay open for business. Be specific. Not \"our data,\" but \"our client files in the document management system,\" \"our payroll in the payroll provider,\" \"the production scheduling system on the factory floor.\"",
+   "part": 1,
+   "kicker": "QUESTION 1",
+   "title": "What do we have that's valuable?",
+   "cards": [
+    [
+     "@0.6",
+     "Money",
+     "bank accounts, payments",
+     "amber"
+    ],
+    [
+     "data about customers",
+     "Data",
+     "customers, patients, staff",
+     "amber"
+    ],
+    [
+     "intellectual property",
+     "IP",
+     "designs, code, pricing",
+     "amber"
+    ],
+    [
+     "and operations",
+     "Operations",
+     "systems to stay open",
+     "amber"
+    ]
+   ],
+   "footer": [
+    [
+     "Be specific",
+     "Be specific: not \"our data\"",
+     "teal"
+    ]
+   ],
+   "cols": 4
+  },
+  {
+   "id": "b76",
+   "type": "rows",
+   "text": "Question two: Who would want it, and what would they do with it? Think about the threat actors we discussed. A criminal wants your money, or wants to lock up your operations so you'll pay to get them back, or wants your customers' personal data to resell. A competitor or a nation-state might want your intellectual property. An insider might want the customer list. Some of your crown jewels are valuable to criminals, some to spies, some to nobody but you.",
+   "part": 1,
+   "kicker": "QUESTION 2",
+   "title": "Who would want it?",
+   "headers": [
+    "Who",
+    "Wants",
+    ""
+   ],
+   "rows": [
+    [
+     "A criminal wants",
+     [
+      "Criminals",
+      "Money, leverage, resellable data",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "competitor or a nation-state",
+     [
+      "Rivals, states",
+      "Intellectual property",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "An insider might want",
+     [
+      "Insiders",
+      "The customer list",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b77",
+   "type": "bullets",
+   "text": "Question three: How could they get it? This is where you think like an attacker. If I wanted to steal money from this company, how would I do it? Probably by impersonating a vendor and sending a fake invoice, or by breaking into the email of the person who approves payments. If I wanted to lock up operations, how would I do it? Probably by getting someone to click a malicious link, or by finding a server that hasn't been updated, and then spreading from there. If I wanted the customer list, who has access to it, and how are they protected?",
+   "part": 1,
+   "kicker": "QUESTION 3",
+   "title": "How could they get it?",
+   "items": [
+    [
+     "@0.6",
+     "Money: a fake invoice, a hacked approver",
+     "coral"
+    ],
+    [
+     "lock up operations",
+     "Operations: a bad link, an unpatched server",
+     "coral"
+    ],
+    [
+     "customer list, who has access",
+     "The customer list: who has access?",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b78",
+   "type": "compare",
+   "text": "Question four: What would it cost us, and what are we going to do about it? This brings us back to risk. For each scenario, how likely is it, and how bad would it be? A week of downtime might cost you so much in revenue and reputation that it threatens the company. A leaked marketing plan might be embarrassing but survivable. Then you decide: reduce, transfer, avoid, or accept.",
+   "part": 1,
+   "kicker": "QUESTION 4",
+   "title": "What would it cost us?",
+   "cols": [
+    {
+     "phrase": "@0.6",
+     "title": "Downtime",
+     "sub": "could threaten the company",
+     "color": "coral",
+     "items": []
+    },
+    {
+     "phrase": "A leaked marketing plan",
+     "title": "Leaked plan",
+     "sub": "embarrassing, survivable",
+     "color": "muted",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "reduce, transfer, avoid, or accept",
+     "Reduce \u00b7 Transfer \u00b7 Avoid \u00b7 Accept",
+     "teal"
+    ]
+   ]
+  },
+  {
+   "id": "b79",
+   "type": "rows",
+   "text": "Here's a short example. Imagine a regional accounting firm with forty employees. Crown jewels: client tax records, which are full of Social Security numbers and financial details; the firm's own bank accounts; and the ability to operate during tax season. Who wants them? Criminals, primarily. Tax records are gold for identity theft and fraudulent tax refunds. A firm that can't operate in March is a firm that will pay a ransom quickly. How could they get in? Phishing emails that look like they're from clients, sent during the busiest season. Passwords reused from breached websites. A remote access system set up during the pandemic and never reviewed. What would it cost? Potentially the firm itself. Regulators, lawsuits, lost clients.",
+   "part": 1,
+   "kicker": "EXAMPLE",
+   "title": "A 40-person accounting firm",
+   "headers": [
+    "Question",
+    "Answer",
+    ""
+   ],
+   "rows": [
+    [
+     "Crown jewels:",
+     [
+      "Crown jewels",
+      "Client tax records, bank accounts, tax season",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Who wants them?",
+     [
+      "Who wants them",
+      "Criminals: identity theft, fast ransoms",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "How could they get in?",
+     [
+      "How they get in",
+      "Phishing, reused passwords, old remote access",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "What would it cost?",
+     [
+      "The cost",
+      "Potentially the firm itself",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "b80",
+   "type": "bullets",
+   "text": "So the firm decides: require strong second-factor logins on every account, back up client files in a way ransomware can't touch, train staff during the run-up to tax season, and buy cyber insurance to transfer some of the remaining financial risk.",
+   "part": 1,
+   "kicker": "THE FIRM DECIDES",
+   "title": "Four moves",
+   "items": [
+    [
+     "strong second-factor logins",
+     "Second-factor logins on every account",
+     "teal"
+    ],
+    [
+     "back up client files",
+     "Backups ransomware can't touch",
+     "teal"
+    ],
+    [
+     "train staff",
+     "Train staff before tax season",
+     "teal"
+    ],
+    [
+     "buy cyber insurance",
+     "Cyber insurance for what's left",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b81",
+   "type": "takeaway",
+   "text": "That's a threat model. No engineering degree required. Just clear thinking, and the willingness to imagine the worst.",
+   "part": 1,
+   "kicker": "THAT'S A THREAT MODEL",
+   "lines": [
+    [
+     "@0",
+     "No engineering degree required.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Just clear thinking.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "imagine the worst",
+     "And the willingness to imagine the worst"
+    ]
+   ]
+  },
+  {
+   "id": "b82",
+   "type": "section",
+   "text": "Part Eleven. The Vocabulary of Incidents. Let me give you a few more words that you'll hear constantly in news coverage and in conversations with insurers and lawyers. The differences between them matter, sometimes legally.",
+   "part": 1,
+   "kicker": "PART ELEVEN",
+   "title": "The Vocabulary of Incidents",
+   "subtitle": "",
+   "chips": [
+    [
+     "sometimes legally",
+     "The differences matter, sometimes legally"
+    ]
+   ],
+   "size": 100
+  },
+  {
+   "id": "b83",
+   "type": "compare",
+   "text": "A cyber incident, or security incident, is any event that actually or potentially harms the security of your systems or data. A malware infection on one laptop is an incident. An employee falling for a phishing email is an incident. Incidents can be large or small. A data breach is more specific. It's a confirmed incident in which data was actually seen or taken by someone who wasn't authorized. Not every incident is a breach. If an attacker got into an employee's laptop but you can show they never touched any sensitive data, you may have an incident but not a breach.",
+   "part": 1,
+   "kicker": "INCIDENT VS. BREACH",
+   "title": "Not the same thing",
+   "cols": [
+    {
+     "phrase": "A cyber incident",
+     "title": "Incident",
+     "sub": "harms or could harm security",
+     "color": "teal",
+     "items": [
+      [
+       "malware infection on one laptop",
+       "Malware on one laptop"
+      ],
+      [
+       "falling for a phishing email",
+       "A clicked phishing email"
+      ]
+     ]
+    },
+    {
+     "phrase": "A data breach is more specific",
+     "title": "Breach",
+     "sub": "data actually seen or taken",
+     "color": "coral",
+     "items": [
+      [
+       "Not every incident is a breach",
+       "Not every incident is a breach"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b84",
+   "type": "takeaway",
+   "text": "This distinction matters a great deal because breaches, especially of personal information, can trigger legal notification requirements, meaning you must tell affected people and sometimes regulators, within specific deadlines. You never want to be the executive who casually says \"we've been breached\" in an email before your lawyer has determined whether, legally, you have.",
+   "part": 1,
+   "kicker": "WHY IT MATTERS",
+   "lines": [
+    [
+     "@0",
+     "Breaches can trigger legal deadlines.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "notification requirements",
+     "Notify affected people, sometimes regulators"
+    ],
+    [
+     "You never want to be the executive",
+     "Let your lawyer decide if it's a breach"
+    ]
+   ]
+  },
+  {
+   "id": "b85",
+   "type": "compare",
+   "text": "You'll also hear the related terms data leak and data exposure. A data exposure is when data was left accessible, say, in an unprotected online folder, whether or not anyone actually grabbed it. A data leak usually means the data actually got out, sometimes through carelessness rather than attack. The terms get used loosely, but now you know the shades of meaning.",
+   "part": 1,
+   "kicker": "SHADES OF MEANING",
+   "title": "Exposure vs. leak",
+   "cols": [
+    {
+     "phrase": "A data exposure",
+     "title": "Exposure",
+     "sub": "left accessible, maybe not taken",
+     "color": "amber",
+     "items": []
+    },
+    {
+     "phrase": "A data leak",
+     "title": "Leak",
+     "sub": "the data actually got out",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "b86",
+   "type": "section",
+   "text": "Part Twelve. In the Boardroom. Every lecture in this course will end with a section I'm calling In the Boardroom, where I translate the ideas into actions and questions for you as a leader.",
+   "part": 1,
+   "kicker": "PART TWELVE",
+   "title": "In the Boardroom",
+   "subtitle": "",
+   "chips": [
+    [
+     "actions and questions",
+     "Actions and questions for leaders"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "b87",
+   "type": "takeaway",
+   "text": "Here's today's. Security is not a technical problem that you delegate entirely to IT. It's a business risk, like financial risk or legal risk, and it needs a business owner. That owner, ultimately, is you. You don't need to configure the firewall. But you do need to know what your crown jewels are, who's responsible for protecting them, and how you'd know if something went wrong.",
+   "part": 1,
+   "kicker": "SECURITY IS A BUSINESS RISK",
+   "lines": [
+    [
+     "@0",
+     "It needs a business owner.",
+     "teal"
+    ],
+    [
+     "@0",
+     "That owner is you.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "know what your crown jewels are",
+     "Know your crown jewels"
+    ],
+    [
+     "who's responsible",
+     "Know who protects them"
+    ],
+    [
+     "how you'd know",
+     "Know how you'd find out"
+    ]
+   ]
+  },
+  {
+   "id": "b88",
+   "type": "takeaway",
+   "text": "Here are five questions to ask your IT lead or provider this week. One. What are our crown jewels, and where exactly do they live? If the answer is vague, that's your first project.",
+   "part": 1,
+   "kicker": "ASK YOUR IT LEAD \u00b7 QUESTION 1 OF 5",
+   "lines": [
+    [
+     "@0",
+     "What are our crown jewels,",
+     "text"
+    ],
+    [
+     "@0",
+     "and where exactly do they live?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "If the answer is vague",
+     "Vague answer? That's your first project."
+    ]
+   ]
+  },
+  {
+   "id": "b89",
+   "type": "takeaway",
+   "text": "Two. If our main systems were locked up by ransomware tomorrow morning, how long would it take to get back up and running, and how do we know? Listen carefully to the \"how do we know\" part. A backup that has never been tested is a hope, not a plan.",
+   "part": 1,
+   "kicker": "QUESTION 2 OF 5",
+   "lines": [
+    [
+     "@0",
+     "If ransomware hit tomorrow,",
+     "text"
+    ],
+    [
+     "@0",
+     "how long to recover? How do we know?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "A backup that has never been tested",
+     "An untested backup is a hope, not a plan"
+    ]
+   ]
+  },
+  {
+   "id": "b90",
+   "type": "takeaway",
+   "text": "Three. Do we require a second form of verification, beyond a password, for email, for remote access, and for our financial systems? We'll explain this in detail in Lecture Four, but the short version is that it's one of the most effective protections that exists.",
+   "part": 1,
+   "kicker": "QUESTION 3 OF 5",
+   "lines": [
+    [
+     "@0",
+     "Do we require a second factor",
+     "text"
+    ],
+    [
+     "@0",
+     "for email, remote access and finance?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "one of the most effective protections",
+     "Among the most effective protections (Lecture 4)"
+    ]
+   ]
+  },
+  {
+   "id": "b91",
+   "type": "takeaway",
+   "text": "Four. How quickly do we install security updates on our computers and on anything connected to the internet? The honest answer at many small companies is \"when someone gets around to it.\" That's not good enough, and Lecture Five will explain why.",
+   "part": 1,
+   "kicker": "QUESTION 4 OF 5",
+   "lines": [
+    [
+     "@0",
+     "How quickly do we install",
+     "text"
+    ],
+    [
+     "@0",
+     "security updates?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "when someone gets around to it",
+     "\"When someone gets around to it\" isn't enough"
+    ]
+   ]
+  },
+  {
+   "id": "b92",
+   "type": "takeaway",
+   "text": "Five. If an employee clicks on something they shouldn't, who do they tell, and will they be punished for telling? You want people to report mistakes immediately and without fear. A culture where mistakes get hidden is a culture where small incidents become catastrophes.",
+   "part": 1,
+   "kicker": "QUESTION 5 OF 5",
+   "lines": [
+    [
+     "@0",
+     "If someone clicks something bad,",
+     "text"
+    ],
+    [
+     "@0",
+     "who do they tell, without fear?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "A culture where mistakes get hidden",
+     "Hidden mistakes become catastrophes"
+    ]
+   ]
+  },
+  {
+   "id": "b93",
+   "type": "bullets",
+   "text": "And here's the short list of basic measures I promised, the ones that stop a large share of opportunistic attacks. Turn on multi-factor authentication everywhere you can. Keep software updated, especially anything facing the internet. Keep backups that are separate from your main systems and test them. Train your people to recognize scams and to verify any request to move money by calling a known phone number. And know who to call when something goes wrong. We'll unpack each of these as the course goes on. Many of the most damaging attacks in recent history would have been stopped by one item on that list.",
+   "part": 1,
+   "kicker": "THE SHORT LIST",
+   "title": "The basics that stop most attacks",
+   "footer": [],
+   "items": [
+    [
+     "@0.6",
+     "Multi-factor authentication everywhere",
+     "teal"
+    ],
+    [
+     "Keep software updated",
+     "Updated software, especially internet-facing",
+     "teal"
+    ],
+    [
+     "Keep backups",
+     "Separate, tested backups",
+     "teal"
+    ],
+    [
+     "Train your people",
+     "People trained to verify payment requests",
+     "teal"
+    ],
+    [
+     "know who to call",
+     "Know who to call",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "b94",
+   "type": "section",
+   "text": "Part Thirteen. Lecture in Review. Before we run through the vocabulary, let me pull this lecture together into five big ideas.",
+   "part": 1,
+   "kicker": "PART THIRTEEN",
+   "title": "Lecture in Review",
+   "subtitle": "",
+   "chips": [
+    [
+     "five big ideas",
+     "Five big ideas"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "b95",
+   "type": "rows",
+   "text": "First, security isn't a yes-or-no question. It's about protecting three things, confidentiality, integrity, and availability, and different parts of your business care about each of them differently. Second, keep threat, vulnerability, and risk distinct. Threats are largely outside your control. Vulnerabilities are largely within it. And risk, likelihood times impact, is what leadership manages, by deciding what to reduce, transfer, avoid, or accept. Third, most attacks on businesses your size are opportunistic and automated. Attackers aren't asking who you are; they're checking whose doors are open. Being small makes you easy, not invisible. Fourth, attackers are economically rational. Every basic control you add raises their cost and pushes you toward the \"not worth it\" pile. And fifth, each era of cyber threats added a layer without removing the ones before it. AI amplifies old attacks more than it invents new ones, which is why the foundations in this course still matter.",
+   "part": 1,
+   "kicker": "LECTURE IN REVIEW",
+   "title": "Five big ideas",
+   "headers": [
+    "#",
+    "Idea",
+    ""
+   ],
+   "rows": [
+    [
+     "First, security",
+     [
+      "1",
+      "Protect confidentiality, integrity, availability",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Second, keep threat",
+     [
+      "2",
+      "Keep threat, vulnerability and risk distinct",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Third, most attacks",
+     [
+      "3",
+      "Most attacks are opportunistic: small means easy",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fourth, attackers",
+     [
+      "4",
+      "Attackers are economic: raise their cost",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "And fifth, each era",
+     [
+      "5",
+      "AI amplifies old attacks: foundations matter",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "b96",
+   "type": "takeaway",
+   "text": "If you do one thing this week, sit down with your leadership team and write down your crown jewels: what they are, where they live, and who would want them. That single page is the beginning of every good security program.",
+   "part": 1,
+   "kicker": "DO ONE THING THIS WEEK",
+   "lines": [
+    [
+     "@0",
+     "Write down your crown jewels.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "what they are",
+     "What they are"
+    ],
+    [
+     "where they live",
+     "Where they live"
+    ],
+    [
+     "who would want them",
+     "Who would want them"
+    ]
+   ]
+  },
+  {
+   "id": "b97",
+   "type": "section",
+   "text": "Part Fourteen. Words to Know. Let's close by running through today's vocabulary. Repeat these to yourself if you like.",
+   "part": 1,
+   "kicker": "PART FOURTEEN",
+   "title": "Words to Know",
+   "subtitle": "",
+   "chips": [
+    [
+     "Repeat these to yourself",
+     "Repeat them to yourself"
+    ]
+   ],
+   "size": 150
+  },
+  {
+   "id": "w01",
+   "type": "term",
+   "text": "Cybersecurity. Protecting computers, networks, data, and the people who use them from attack, damage, or unauthorized access.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 1 OF 16",
+   "term": "Cybersecurity",
+   "definition": "Protecting computers, networks, data, and the people who use them from attack, damage, or unauthorized access."
+  },
+  {
+   "id": "w02",
+   "type": "term",
+   "text": "The CIA triad. Confidentiality, integrity, and availability, the three things security protects. Confidentiality means only authorized people can see information. Integrity means information is accurate and untampered. Availability means systems work when you need them.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 2 OF 16",
+   "term": "The CIA triad",
+   "definition": "Confidentiality, integrity, and availability, the three things security protects. Confidentiality means only authorized people can see information. Integrity means information is accurate and untampered. Availability means systems work when you need them."
+  },
+  {
+   "id": "w03",
+   "type": "term",
+   "text": "Threat. Anyone or anything that could cause harm.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 3 OF 16",
+   "term": "Threat",
+   "definition": "Anyone or anything that could cause harm."
+  },
+  {
+   "id": "w04",
+   "type": "term",
+   "text": "Vulnerability. A weakness a threat could take advantage of.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 4 OF 16",
+   "term": "Vulnerability",
+   "definition": "A weakness a threat could take advantage of."
+  },
+  {
+   "id": "w05",
+   "type": "term",
+   "text": "Risk. The likelihood that a threat exploits a vulnerability, times how bad the damage would be.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 5 OF 16",
+   "term": "Risk",
+   "definition": "The likelihood that a threat exploits a vulnerability, times how bad the damage would be."
+  },
+  {
+   "id": "w06",
+   "type": "term",
+   "text": "Threat actor. The person or group behind an attack. The main types are cybercriminals, nation-state actors, hacktivists, and insiders.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 6 OF 16",
+   "term": "Threat actor",
+   "definition": "The person or group behind an attack. The main types are cybercriminals, nation-state actors, hacktivists, and insiders."
+  },
+  {
+   "id": "w07",
+   "type": "term",
+   "text": "Insider threat. Harm, intentional or accidental, caused by someone with legitimate access.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 7 OF 16",
+   "term": "Insider threat",
+   "definition": "Harm, intentional or accidental, caused by someone with legitimate access."
+  },
+  {
+   "id": "w08",
+   "type": "term",
+   "text": "Hacker. Someone skilled at making technology do unintended things. A black hat is a criminal, a white hat is ethical and works with permission, and a gray hat is in between.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 8 OF 16",
+   "term": "Hacker",
+   "definition": "Someone skilled at making technology do unintended things. A black hat is a criminal, a white hat is ethical and works with permission, and a gray hat is in between."
+  },
+  {
+   "id": "w09",
+   "type": "term",
+   "text": "Hacktivist. An attacker driven by a political or social cause.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 9 OF 16",
+   "term": "Hacktivist",
+   "definition": "An attacker driven by a political or social cause."
+  },
+  {
+   "id": "w10",
+   "type": "term",
+   "text": "Attack surface. All the points where an attacker could try to get in.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 10 OF 16",
+   "term": "Attack surface",
+   "definition": "All the points where an attacker could try to get in."
+  },
+  {
+   "id": "w11",
+   "type": "term",
+   "text": "Attack vector, also called threat vector. The specific route an attacker uses.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 11 OF 16",
+   "term": "Attack vector, also called threat vector",
+   "definition": "The specific route an attacker uses."
+  },
+  {
+   "id": "w12",
+   "type": "term",
+   "text": "Defense in depth. Layered defenses so that one failure isn't fatal.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 12 OF 16",
+   "term": "Defense in depth",
+   "definition": "Layered defenses so that one failure isn't fatal."
+  },
+  {
+   "id": "w13",
+   "type": "term",
+   "text": "Threat model. A structured way of asking what we have, who wants it, how they could get it, and what it would cost.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 13 OF 16",
+   "term": "Threat model",
+   "definition": "A structured way of asking what we have, who wants it, how they could get it, and what it would cost."
+  },
+  {
+   "id": "w14",
+   "type": "term",
+   "text": "Cyber incident. An event that harms or could harm security.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 14 OF 16",
+   "term": "Cyber incident",
+   "definition": "An event that harms or could harm security."
+  },
+  {
+   "id": "w15",
+   "type": "term",
+   "text": "Data breach. A confirmed incident where data was accessed or taken by someone unauthorized.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 15 OF 16",
+   "term": "Data breach",
+   "definition": "A confirmed incident where data was accessed or taken by someone unauthorized."
+  },
+  {
+   "id": "w16",
+   "type": "term",
+   "text": "Risk management. Deciding, for each risk, whether to reduce it, transfer it, avoid it, or accept it.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 16 OF 16",
+   "term": "Risk management",
+   "definition": "Deciding, for each risk, whether to reduce it, transfer it, avoid it, or accept it."
+  },
+  {
+   "id": "b98",
+   "type": "bullets",
+   "text": "In the next lecture, we're going to open up the hood of the internet itself. How does a message actually get from your laptop to a website on the other side of the world? Where along that journey is trust assumed and never checked? And how have attackers learned to exploit those assumptions, sometimes taking down entire regions of the internet in the process? It's a little more technical than today, but I promise to keep it grounded, and you'll come away understanding words like packet, port, DNS, and firewall well enough to explain them to someone else.",
+   "part": 1,
+   "kicker": "NEXT: LECTURE 2",
+   "title": "Under the hood of the internet",
+   "items": [
+    [
+     "How does a message actually get",
+     "How does a message cross the world?",
+     "teal"
+    ],
+    [
+     "Where along that journey is trust assumed",
+     "Where is trust assumed, and never checked?",
+     "amber"
+    ],
+    [
+     "how have attackers learned",
+     "How attackers exploit those assumptions",
+     "coral"
+    ],
+    [
+     "words like packet",
+     "Packet \u00b7 Port \u00b7 DNS \u00b7 Firewall",
+     "violet"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "b99",
+   "type": "takeaway",
+   "text": "Until then, try one thing. Walk around your business, physically or in your head, and look at it the way a burglar would. Where are the doors? Which ones are locked? And which ones did you just assume were locked? Thank you for listening. I'll see you in Lecture Two.",
+   "part": 1,
+   "kicker": "UNTIL THEN",
+   "lines": [
+    [
+     "@0",
+     "Walk your business like a burglar.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "Where are the doors",
+     "Where are the doors?"
+    ],
+    [
+     "Which ones are locked",
+     "Which ones are locked?"
+    ],
+    [
+     "assume were locked",
+     "Which did you just assume were locked?"
+    ]
+   ]
+  }
+ ]
+}

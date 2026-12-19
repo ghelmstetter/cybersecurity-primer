@@ -62,7 +62,7 @@ def footer(ctx, t, sc, d, y=None):
 def t_section(ctx, t, d, sc):
     p = prog(t, 0.2, 0.9)
     text(ctx, sc["kicker"], W / 2, 330, 26, TEAL, p, bold=True, align="center")
-    big = 190 if len(sc["title"]) < 8 else 140
+    big = sc.get("size") or (190 if len(sc["title"]) < 8 else 140)
     text(ctx, sc["title"], W / 2, 520 + 30 * (1 - p), big, TEXT, p, bold=True, align="center")
     q = prog(t, 0.9, 0.8)
     text(ctx, sc["subtitle"], W / 2, 620, 40, MUTED, q, align="center")
@@ -100,6 +100,7 @@ def t_compare(ctx, t, d, sc):
             q = 1.0 if ph.startswith("@") else ap(t, sc, ph, d)
             text(ctx, lab, x + 50 + 20 * (1 - q), y, 40, TEXT, q * p, bold=True)
             y += 80
+    footer(ctx, t, sc, d)
 
 
 def t_cards(ctx, t, d, sc):
@@ -371,7 +372,20 @@ def t_title(ctx, t, d, sc):
         x += w + 30
 
 
-TEMPL = {"title": t_title, "section": t_section, "compare": t_compare, "cards": t_cards, "code": t_code, "flow": t_flow,
+def t_term(ctx, t, d, sc):
+    """Words to Know card: the term, then its definition (both from the scene's text unless given)."""
+    p = prog(t, 0.15, 0.7)
+    text(ctx, sc["kicker"], 160, 300, 28, TEAL, p, bold=True)
+    size = 96 if len(sc["term"]) < 22 else 72
+    text(ctx, sc["term"], 160, 440 + 20 * (1 - p), size, TEXT, p, bold=True)
+    q = prog(t, 0.6, 0.8)
+    y = 560
+    for ln in wrap(ctx, sc["definition"], 44, 1600):
+        text(ctx, ln, 160, y + 20 * (1 - q), 44, MUTED, q)
+        y += 64
+
+
+TEMPL = {"term": t_term, "title": t_title, "section": t_section, "compare": t_compare, "cards": t_cards, "code": t_code, "flow": t_flow,
          "bullets": t_bullets, "rows": t_rows, "takeaway": t_takeaway, "breakdown": t_breakdown, "journey": t_journey}
 
 
