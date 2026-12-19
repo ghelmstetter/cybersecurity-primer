@@ -56,7 +56,7 @@ cuts.append(len(a) / sr)
 timing = {}
 def phrases(s):
     out = []
-    for key in ("chips", "items", "cards", "footer", "nodes", "rows", "bullets", "lines", "highlights", "parts"):
+    for key in ("groups", "chips", "items", "cards", "footer", "nodes", "rows", "bullets", "lines", "highlights", "parts"):
         out += [it[0] for it in s.get(key, [])]
     for c in s.get("cols", []) if isinstance(s.get("cols"), list) else []:
         out += [c["phrase"]] + [it[0] for it in c["items"]]

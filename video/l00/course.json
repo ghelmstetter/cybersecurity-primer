@@ -2,11 +2,10 @@
  "scenes": [
   {
    "id": "a01",
-   "type": "section",
+   "type": "title",
    "text": "Lecture Zero. Welcome to the Course. Welcome to Locks, Keys, and Machines That Think. This is a short introduction, just a few minutes long, to tell you what this course is, who it's for, and how to get the most out of it. Then you'll be ready for Lecture One.",
-   "kicker": "LOCKS, KEYS, AND MACHINES THAT THINK",
+   "kicker": "LECTURE 0 \u00b7 WELCOME TO THE COURSE",
    "title": "Lecture 0",
-   "subtitle": "Welcome to the course",
    "chips": [
     [
      "what this course is",
@@ -21,7 +20,25 @@
      "How to use it"
     ]
    ],
-   "part": 1
+   "part": 1,
+   "groups": [
+    [
+     "Locks,",
+     "Locks,",
+     0
+    ],
+    [
+     "Keys,",
+     "Keys,",
+     0
+    ],
+    [
+     "and Machines That Think",
+     "and Machines That Think",
+     1
+    ]
+   ],
+   "subtitle": "Cybersecurity for people who run businesses"
   },
   {
    "id": "a02",

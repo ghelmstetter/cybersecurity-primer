@@ -338,7 +338,40 @@ def t_journey(ctx, t, d, sc):
         text(ctx, "Maria · urgent care · chest pain", W / 2, 900, 34, MUTED, prog(t, 0.3) if k == 0 else 1, align="center")
 
 
-TEMPL = {"section": t_section, "compare": t_compare, "cards": t_cards, "code": t_code, "flow": t_flow,
+def t_title(ctx, t, d, sc):
+    """Show title card: kicker first, then the title arrives in groups as it's spoken, then subtitle and chips.
+    fields: kicker, groups[[phrase, text, line]] (line 0 or 1), subtitle (optional), chips[[phrase,label]]"""
+    p = prog(t, 0.2, 0.9)
+    text(ctx, sc["kicker"], W / 2, 300, 30, TEAL, p, bold=True, align="center")
+    size = sc.get("size", 120)
+    font(ctx, size, True)
+    for line, y in ((0, 480), (1, 620)):
+        gs = [g for g in sc["groups"] if g[2] == line]
+        if not gs:
+            continue
+        ws = [ctx.text_extents(g[1])[4] for g in gs]
+        sp = ctx.text_extents(" ")[4]
+        x = W / 2 - (sum(ws) + sp * (len(gs) - 1)) / 2
+        for (ph, s, _), w in zip(gs, ws):
+            q = ap(t, sc, ph, d, 0.1)
+            text(ctx, s, x, y + 24 * (1 - q), size, TEXT, q, bold=True)
+            x += w + sp
+    if sc.get("subtitle"):
+        last = sc["groups"][-1][0]
+        q = prog(t, at(sc, last, d) + 1.0, 0.8)
+        text(ctx, sc["subtitle"], W / 2, 710, 40, MUTED, q, align="center")
+    chips = sc.get("chips", [])
+    font(ctx, 30, True)
+    ws = [ctx.text_extents(c[1])[4] + 70 for c in chips]
+    x = W / 2 - (sum(ws) + 30 * (len(ws) - 1)) / 2
+    for (ph, lab), w in zip(chips, ws):
+        r = ap(t, sc, ph, d, 0.15)
+        box(ctx, x, 780, w, 70, PANEL, r, TEAL, r=35)
+        text(ctx, lab, x + w / 2, 826, 30, TEXT, r, bold=True, align="center")
+        x += w + 30
+
+
+TEMPL = {"title": t_title, "section": t_section, "compare": t_compare, "cards": t_cards, "code": t_code, "flow": t_flow,
          "bullets": t_bullets, "rows": t_rows, "takeaway": t_takeaway, "breakdown": t_breakdown, "journey": t_journey}
 
 
