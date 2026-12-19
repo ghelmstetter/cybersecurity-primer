@@ -13,6 +13,7 @@ Layout:
 
 Env: GEMINI_API_KEY (+ optional GEMINI_API_KEY_2/_3 from other Google projects, each with its own daily quota),
      MAX_REQUESTS (per key per run, default 80), CHUNK_CHARS (default 1600), TTS_MODEL, TTS_VOICE, TTS_STYLE, MAX_LECTURES (per run), REDO (e.g. "3,7"),
+     REDO_CHUNKS (e.g. "lecture01:1" to re-voice only chunk 1 of lecture 1; combine with REDO),
      FAKE_TTS=1 (local test: silent audio, no API), BASE_URL.
 """
 import base64, datetime as dt, email.utils, glob, html, json, os, re, shutil, struct, subprocess, sys, time
@@ -245,9 +246,17 @@ def check_audio(wav, text):
         return g
     hg, wg = grams(heard), grams(want)
     repeated = [" ".join(t) for t, c in hg.items() if c > max(1, wg.get(t, 0))]
-    ok = not repeated and 0.65 <= ratio <= 1.50
-    reason = f"length={ratio:.2f}x expected" + (f"; repeated: '{repeated[0]}'" if repeated else "")
-    return ok, reason, len(repeated) + abs(1 - ratio), secs
+    # skipped passages: a run of 8+ script words with (almost) nothing heard in their place
+    # (number words vs digits show up as short replacements, so they don't trigger this)
+    import difflib
+    missing = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, heard, autojunk=False).get_opcodes():
+        if op in ("delete", "replace") and i2 - i1 >= 8 and (j2 - j1) <= (i2 - i1) / 4:
+            missing.append(" ".join(want[i1:i2]))
+    ok = not repeated and not missing and 0.65 <= ratio <= 1.50
+    reason = (f"length={ratio:.2f}x expected" + (f"; repeated: '{repeated[0]}'" if repeated else "")
+              + (f"; skipped: '{missing[0][:60]}'" if missing else ""))
+    return ok, reason, len(repeated) + 2 * len(missing) + abs(1 - ratio), secs
 
 
 # ---------- building ----------
@@ -264,7 +273,15 @@ def make_episode(n, report, src=None, slug=None, out_dir=None):
     text = apply_pronunciation(raw)
     segs = segments(text)
     tmp = os.path.join(ROOT, f".parts-{slug}")
+    legacy = os.path.join(ROOT, f".parts{n:02d}") if n is not None else None
+    if legacy and os.path.isdir(legacy) and not os.path.isdir(tmp):  # chunk cache from before the folder rename
+        os.rename(legacy, tmp)
     os.makedirs(tmp, exist_ok=True)
+    # REDO_CHUNKS="lecture01:1,3" re-voices only those spoken chunks (1-based), ignoring their cache
+    redo_chunks = set()
+    for item in os.environ.get("REDO_CHUNKS", "").split(";"):
+        if ":" in item and item.split(":")[0].strip() == slug:
+            redo_chunks = {int(x) for x in item.split(":")[1].split(",") if x.strip()}
     listing, spoken, total = [], 0, 0.0
     gap = os.path.join(tmp, "gap.wav"); silence_wav(gap, 0.55)
     nspeech = sum(1 for k, _ in segs if k == "speech")
@@ -275,7 +292,7 @@ def make_episode(n, report, src=None, slug=None, out_dir=None):
         spoken += 1
         wav = os.path.join(tmp, f"{i:04d}.wav")
         okf = wav + ".ok"
-        if os.path.exists(okf) and open(okf, encoding="utf-8").read() == val:  # cached chunk, same text
+        if spoken not in redo_chunks and os.path.exists(okf) and open(okf, encoding="utf-8").read() == val:  # cached chunk, same text
             listing += [f"file '{wav}'", f"file '{gap}'"]; total += wav_seconds(wav) + 0.55; continue
         log(f"  {slug} chunk {spoken}/{nspeech} ({len(val)} chars)")
         best = None

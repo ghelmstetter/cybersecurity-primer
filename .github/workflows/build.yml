@@ -15,6 +15,9 @@ on:
       redo:
         description: "Re-voice these lectures (e.g. 3,7), optional"
         required: false
+      redo_chunks:
+        description: "With redo: re-voice only these chunks (e.g. lecture01:1), optional"
+        required: false
 
 permissions:
   contents: write
@@ -87,6 +90,7 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           REDO: ${{ github.event.inputs.redo }}
+          REDO_CHUNKS: ${{ github.event.inputs.redo_chunks }}
           MAX_REQUESTS: "72"   # leaves room for the AI News Digest on the same key
         run: python3 tools/build.py
 
