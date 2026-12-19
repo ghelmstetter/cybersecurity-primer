@@ -1,0 +1,524 @@
+{
+ "scenes": [
+  {
+   "id": "a01",
+   "type": "section",
+   "text": "Lecture Zero. Welcome to the Course. Welcome to Locks, Keys, and Machines That Think. This is a short introduction, just a few minutes long, to tell you what this course is, who it's for, and how to get the most out of it. Then you'll be ready for Lecture One.",
+   "kicker": "LOCKS, KEYS, AND MACHINES THAT THINK",
+   "title": "Lecture 0",
+   "subtitle": "Welcome to the course",
+   "chips": [
+    [
+     "what this course is",
+     "What it is"
+    ],
+    [
+     "who it's for",
+     "Who it's for"
+    ],
+    [
+     "how to get the most out of it",
+     "How to use it"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a02",
+   "type": "cards",
+   "text": "This course is for people who run businesses. In particular, it's for the chief executive of a small or medium-sized company: a firm of ten people, or fifty, or a few hundred. You're comfortable with technology and you use it all day, but you're not an engineer, and you probably don't have a security team. Maybe you have an IT provider, or one capable person on staff who handles the computers along with five other jobs.",
+   "kicker": "WHO IT'S FOR",
+   "title": "The CEO without a security team",
+   "cols": 2,
+   "cards": [
+    [
+     "In particular",
+     "10 to 500 people",
+     "A small or medium-sized company",
+     "teal"
+    ],
+    [
+     "comfortable with technology",
+     "Fluent with technology",
+     "You use it all day",
+     "teal"
+    ],
+    [
+     "you're not an engineer",
+     "Not an engineer",
+     "And probably no security team",
+     "amber"
+    ],
+    [
+     "one capable person on staff",
+     "Part-time IT help",
+     "An outside provider, or one person with five other jobs",
+     "violet"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a03",
+   "type": "bullets",
+   "text": "When the subject of cybersecurity comes up, you know it matters, and you suspect you're not doing enough, but you're not sure what enough looks like, or how to tell whether the people advising you are right.",
+   "kicker": "THE GAP",
+   "title": "When cybersecurity comes up",
+   "items": [
+    [
+     "you know it matters",
+     "You know it matters",
+     "teal"
+    ],
+    [
+     "you're not doing enough",
+     "You suspect you're not doing enough",
+     "amber"
+    ],
+    [
+     "what enough looks like",
+     "You're not sure what enough looks like",
+     "coral"
+    ],
+    [
+     "whether the people advising you are right",
+     "Are the people advising you right?",
+     "coral"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a04",
+   "type": "compare",
+   "text": "That's exactly the gap this course is meant to close. It has two goals. The first is understanding: how attacks really work, why they succeed, and what actually stops them. The second is fluency. Cybersecurity is a field full of jargon and acronyms, and a lot of what makes it intimidating is that the experts talk in code. By the end of this course, you'll speak that code well enough to ask sharp questions of your IT provider, your insurance broker, your lawyers and your board, and to understand the answers.",
+   "kicker": "TWO GOALS",
+   "title": "What this course gives you",
+   "cols": [
+    {
+     "phrase": "The first is understanding",
+     "title": "Understanding",
+     "sub": "the mechanics, in plain language",
+     "color": "teal",
+     "items": [
+      [
+       "how attacks really work",
+       "How attacks really work"
+      ],
+      [
+       "why they succeed",
+       "Why they succeed"
+      ],
+      [
+       "what actually stops them",
+       "What actually stops them"
+      ]
+     ]
+    },
+    {
+     "phrase": "The second is fluency",
+     "title": "Fluency",
+     "sub": "speak the experts' code",
+     "color": "amber",
+     "items": [
+      [
+       "your IT provider",
+       "Your IT provider"
+      ],
+      [
+       "your insurance broker",
+       "Your insurance broker"
+      ],
+      [
+       "your lawyers and your board",
+       "Your lawyers and your board"
+      ]
+     ]
+    }
+   ],
+   "part": 1
+  },
+  {
+   "id": "a05",
+   "type": "section",
+   "text": "Here is the road ahead. The course has fourteen lectures, each about forty-five minutes to an hour long, and they build on each other, so they're best taken in order.",
+   "kicker": "THE ROAD AHEAD",
+   "title": "14 lectures",
+   "subtitle": "45 to 60 minutes each",
+   "chips": [
+    [
+     "build on each other",
+     "Each builds on the last"
+    ],
+    [
+     "best taken in order",
+     "Best taken in order"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a06",
+   "type": "rows",
+   "text": "We start with foundations. Lecture One teaches you to think like an attacker. Lecture Two explains how the internet works and where it leaks. Lecture Three covers cryptography, the mathematics of keeping secrets. Lecture Four is about identity: passwords, authentication, and proving who you are. And Lecture Five explains how software breaks.",
+   "kicker": "PART 1 \u00b7 FOUNDATIONS",
+   "title": "How it all works",
+   "headers": [
+    "#",
+    "Lecture",
+    ""
+   ],
+   "mono0": true,
+   "rows": [
+    [
+     "Lecture One",
+     [
+      "1",
+      "Thinking like an attacker",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Lecture Two",
+     [
+      "2",
+      "How the internet works, and where it leaks",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Lecture Three",
+     [
+      "3",
+      "Cryptography: the mathematics of secrets",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Lecture Four",
+     [
+      "4",
+      "Identity: passwords and authentication",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Lecture Five",
+     [
+      "5",
+      "How software breaks",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "part": 1,
+   "numcol": true
+  },
+  {
+   "id": "a07",
+   "type": "rows",
+   "text": "Then we meet the threats. Lecture Six covers malware and the ransomware economy. Lecture Seven turns to the human layer: phishing, scams and social engineering. Lecture Eight takes on nation-states, supply chains and the cloud.",
+   "kicker": "PART 2 \u00b7 THE THREATS",
+   "title": "Who attacks, and how",
+   "headers": [
+    "#",
+    "Lecture",
+    ""
+   ],
+   "mono0": true,
+   "rows": [
+    [
+     "Lecture Six",
+     [
+      "6",
+      "Malware and the ransomware economy",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Lecture Seven",
+     [
+      "7",
+      "The human layer: phishing, scams, social engineering",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Lecture Eight",
+     [
+      "8",
+      "Nation-states, supply chains and the cloud",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "part": 1,
+   "numcol": true
+  },
+  {
+   "id": "a08",
+   "type": "rows",
+   "text": "Then we turn to defense. Lecture Nine is about running a security program as a chief executive. Lecture Ten explains penetration testing: hiring ethical hackers to break in before the criminals do.",
+   "kicker": "PART 3 \u00b7 DEFENSE",
+   "title": "Running the defense",
+   "headers": [
+    "#",
+    "Lecture",
+    ""
+   ],
+   "mono0": true,
+   "rows": [
+    [
+     "Lecture Nine",
+     [
+      "9",
+      "Running a security program as CEO",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "Lecture Ten",
+     [
+      "10",
+      "Penetration testing: hiring ethical hackers",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "part": 1,
+   "numcol": true
+  },
+  {
+   "id": "a09",
+   "type": "rows",
+   "text": "The last four lectures are about the era we've just entered. Lecture Eleven covers artificial intelligence as a weapon and as a target. Lecture Twelve covers how AI is being used to fight back. Lecture Thirteen is about the reckoning coming for cryptography, from quantum computers and from mathematics discovered by AI. And Lecture Fourteen asks where the arms race between attackers and defenders settles, if it ever does.",
+   "kicker": "PART 4 \u00b7 THE AI ERA",
+   "title": "Where it's all heading",
+   "headers": [
+    "#",
+    "Lecture",
+    ""
+   ],
+   "mono0": true,
+   "rows": [
+    [
+     "Lecture Eleven",
+     [
+      "11",
+      "AI as a weapon and as a target",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "Lecture Twelve",
+     [
+      "12",
+      "AI fighting back",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "Lecture Thirteen",
+     [
+      "13",
+      "The cryptographic reckoning: quantum and AI math",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "Lecture Fourteen",
+     [
+      "14",
+      "Where the arms race settles",
+      ""
+     ],
+     "violet"
+    ]
+   ],
+   "part": 1,
+   "numcol": true
+  },
+  {
+   "id": "a10",
+   "type": "flow",
+   "text": "A few notes on how each lecture works. Every lecture opens with a story, usually a real incident, because stories are how these ideas stick. Near the end of each lecture there's a section called In the Boardroom, with the specific questions to ask and actions to take at your own company. Then a short review of the key ideas, and finally a section called Words to Know, where I run through the vocabulary from that lecture one more time.",
+   "kicker": "HOW EACH LECTURE WORKS",
+   "title": "Every lecture has the same shape",
+   "nodes": [
+    [
+     "opens with a story",
+     "Story",
+     "a real incident, so the ideas stick"
+    ],
+    [
+     "In the Boardroom",
+     "Boardroom",
+     "questions to ask, actions to take"
+    ],
+    [
+     "a short review",
+     "Review",
+     "the key ideas, once more"
+    ],
+    [
+     "Words to Know",
+     "Words",
+     "the vocabulary, one more time"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a11",
+   "type": "cards",
+   "text": "Each lecture also has a companion guide, a short printable PDF with the key ideas, the stories, the boardroom questions and every new term with its definition. You'll find the link in each episode's description. There's also a full course glossary and a course guide. You don't need them to follow along, but they're useful for review, and for handing to a colleague.",
+   "kicker": "COMPANION GUIDES",
+   "title": "A printable PDF for every lecture",
+   "cards": [
+    [
+     "companion guide",
+     "Lecture companion guide",
+     "Key ideas, stories, boardroom questions, and every new term with its definition. The link is in each episode's description.",
+     "teal"
+    ],
+    [
+     "full course glossary",
+     "Course glossary",
+     "",
+     "muted"
+    ],
+    [
+     "course guide",
+     "Course guide",
+     "",
+     "muted"
+    ],
+    [
+     "handing to a colleague",
+     "Pass it on",
+     "",
+     "muted"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a12",
+   "type": "bullets",
+   "text": "One more note. This course is educational. It isn't legal, insurance or financial advice, and when a decision depends on your particular situation, I'll tell you who to ask.",
+   "kicker": "ONE MORE NOTE",
+   "title": "Educational, not advice",
+   "items": [
+    [
+     "This course is educational",
+     "This course is educational",
+     "teal"
+    ],
+    [
+     "It isn't legal",
+     "Not legal, insurance or financial advice",
+     "amber"
+    ],
+    [
+     "I'll tell you who to ask",
+     "When it depends on you: who to ask",
+     "teal"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a13",
+   "type": "section",
+   "text": "The course is complete in itself, but cybersecurity doesn't stand still, and neither does this podcast. After the fourteen lectures, it continues with three kinds of episodes.",
+   "kicker": "AFTER THE COURSE",
+   "title": "What's next",
+   "subtitle": "the podcast keeps going",
+   "chips": [
+    [
+     "doesn't stand still",
+     "Security doesn't stand still"
+    ],
+    [
+     "three kinds of episodes",
+     "Three kinds of episodes"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a14",
+   "type": "cards",
+   "text": "Every Monday there's a weekly security briefing: the handful of stories from the past week that matter to a business your size, what they mean, and what, if anything, you should do about them. When something big happens, the kind of thing you shouldn't wait until Monday to hear about, there's an alert episode: short, urgent, and focused on what to do right away. Those should be rare. And every Wednesday there's a Deep Dive: a new full-length lecture, in the same style as the course, on a topic that has become too important to leave out. Things like what to do in the first seventy-two hours of a cyberattack, what your cyber insurance really covers, and how to stop wire fraud. These are written the week they air, so they reflect the world as it is, not as it was.",
+   "kicker": "THREE KINDS OF EPISODES",
+   "title": "Staying current",
+   "cols": 3,
+   "cards": [
+    [
+     "Every Monday",
+     "Weekly briefing",
+     "Mondays. The few stories that matter to a business your size.",
+     "teal"
+    ],
+    [
+     "When something big happens",
+     "Alerts",
+     "Rare, short and urgent: what to do right away.",
+     "coral"
+    ],
+    [
+     "every Wednesday there's a Deep Dive",
+     "Deep Dives",
+     "Wednesdays. A new full-length lecture.",
+     "violet"
+    ]
+   ],
+   "footer": [
+    [
+     "written the week they air",
+     "Written the week they air",
+     "muted"
+    ]
+   ],
+   "part": 1
+  },
+  {
+   "id": "a15",
+   "type": "takeaway",
+   "text": "So you can take the course at your own pace, and then stay current with the briefings and the Deep Dives as long as you like. That's the map. Let's begin. I'll see you in Lecture One.",
+   "kicker": "THE MAP",
+   "lines": [
+    [
+     "@0",
+     "Take the course at your own pace.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Then stay current, every week.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "Let's begin",
+     "Next: Lecture 1, Thinking Like an Attacker"
+    ]
+   ],
+   "part": 1
+  }
+ ]
+}
