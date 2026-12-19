@@ -23,3 +23,7 @@ Add its number to `redo.txt` and push, or run the workflow manually with `redo` 
 
 ## Local test without the API
 `FAKE_TTS=1 MAX_LECTURES=1 python3 tools/build.py` builds silent audio and a feed in `site/`.
+
+## Season 2: weekly briefings and alerts
+
+News episodes live in `scripts/news/` and are voiced by the same build into `episodes/news/` on the same feed. Scheduled tasks follow `NEWS.md`: a weekly briefing every Monday (ready by 6 am Mountain) and a daily alert check that publishes only when something big happens.

@@ -1,4 +1,4 @@
-name: Build lectures
+name: Build episodes
 
 # Gemini Tier 1 allows 100 TTS requests per day per model (shared with the AI News Digest key).
 # Each run uses at most MAX_REQUESTS per key, caches finished chunks, publishes what's done,
@@ -43,7 +43,12 @@ jobs:
         id: check
         run: |
           n=$(ls site/episodes/lecture*.mp3 2>/dev/null | wc -l)
-          if [ "$n" -ge 14 ] && [ -z "${{ github.event.inputs.redo }}" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+          pending=0
+          for f in scripts/news/*.txt; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f" .txt); [ -f "site/episodes/news/$b.mp3" ] || pending=1
+          done
+          if [ "$n" -ge 14 ] && [ "$pending" = 0 ] && [ -z "${{ github.event.inputs.redo }}" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "done=true" >> "$GITHUB_OUTPUT"
           fi
 
