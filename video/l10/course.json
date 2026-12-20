@@ -118,7 +118,7 @@
    "title": "An alarm after midnight",
    "nodes": [
     [
-     "responding to an alarm",
+     "@0.6",
      "Alarm",
      "Dallas County courthouse"
     ],
@@ -144,7 +144,7 @@
    "title": "Whose building?",
    "nodes": [
     [
-     "no authority to authorize",
+     "@0.6",
      "No authority",
      "county building"
     ],
@@ -220,7 +220,7 @@
    "title": "A finding vs. a result",
    "cols": [
     {
-     "phrase": "is a finding",
+     "phrase": "@0.6",
      "title": "A finding",
      "sub": "\"server missing an update\"",
      "color": "muted",
@@ -889,7 +889,7 @@
    "title": "To the kingdom",
    "nodes": [
     [
-     "administrator rights across the network",
+     "@0.6",
      "Over-privileged",
      "admin everywhere"
     ],
@@ -935,7 +935,7 @@
    "title": "In priority order",
    "items": [
     [
-     "change default passwords",
+     "@0.6",
      "Change defaults; inventory devices",
      "teal"
     ],
@@ -1076,7 +1076,7 @@
    "title": "Fix, find root causes, retest",
    "items": [
     [
-     "an owner and a deadline",
+     "@0.6",
      "An owner and deadline for each",
      "teal"
     ],
@@ -1403,7 +1403,7 @@
    "title": "From once a year to continuous",
    "cols": [
     {
-     "phrase": "three hundred sixty-four days untested",
+     "phrase": "@0.6",
      "title": "Before",
      "sub": "one test a year",
      "color": "muted",
@@ -2108,7 +2108,7 @@
    "title": "AI as weapon and target",
    "items": [
     [
-     "flawless phishing and deepfakes",
+     "@0.6",
      "Flawless phishing and deepfakes",
      "coral"
     ],

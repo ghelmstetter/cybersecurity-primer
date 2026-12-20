@@ -388,7 +388,7 @@ def t_term(ctx, t, d, sc):
     """Words to Know card: the term, then its definition (both from the scene's text unless given)."""
     p = prog(t, 0.15, 0.7)
     text(ctx, sc["kicker"], 160, 300, 28, TEAL, p, bold=True)
-    size = 96 if len(sc["term"]) < 22 else 72
+    size = fit(ctx, sc["term"], 96 if len(sc["term"]) < 22 else 72, 1640)
     text(ctx, sc["term"], 160, 440 + 20 * (1 - p), size, TEXT, p, bold=True)
     q = prog(t, 0.6, 0.8)
     y = 560

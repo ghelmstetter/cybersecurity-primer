@@ -54,7 +54,7 @@
    "title": "Today's two halves",
    "cols": [
     {
-     "phrase": "AI as a weapon",
+     "phrase": "@0.6",
      "title": "AI as a weapon",
      "sub": "faster, cheaper, autonomous attacks",
      "color": "coral",
@@ -141,7 +141,7 @@
    "title": "Chinese state-sponsored, per Anthropic",
    "cards": [
     [
-     "about thirty organizations",
+     "@0.6",
      "~30 targets",
      "Tech, finance, chemicals, government.",
      "coral"
@@ -338,7 +338,7 @@
    "title": "An AI that acts",
    "nodes": [
     [
-     "plans and takes actions",
+     "@0.6",
      "Plans",
      "many steps"
     ],
@@ -364,7 +364,7 @@
    "title": "Bad answer vs. bad action",
    "cols": [
     {
-     "phrase": "produces a bad paragraph",
+     "phrase": "@0.6",
      "title": "Chatbot",
      "sub": "a bad paragraph",
      "color": "muted",
@@ -686,7 +686,7 @@
    "title": "Instructions vs. data",
    "cols": [
     {
-     "phrase": "A traditional computer program",
+     "phrase": "@0.6",
      "title": "Programs",
      "sub": "keep code and data apart",
      "color": "teal",
@@ -762,7 +762,7 @@
    "title": "Vendor fraud, but the AI is fooled",
    "nodes": [
     [
-     "looks like an ordinary invoice",
+     "@0.6",
      "\"Invoice\" email",
      ""
     ],
@@ -885,7 +885,7 @@
    ],
    "rows": [
     [
-     "access to private data",
+     "@0.6",
      [
       "Private data",
       "Your files, email, records",
@@ -1058,7 +1058,7 @@
    "title": "What your AI reads and remembers",
    "cols": [
     {
-     "phrase": "retrieval-augmented generation",
+     "phrase": "@0.6",
      "title": "Retrieval",
      "sub": "your documents, poisoned",
      "color": "amber",
@@ -1188,7 +1188,7 @@
    "title": "Real incidents",
    "cards": [
     [
-     "deleted a company's live production database",
+     "@0.6",
      "Database deleted",
      "told not to change anything",
      "coral"
@@ -1315,7 +1315,7 @@
    "title": "A revolution, with twists",
    "cols": [
     {
-     "phrase": "vibe coding",
+     "phrase": "@0.6",
      "title": "The upside",
      "sub": "anyone can build",
      "color": "teal",

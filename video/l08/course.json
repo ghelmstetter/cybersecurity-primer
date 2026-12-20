@@ -185,7 +185,7 @@
    "title": "Two years of patient trust-building",
    "nodes": [
     [
-     "one volunteer",
+     "@0.6",
      "One volunteer",
      "burned out"
     ],
@@ -257,7 +257,7 @@
    ],
    "rows": [
     [
-     "Advanced, because",
+     "@0.6",
      [
       "Advanced",
       "Sophisticated tools, even zero-days",
@@ -458,7 +458,7 @@
    "title": "Breaking centrifuges, quietly",
    "nodes": [
     [
-     "programmable logic controllers",
+     "@0.6",
      "PLCs",
      "Siemens controllers"
     ],
@@ -716,7 +716,7 @@
    "title": "FireEye finds the source",
    "nodes": [
     [
-     "had itself been breached",
+     "@0.6",
      "FireEye breached",
      "tools stolen"
     ],
@@ -995,7 +995,7 @@
    "title": "Small-business routers as cover",
    "nodes": [
     [
-     "hijacked small office and home office routers",
+     "@0.6",
      "Hijacked routers",
      "hundreds"
     ],
@@ -1225,7 +1225,7 @@
    "title": "Of the cloud vs. in the cloud",
    "cols": [
     {
-     "phrase": "security of the cloud",
+     "phrase": "@0.6",
      "title": "Provider",
      "sub": "data centers, hardware, core",
      "color": "teal",
@@ -1462,7 +1462,7 @@
    "title": "A handful of good questions",
    "items": [
     [
-     "Do you require multi-factor authentication",
+     "@0.6",
      "Do your staff use MFA?",
      "teal"
     ],
@@ -2404,7 +2404,7 @@
    "title": "Running a security program",
    "items": [
     [
-     "the frameworks that organize the work",
+     "@0.6",
      "Frameworks and layered controls",
      "teal"
     ],
