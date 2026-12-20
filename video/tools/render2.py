@@ -70,6 +70,7 @@ def t_section(ctx, t, d, sc):
     p = prog(t, 0.2, 0.9)
     text(ctx, sc["kicker"], W / 2, 330, 26, TEAL, p, bold=True, align="center")
     big = sc.get("size") or (190 if len(sc["title"]) < 8 else 140)
+    big = fit(ctx, sc["title"], big, 1720)
     text(ctx, sc["title"], W / 2, 520 + 30 * (1 - p), big, TEXT, p, bold=True, align="center")
     q = prog(t, 0.9, 0.8)
     text(ctx, sc["subtitle"], W / 2, 620, 40, MUTED, q, align="center")
@@ -105,7 +106,7 @@ def t_compare(ctx, t, d, sc):
         y = 540
         for ph, lab in col["items"]:
             q = 1.0 if ph.startswith("@") else ap(t, sc, ph, d)
-            text(ctx, lab, x + 50 + 20 * (1 - q), y, 40, TEXT, q * p, bold=True)
+            text(ctx, lab, x + 50 + 20 * (1 - q), y, fit(ctx, lab, 40, cw - 100), TEXT, q * p, bold=True)
             y += 80
     footer(ctx, t, sc, d)
 
@@ -200,7 +201,7 @@ def t_flow(ctx, t, d, sc):
         ls = wrap(ctx, small, 30, nw - 60)
         bh = max(240, 150 + 42 * maxl + 30)
         box(ctx, x, y + 20 * (1 - q), nw, bh, PANEL, q, c)
-        text(ctx, big, x + nw / 2, y + 100 + 20 * (1 - q), 50 if len(big) < 12 else 40, c, q, bold=True, align="center")
+        text(ctx, big, x + nw / 2, y + 100 + 20 * (1 - q), fit(ctx, big, 50 if len(big) < 12 else 40, nw - 36), c, q, bold=True, align="center")
         for k, s in enumerate(ls):
             text(ctx, s, x + nw / 2, y + 160 + 42 * k + 20 * (1 - q), 30, TEXT, q, align="center")
         if i:

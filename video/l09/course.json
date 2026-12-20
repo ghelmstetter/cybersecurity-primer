@@ -1,0 +1,2772 @@
+{
+ "scenes": [
+  {
+   "id": "n01",
+   "type": "title",
+   "text": "Lecture Nine. Defense in Depth: Running a Security Program as a Chief Executive. Welcome back.",
+   "part": 1,
+   "kicker": "LECTURE 9",
+   "groups": [
+    [
+     "@0.3",
+     "Locks,",
+     0
+    ],
+    [
+     "@0.8",
+     "Keys,",
+     0
+    ],
+    [
+     "@1.3",
+     "and Machines That Think",
+     1
+    ]
+   ],
+   "subtitle": "Defense in Depth: Running a Security Program"
+  },
+  {
+   "id": "n02",
+   "type": "takeaway",
+   "text": "For eight lectures, we've studied how attacks work: through the network, through cryptographic and identity weaknesses, through software flaws, malware, people, and trusted partners. If you've been listening carefully, you might be feeling a little overwhelmed. There are so many ways in. How can a company without a dedicated security team possibly cover all of them?",
+   "part": 1,
+   "kicker": "AFTER EIGHT LECTURES OF ATTACKS",
+   "lines": [
+    [
+     "@0",
+     "So many ways in.",
+     "coral"
+    ],
+    [
+     "@0",
+     "How can a small company cover them all?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n03",
+   "type": "takeaway",
+   "text": "Today's lecture is the answer. It's the most practical lecture in this course, and if you only take one lecture's worth of advice to your next leadership meeting, take this one. We're going to talk about how to run a security program: the frameworks that organize the work, the layered defenses that matter most, the modern idea called zero trust, backups that actually survive ransomware, how to detect attacks when you don't have your own security team, how to plan for incidents, how cyber insurance works, how compliance fits in, how to staff and budget all of this, and what to measure.",
+   "part": 1,
+   "kicker": "TODAY'S ANSWER",
+   "lines": [
+    [
+     "@0",
+     "The most practical lecture.",
+     "text"
+    ],
+    [
+     "@0",
+     "Take this one to your leadership.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "the frameworks that organize the work",
+     "Frameworks, layers, zero trust"
+    ],
+    [
+     "backups that actually survive ransomware",
+     "Backups, detection, incident plans"
+    ],
+    [
+     "how cyber insurance works",
+     "Insurance, compliance, budget, metrics"
+    ]
+   ]
+  },
+  {
+   "id": "n04",
+   "type": "takeaway",
+   "text": "Let me start with a tale of two companies.",
+   "part": 1,
+   "kicker": "WHERE WE BEGIN",
+   "lines": [
+    [
+     "@0",
+     "A tale of two companies.",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n05",
+   "type": "section",
+   "text": "Part One. Same Night, Different Mornings. This story is a composite, but every detail is drawn from real incidents.",
+   "part": 1,
+   "kicker": "PART ONE",
+   "title": "Same Night, Different Mornings",
+   "subtitle": "",
+   "chips": [
+    [
+     "composite",
+     "A composite of real incidents"
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "id": "n06",
+   "type": "cards",
+   "text": "Two companies in the same city. Both are family-owned distributors with about two hundred employees and similar revenue. Both use the same kind of remote access system. And one Saturday night, the same ransomware affiliate gets into both, using the same stolen credentials technique and the same vulnerability.",
+   "part": 1,
+   "kicker": "TWO DISTRIBUTORS",
+   "title": "Same city, same attack",
+   "cards": [
+    [
+     "family-owned distributors",
+     "Two distributors",
+     "Family-owned, ~200 employees, similar revenue.",
+     "teal"
+    ],
+    [
+     "same kind of remote access system",
+     "Same remote access",
+     "",
+     "muted"
+    ],
+    [
+     "same ransomware affiliate",
+     "Same affiliate",
+     "",
+     "coral"
+    ],
+    [
+     "same vulnerability",
+     "Same vulnerability",
+     "",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n07",
+   "type": "flow",
+   "text": "At the first company, the attackers spend the night moving through the network. At three in the morning, they try to use administrator credentials to log into the backup server. The company's endpoint detection software flags the unusual behavior: an administrator account, logging in from a strange machine, at an unusual hour, trying to delete backup copies. An analyst at the company's outsourced monitoring service sees the alert within minutes, recognizes the pattern, and uses the software to isolate the affected computers from the network.",
+   "part": 1,
+   "kicker": "COMPANY ONE",
+   "title": "Someone was watching",
+   "nodes": [
+    [
+     "log into the backup server",
+     "3 a.m.",
+     "admin hits backups"
+    ],
+    [
+     "flags the unusual behavior",
+     "EDR flags it",
+     ""
+    ],
+    [
+     "sees the alert within minutes",
+     "Analyst",
+     "within minutes"
+    ],
+    [
+     "isolate the affected computers",
+     "Isolated",
+     "spread stopped"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n08",
+   "type": "takeaway",
+   "text": "The analyst calls the company's IT lead, who's listed as the emergency contact. The IT lead calls the chief executive, and they activate the incident response plan they'd rehearsed six months earlier in a two-hour tabletop exercise. By Monday morning, a handful of machines have been rebuilt, the stolen credentials have been reset, the vulnerability has been patched, and the business is running normally. The incident cost them a weekend and some outside expert fees, which their cyber insurance mostly covered.",
+   "part": 1,
+   "kicker": "COMPANY ONE \u00b7 MONDAY",
+   "lines": [
+    [
+     "@0",
+     "Running normally.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Cost: a weekend and some fees.",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "rehearsed six months earlier",
+     "A rehearsed plan, activated"
+    ]
+   ]
+  },
+  {
+   "id": "n09",
+   "type": "flow",
+   "text": "At the second company, nobody is watching. The attackers spend Saturday night and all of Sunday inside. They find the backup server, which is connected to the same network and uses the same administrator password, and they wipe it. They copy two hundred gigabytes of customer and employee data. At four in the morning on Monday, they launch the ransomware. Staff arrive to find every computer displaying a ransom note. The company has no incident response plan and no one to call.",
+   "part": 1,
+   "kicker": "COMPANY TWO",
+   "title": "Nobody was watching",
+   "nodes": [
+    [
+     "nobody is watching",
+     "All weekend",
+     "unwatched"
+    ],
+    [
+     "they wipe it",
+     "Backups wiped",
+     "same password"
+    ],
+    [
+     "two hundred gigabytes",
+     "200 GB stolen",
+     ""
+    ],
+    [
+     "launch the ransomware",
+     "Monday 4 a.m.",
+     "ransomware"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n10",
+   "type": "flow",
+   "text": "It takes a day to find an incident response firm with availability. It takes three days to discover the backups are gone. The ransom demand is one point two million dollars. Their cyber insurance application, it turns out, had said they used multi-factor authentication on remote access, which was only partly true, and the insurer is now raising questions about coverage. Operations are crippled for three weeks. Some customers leave for good. Eighteen months later, the company is sold at a steep discount.",
+   "part": 1,
+   "kicker": "COMPANY TWO \u00b7 AFTERMATH",
+   "title": "Sold at a discount",
+   "nodes": [
+    [
+     "It takes a day",
+     "No plan",
+     "a day to find help"
+    ],
+    [
+     "one point two million dollars",
+     "$1.2M demand",
+     ""
+    ],
+    [
+     "only partly true",
+     "Insurance doubt",
+     "MFA \"partly true\""
+    ],
+    [
+     "sold at a steep discount",
+     "Sold",
+     "18 months later"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n11",
+   "type": "takeaway",
+   "text": "Same attackers. Same night. Same initial break-in. The difference wasn't luck, and it wasn't money, exactly. The first company didn't spend dramatically more than the second. The difference was a program: a handful of the right controls, someone watching, protected backups, a plan, and a rehearsal. That's what this lecture is about.",
+   "part": 1,
+   "kicker": "THE DIFFERENCE",
+   "lines": [
+    [
+     "@0",
+     "Not luck. Not money.",
+     "text"
+    ],
+    [
+     "@0",
+     "A program.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "a rehearsal",
+     "Right controls, watching, backups, plan, rehearsal"
+    ]
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "section",
+   "text": "Part Two. Security Is a Business Risk with an Owner. Let's start at the top. The first job of a security program is governance: deciding who owns security, how decisions get made, and how the business knows whether it's working.",
+   "part": 1,
+   "kicker": "PART TWO",
+   "title": "Security Is a Business Risk with an Owner",
+   "subtitle": "",
+   "chips": [
+    [
+     "governance",
+     "Governance"
+    ]
+   ],
+   "size": 90
+  },
+  {
+   "id": "n13",
+   "type": "compare",
+   "text": "For a company your size, here's the fundamental principle. Security is a business risk, like financial risk, legal risk, or operational risk. It needs an executive owner. Your IT provider or IT manager is responsible for running much of the technical work. But they can't decide how much risk the business is willing to accept, how much to spend, or which disruptions to operations are acceptable in exchange for better security. Those are business decisions. And ultimately, if something goes badly wrong, customers, regulators, and courts will look at the leadership, not at the IT contractor.",
+   "part": 1,
+   "kicker": "WHO DECIDES WHAT",
+   "title": "Technical work vs. business decisions",
+   "cols": [
+    {
+     "phrase": "running much of the technical work",
+     "title": "IT runs",
+     "sub": "the technical work",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "Those are business decisions",
+     "title": "Leadership decides",
+     "sub": "risk, spend, disruption",
+     "color": "amber",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "n14",
+   "type": "bullets",
+   "text": "So, someone on your leadership team should own cybersecurity. In many small and medium-sized businesses, that's the chief executive, the chief financial officer, or the chief operating officer. That person should get a regular report, at least quarterly, on the state of security. Security should appear on the agenda of leadership meetings, and of board meetings, if you have a board. And there should be a written, short, plain-language policy that says what the company's security expectations are.",
+   "part": 1,
+   "kicker": "OWNERSHIP",
+   "title": "What good looks like",
+   "items": [
+    [
+     "someone on your leadership team should own",
+     "An executive owner",
+     "teal"
+    ],
+    [
+     "at least quarterly",
+     "A quarterly report",
+     "teal"
+    ],
+    [
+     "agenda of leadership meetings",
+     "On the agenda",
+     "teal"
+    ],
+    [
+     "plain-language policy",
+     "A short written policy",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n15",
+   "type": "takeaway",
+   "text": "Larger companies have a dedicated executive for this, called the chief information security officer, or CISO. You probably can't justify a full-time one. But you can rent part of one. A virtual CISO, or vCISO, is an experienced security leader who works for you part-time, often a few days a month, through a consulting firm. A good virtual CISO can build your program, translate technical findings into business terms, advise your leadership, and keep your IT provider accountable. For many companies in the range of fifty to five hundred employees, it's one of the highest-value investments available.",
+   "part": 1,
+   "kicker": "VIRTUAL CISO (vCISO)",
+   "lines": [
+    [
+     "@0",
+     "Rent part of a security chief.",
+     "text"
+    ],
+    [
+     "@0",
+     "One of the highest-value investments.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "fifty to five hundred employees",
+     "Especially at 50\u2013500 employees"
+    ]
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "section",
+   "text": "Part Three. Frameworks: Organizing the Work. You don't need to invent a security program from scratch. Smart people have built frameworks, structured ways to organize security work, and two of them are especially useful for businesses your size.",
+   "part": 1,
+   "kicker": "PART THREE",
+   "title": "Frameworks: Organizing the Work",
+   "subtitle": "",
+   "chips": [
+    [
+     "You don't need to invent",
+     "Don't start from scratch"
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "id": "n17",
+   "type": "takeaway",
+   "text": "The first is the NIST Cybersecurity Framework, usually called the CSF. It was created by the United States National Institute of Standards and Technology, originally for critical infrastructure, but it's now used by organizations of every size around the world. Its current version, two point oh, released in twenty twenty-four, organizes all of security into six functions. I'd encourage you to memorize them, because they give you a vocabulary for discussing your whole program.",
+   "part": 1,
+   "kicker": "NIST CYBERSECURITY FRAMEWORK 2.0",
+   "lines": [
+    [
+     "@0",
+     "Six functions.",
+     "text"
+    ],
+    [
+     "@0",
+     "Worth memorizing.",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n18",
+   "type": "rows",
+   "text": "Govern: establishing the strategy, roles, policies, and oversight for managing cybersecurity risk. That's what we just discussed. Identify: understanding what you have and what your risks are. Your inventory of devices, software, data, and vendors, and your assessment of what matters most. Your crown jewels and threat model from Lecture One. Protect: putting safeguards in place. Multi-factor authentication, patching, encryption, least privilege, training, backups, segmentation. Detect: finding attacks when they happen. Logging, monitoring, endpoint detection. Respond: taking action when an incident is detected. Your incident response plan. And Recover: restoring operations and learning from what happened. Backups, business continuity, and improvement.",
+   "part": 1,
+   "kicker": "THE SIX FUNCTIONS",
+   "title": "Govern to Recover",
+   "headers": [
+    "Function",
+    "Means",
+    ""
+   ],
+   "rows": [
+    [
+     "Govern:",
+     [
+      "Govern",
+      "Strategy, roles, oversight",
+      ""
+     ],
+     "violet"
+    ],
+    [
+     "Identify:",
+     [
+      "Identify",
+      "Inventory and risks",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Protect:",
+     [
+      "Protect",
+      "MFA, patching, backups",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Detect:",
+     [
+      "Detect",
+      "Logging and monitoring",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "Respond:",
+     [
+      "Respond",
+      "The incident plan",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "And Recover:",
+     [
+      "Recover",
+      "Restore and improve",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n19",
+   "type": "takeaway",
+   "text": "Govern, Identify, Protect, Detect, Respond, Recover. A useful exercise is to ask, for each function, \"How would we rate ourselves, on a scale of one to five?\" Most small businesses find they've invested mainly in Protect, a little in Identify, and very little in Detect, Respond, and Recover. The two companies in our opening story differed almost entirely in Detect, Respond, and Recover.",
+   "part": 1,
+   "kicker": "RATE YOURSELF 1 TO 5",
+   "lines": [
+    [
+     "@0",
+     "Most small businesses are weakest in",
+     "text"
+    ],
+    [
+     "@0",
+     "Detect, Respond, Recover.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n20",
+   "type": "takeaway",
+   "text": "The second framework is called the CIS Controls, published by a nonprofit called the Center for Internet Security. Where the NIST framework tells you what categories to cover, the CIS Controls are a prioritized, practical list of specific things to do. And helpfully, they're divided into implementation groups. The first group, which CIS describes as essential cyber hygiene, is a set of a few dozen safeguards designed specifically for smaller organizations with limited resources. If you want a concrete checklist to hand your IT provider, the first implementation group of the CIS Controls is an excellent starting point.",
+   "part": 1,
+   "kicker": "CIS CONTROLS",
+   "lines": [
+    [
+     "@0",
+     "A prioritized to-do list.",
+     "text"
+    ],
+    [
+     "@0",
+     "Start with Implementation Group 1.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "essential cyber hygiene",
+     "IG1: \"essential cyber hygiene\""
+    ]
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "section",
+   "text": "Part Four. Risk Management in Practice. We talked about risk management conceptually in Lecture One. Let's make it a practice.",
+   "part": 1,
+   "kicker": "PART FOUR",
+   "title": "Risk Management in Practice",
+   "subtitle": "",
+   "chips": [],
+   "size": 120
+  },
+  {
+   "id": "n22",
+   "type": "rows",
+   "text": "The simplest tool is a risk register: a list, usually a spreadsheet, of your major cybersecurity risks. For each risk, write a short description, like \"ransomware disrupts operations,\" \"vendor payment fraud,\" \"customer data exposed through a cloud misconfiguration,\" or \"key employee's email account taken over.\" Estimate how likely it is and how bad the impact would be, even roughly, as low, medium, or high. Note what controls you have in place. And record your decision: reduce, transfer, avoid, or accept.",
+   "part": 1,
+   "kicker": "RISK REGISTER",
+   "title": "A short spreadsheet",
+   "headers": [
+    "Risk",
+    "Likelihood / impact",
+    ""
+   ],
+   "rows": [
+    [
+     "ransomware disrupts operations",
+     [
+      "Ransomware",
+      "Medium / high",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "vendor payment fraud",
+     [
+      "Payment fraud",
+      "High / medium",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "cloud misconfiguration",
+     [
+      "Cloud exposure",
+      "Low / high",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "reduce, transfer, avoid, or accept",
+     [
+      "Decision",
+      "Reduce, transfer, avoid, accept",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n23",
+   "type": "takeaway",
+   "text": "The register should be short, perhaps ten to twenty items, and reviewed by leadership a few times a year. Its value isn't precision. It's that it forces explicit decisions. \"We are accepting the risk that our old manufacturing software can't be patched, because replacing it would cost four hundred thousand dollars, and we're mitigating it by isolating that system on its own network.\" That's a defensible, documented business decision. Compare that to discovering, after an incident, that nobody ever knew the risk existed.",
+   "part": 1,
+   "kicker": "ITS VALUE",
+   "lines": [
+    [
+     "@0",
+     "Not precision:",
+     "text"
+    ],
+    [
+     "@0",
+     "explicit, documented decisions.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "four hundred thousand dollars",
+     "\"Accept, and isolate it\" beats \"never knew\""
+    ]
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "takeaway",
+   "text": "You'll also hear the term risk appetite: how much risk the organization is willing to accept in pursuit of its goals. A company handling medical records or defense information should have a low appetite for data exposure. A startup racing to launch a product might accept more operational risk. There's no universally right answer, but leadership should articulate one, because it guides hundreds of smaller decisions.",
+   "part": 1,
+   "kicker": "RISK APPETITE",
+   "lines": [
+    [
+     "@0",
+     "How much risk will we accept?",
+     "text"
+    ],
+    [
+     "@0",
+     "Leadership should say.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n25",
+   "type": "section",
+   "text": "Part Five. Defense in Depth. The principle that should shape your whole program is one we introduced in Lecture One: defense in depth. Layer multiple, independent defenses so that when one fails, and one will fail, others catch the attack. Let me show you what that looks like by tracing a single common attack, a phishing email, through layered defenses.",
+   "part": 1,
+   "kicker": "PART FIVE",
+   "title": "Defense in Depth",
+   "subtitle": "",
+   "chips": [
+    [
+     "one will fail",
+     "One will fail"
+    ]
+   ],
+   "size": 140
+  },
+  {
+   "id": "n26",
+   "type": "rows",
+   "text": "Layer one: email filtering blocks most phishing messages before they reach inboxes. Layer two: one gets through. Training and a culture of reporting mean many employees recognize it and click the report button, which lets IT pull the message from every inbox. Layer three: one employee clicks and enters their password on a fake page. Phishing-resistant multi-factor authentication means the stolen password is useless. Layer four: suppose the authentication was a weaker kind and the attacker gets in. Conditional access rules notice the login is from an unusual location and device and block it, or demand reauthentication.",
+   "part": 1,
+   "kicker": "ONE PHISHING EMAIL",
+   "title": "Layers 1 to 4",
+   "headers": [
+    "Layer",
+    "Catches it",
+    ""
+   ],
+   "rows": [
+    [
+     "Layer one",
+     [
+      "1",
+      "Email filtering",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer two",
+     [
+      "2",
+      "Trained people report it",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer three",
+     [
+      "3",
+      "Phishing-resistant MFA",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer four",
+     [
+      "4",
+      "Conditional access",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n27",
+   "type": "rows",
+   "text": "Layer five: suppose the attacker gets past that too and lands on a laptop. Endpoint detection and response notices suspicious behavior and isolates the machine. Layer six: suppose the attacker evades that. Least privilege and segmentation mean the compromised account can't reach much. Layer seven: suppose they escalate anyway. Monitoring by a security operations center spots administrator accounts behaving strangely. Layer eight: suppose they launch ransomware. Immutable backups mean you restore rather than pay.",
+   "part": 1,
+   "kicker": "ONE PHISHING EMAIL",
+   "title": "Layers 5 to 8",
+   "headers": [
+    "Layer",
+    "Catches it",
+    ""
+   ],
+   "rows": [
+    [
+     "Layer five",
+     [
+      "5",
+      "EDR isolates the laptop",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer six",
+     [
+      "6",
+      "Least privilege, segmentation",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer seven",
+     [
+      "7",
+      "SOC monitoring",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Layer eight",
+     [
+      "8",
+      "Immutable backups",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n28",
+   "type": "takeaway",
+   "text": "Each layer is imperfect. But for an attack to succeed, it has to beat all of them, and every layer it has to beat raises its cost and its chance of being noticed. That's how ordinary businesses defend against capable attackers. Not with one perfect wall, but with many imperfect ones.",
+   "part": 1,
+   "kicker": "MANY IMPERFECT WALLS",
+   "lines": [
+    [
+     "@0",
+     "To succeed, an attack must beat",
+     "text"
+    ],
+    [
+     "@0",
+     "every layer.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n29",
+   "type": "section",
+   "text": "Part Six. Zero Trust. You will hear the phrase \"zero trust\" constantly from vendors, often as a product feature. It's actually not a product. It's a design philosophy, and a good one, so let me explain what it really means.",
+   "part": 1,
+   "kicker": "PART SIX",
+   "title": "Zero Trust",
+   "subtitle": "",
+   "chips": [
+    [
+     "design philosophy",
+     "A philosophy, not a product"
+    ]
+   ],
+   "size": 160
+  },
+  {
+   "id": "n30",
+   "type": "compare",
+   "text": "Recall the castle-and-moat model from Lecture Two. A hard perimeter, with everything inside trusted. Zero trust rejects that model. Its motto is \"never trust, always verify.\" Every user, every device, and every request is verified before being granted access, regardless of whether it comes from inside or outside the network. Being on the office Wi-Fi, or connected through the VPN, earns you nothing by itself. Zero trust rests on three principles, which are worth knowing because they come up in vendor conversations and in government guidance.",
+   "part": 1,
+   "kicker": "NEVER TRUST, ALWAYS VERIFY",
+   "title": "Castle vs. zero trust",
+   "cols": [
+    {
+     "phrase": "castle-and-moat model",
+     "title": "Castle and moat",
+     "sub": "inside = trusted",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "never trust, always verify",
+     "title": "Zero trust",
+     "sub": "every request verified",
+     "color": "teal",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "n31",
+   "type": "rows",
+   "text": "First, verify explicitly. Every access request is checked using all available signals: who the user is, how strongly they authenticated, whether their device is a known, company-managed, updated machine, where they're connecting from, and whether anything about the request is unusual. Second, use least privilege access. Grant only the access needed, only for as long as needed. Our old friend from Lecture Four. Third, assume breach. Design as though an attacker is already inside. Segment so that a compromise in one place can't spread. Encrypt internal traffic. Monitor everything.",
+   "part": 1,
+   "kicker": "THREE PRINCIPLES",
+   "title": "Zero trust",
+   "headers": [
+    "Principle",
+    "In practice",
+    ""
+   ],
+   "rows": [
+    [
+     "verify explicitly",
+     [
+      "Verify explicitly",
+      "User, device, location, oddities",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "use least privilege access",
+     [
+      "Least privilege",
+      "Only what's needed, only as long",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "assume breach",
+     [
+      "Assume breach",
+      "Segment, encrypt, monitor",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n32",
+   "type": "compare",
+   "text": "For a business your size, zero trust isn't a massive transformation project. It's a direction. Practically, it looks like this. Identity becomes the main control point: strong, phishing-resistant authentication through a central identity provider, as we discussed with single sign-on. Device health becomes part of the decision: access to sensitive applications is allowed only from company-managed devices that are updated and running endpoint protection. And access is granted to specific applications, rather than to the whole network. In practice, many companies are replacing traditional VPNs, which put a remote user onto the entire network, with zero trust network access, often abbreviated ZTNA, which connects a user only to the specific applications they're authorized to use. You may also hear the acronym SASE, pronounced \"sassy,\" which stands for secure access service edge, a category of cloud services that bundles zero trust network access with other network security functions.",
+   "part": 1,
+   "kicker": "FOR YOUR SIZE",
+   "title": "A direction, not a project",
+   "cols": [
+    {
+     "phrase": "traditional VPNs",
+     "title": "VPN",
+     "sub": "puts you on the whole network",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "zero trust network access",
+     "title": "ZTNA",
+     "sub": "only specific apps",
+     "color": "teal",
+     "items": [
+      [
+       "Identity becomes the main control point",
+       "Identity is the control point"
+      ],
+      [
+       "Device health",
+       "Device health counts"
+      ]
+     ]
+    }
+   ],
+   "footer": [
+    [
+     "pronounced \"sassy,\"",
+     "SASE (\"sassy\"): ZTNA bundled with more",
+     "muted"
+    ]
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "takeaway",
+   "text": "You don't need to memorize the product categories. What you need to know is this: when a vendor says \"zero trust,\" ask them which of those three principles their product actually helps with, and how. And when your IT provider designs remote access, the question to ask is, \"If this remote user's account were compromised, what could the attacker reach?\" The zero trust answer is: as little as possible.",
+   "part": 1,
+   "kicker": "THE QUESTION TO ASK",
+   "lines": [
+    [
+     "@0",
+     "\"If this account were compromised,",
+     "text"
+    ],
+    [
+     "@0",
+     "what could the attacker reach?\"",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n34",
+   "type": "section",
+   "text": "Part Seven. Backups That Survive. Now let's spend real time on backups, because they're the single most important control for surviving ransomware, and they're the control most often found to have failed at the worst moment.",
+   "part": 1,
+   "kicker": "PART SEVEN",
+   "title": "Backups That Survive",
+   "subtitle": "",
+   "chips": [
+    [
+     "most important control",
+     "The most important control"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "n35",
+   "type": "takeaway",
+   "text": "A backup is a copy of your data kept so you can restore it if the original is lost, corrupted, or encrypted. Simple enough. But modern attackers target backups specifically, as we've seen, so a backup strategy has to be designed with an attacker in mind, not just a hardware failure.",
+   "part": 1,
+   "kicker": "DESIGN FOR AN ATTACKER",
+   "lines": [
+    [
+     "@0",
+     "Not just hardware failure:",
+     "text"
+    ],
+    [
+     "@0",
+     "attackers target backups.",
+     "coral"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n36",
+   "type": "rows",
+   "text": "The classic guideline is called the three-two-one rule. Keep at least three copies of your important data, on at least two different types of storage, with at least one copy offsite. Modern versions add two more numbers, making it three-two-one-one-zero. The extra one means at least one copy should be offline or immutable. And the zero means zero errors when you test restoring. Let me explain those last two, because they're what separate surviving backups from doomed ones.",
+   "part": 1,
+   "kicker": "3-2-1-1-0",
+   "title": "The modern backup rule",
+   "headers": [
+    "Number",
+    "Means",
+    ""
+   ],
+   "rows": [
+    [
+     "at least three copies",
+     [
+      "3",
+      "Copies of important data",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "two different types of storage",
+     [
+      "2",
+      "Types of storage",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "one copy offsite",
+     [
+      "1",
+      "Copy offsite",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "offline or immutable",
+     [
+      "1",
+      "Offline or immutable copy",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "zero errors",
+     [
+      "0",
+      "Errors on test restore",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n37",
+   "type": "takeaway",
+   "text": "Immutable means the backup cannot be changed or deleted, by anyone, including an administrator, for a set period of time, say thirty days. Many modern backup systems and cloud storage services offer this feature. Why does it matter? Because, in a ransomware attack, the attackers often have administrator credentials. If your backups can be deleted by an administrator, they can be deleted by the attackers. An immutable backup survives even when the attackers control everything else. Offline backups, physically disconnected copies, achieve the same goal in an older way. Equally important: the credentials to manage your backups should be separate from your normal administrator credentials, protected with strong multi-factor authentication. In our opening story, the second company's backup server used the same administrator password as everything else. That's a common and fatal mistake.",
+   "part": 1,
+   "kicker": "IMMUTABLE",
+   "lines": [
+    [
+     "@0",
+     "Can't be changed or deleted,",
+     "text"
+    ],
+    [
+     "@0",
+     "even by an administrator.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "separate from your normal administrator credentials",
+     "Separate backup credentials, strong MFA"
+    ]
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "takeaway",
+   "text": "And then there's testing. A backup you haven't restored from is a hope, not a plan. Many organizations discover during an incident that their backups were incomplete, corrupted, missing critical systems, or that restoring them takes far longer than anyone imagined. Test restores regularly, at least a few times a year, and at least once a year, test restoring a complete critical system, not just a single file, and time how long it takes.",
+   "part": 1,
+   "kicker": "TESTING",
+   "lines": [
+    [
+     "@0",
+     "A backup you haven't restored from",
+     "text"
+    ],
+    [
+     "@0",
+     "is a hope, not a plan.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "test restoring a complete critical system",
+     "Yearly: restore a whole system, and time it"
+    ]
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "compare",
+   "text": "Two terms will help you have that conversation. Your recovery time objective, or RTO, is how quickly a system needs to be back up after a disruption. Your recovery point objective, or RPO, is how much data you can afford to lose, measured in time. If you back up once a night, your recovery point is up to a day of lost work. For each critical system, leadership should decide these numbers, and IT should confirm whether the current backups can meet them. Often, that conversation reveals a gap. For example, the business assumed the order system could be restored in four hours, but the backup design would actually take three days.",
+   "part": 1,
+   "kicker": "RTO AND RPO",
+   "title": "Two numbers leadership should set",
+   "cols": [
+    {
+     "phrase": "recovery time objective",
+     "title": "RTO",
+     "sub": "how fast it must be back",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "recovery point objective",
+     "title": "RPO",
+     "sub": "how much data you can lose",
+     "color": "teal",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "three days",
+     "\"Four hours\" assumed; three days actual",
+     "coral"
+    ]
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "takeaway",
+   "text": "One more trap: software as a service. Many companies assume that because their email and files are in a major cloud service, they're backed up. The provider does protect against its own hardware failures. But if an attacker or an employee deletes or encrypts your data, or a misconfigured sync wipes a folder, the provider's protections may not let you recover everything, especially after retention periods expire. Many companies use a separate, third-party backup service for their cloud email and files. Ask about it. Backups are part of a broader discipline called business continuity and disaster recovery: planning how the business keeps operating during a disruption, and how it restores systems afterward. Continuity includes the manual workarounds we discussed in Lecture Six: how you'll take orders, pay people, and serve customers if your systems are down for a week.",
+   "part": 1,
+   "kicker": "THE SAAS TRAP",
+   "lines": [
+    [
+     "@0",
+     "Cloud email and files",
+     "text"
+    ],
+    [
+     "@0",
+     "aren't automatically backed up for you.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "third-party backup service",
+     "Consider a separate SaaS backup"
+    ]
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "section",
+   "text": "Part Eight. Detection: Who's Watching? The difference between our two companies came down to this question: when the attackers were inside, was anyone watching? Let's build the vocabulary of detection.",
+   "part": 1,
+   "kicker": "PART EIGHT",
+   "title": "Detection: Who's Watching?",
+   "subtitle": "",
+   "chips": [
+    [
+     "was anyone watching",
+     "Was anyone watching?"
+    ]
+   ],
+   "size": 120
+  },
+  {
+   "id": "n42",
+   "type": "rows",
+   "text": "It starts with logging, which we discussed in Lecture Two: recording events across your systems, logins, network connections, file access, administrative changes, so that attacks can be detected and investigated. The next layer is endpoint detection and response, or EDR, which we covered in Lecture Six: software on every computer and server that watches behavior and can isolate a compromised device. A related term is XDR, extended detection and response, which combines signals from endpoints, email, network, cloud, and identity systems into a single view, because attacks often look suspicious only when you connect the dots across systems. Larger organizations collect logs from everywhere into a system called a SIEM, which stands for security information and event management. A SIEM correlates events and raises alerts when patterns look like attacks. It's powerful, but it requires skilled people to tune and monitor it.",
+   "part": 1,
+   "kicker": "THE VOCABULARY",
+   "title": "Tools that see",
+   "headers": [
+    "Term",
+    "What it does",
+    ""
+   ],
+   "rows": [
+    [
+     "logging",
+     [
+      "Logging",
+      "Records events",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "EDR, which",
+     [
+      "EDR",
+      "Watches each device",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "XDR",
+     [
+      "XDR",
+      "Connects endpoints, email, cloud",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "called a SIEM",
+     [
+      "SIEM",
+      "Correlates logs; needs experts",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n43",
+   "type": "rows",
+   "text": "Those people typically work in a security operations center, or SOC, the team that monitors for threats and responds to them, ideally around the clock. In a large company, the SOC is a room full of analysts working in shifts. Defenders in a SOC look for indicators of compromise, or IOCs, the clues that a system has been breached: a known malicious file, a connection to a known attacker server, a suspicious login pattern. They consume threat intelligence, information about current attackers, their tools, and their targets, to know what to look for. And the best teams do threat hunting, proactively searching their systems for attackers who may have slipped past the automated alarms.",
+   "part": 1,
+   "kicker": "THE SOC",
+   "title": "People who watch",
+   "headers": [
+    "Term",
+    "What it means",
+    ""
+   ],
+   "rows": [
+    [
+     "security operations center",
+     [
+      "SOC",
+      "Team watching around the clock",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "indicators of compromise",
+     [
+      "IOCs",
+      "Clues of a breach",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "threat intelligence",
+     [
+      "Threat intel",
+      "Who's attacking, how",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "threat hunting",
+     [
+      "Threat hunting",
+      "Searching for hidden attackers",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n44",
+   "type": "compare",
+   "text": "Now, here's the reality for a business your size: you can't build a round-the-clock security operations center. It would require at least five or six skilled analysts just to cover every hour of every day, and they're expensive and scarce. Fortunately, you don't have to. You can rent one. Managed detection and response, or MDR, is an outsourced service in which a provider's security operations center monitors your endpoint detection and other tools around the clock, investigates alerts, and takes action, like isolating a compromised machine, when it finds an attack. MDR is, in effect, the small business's security operations center, and it's typically priced per device per month, in a range that's realistic for companies with dozens to hundreds of employees. You'll also hear the broader term managed security service provider, or MSSP, a firm that provides ongoing security services, which might include monitoring, firewall management, vulnerability scanning, and more.",
+   "part": 1,
+   "kicker": "YOU CAN'T BUILD ONE",
+   "title": "So rent one",
+   "cols": [
+    {
+     "phrase": "five or six skilled analysts",
+     "title": "Build",
+     "sub": "5\u20136 analysts, 24/7",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "Managed detection and response",
+     "title": "MDR",
+     "sub": "a rented SOC, per device",
+     "color": "teal",
+     "items": [
+      [
+       "managed security service provider",
+       "MSSP: broader security services"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "n45",
+   "type": "takeaway",
+   "text": "A crucial distinction: your managed service provider, the IT company that keeps your computers running, is not necessarily a managed security service provider. Some IT providers offer strong security services; many offer only basic ones. When you ask, \"Who's watching for attacks at three in the morning on a Sunday?\", make sure the answer is a specific team with a specific response time, not \"our tools send us emails.\"",
+   "part": 1,
+   "kicker": "A CRUCIAL DISTINCTION",
+   "lines": [
+    [
+     "@0",
+     "Your IT provider isn't necessarily",
+     "text"
+    ],
+    [
+     "@0",
+     "a security provider.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "our tools send us emails",
+     "Not \"our tools send us emails\""
+    ]
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "takeaway",
+   "text": "If I had to name the single biggest gap at most small and medium-sized businesses, it would be this one. Many have invested in protection. Very few have anyone watching. For many companies, adding EDR with an MDR service is the single most valuable step after multi-factor authentication and protected backups.",
+   "part": 1,
+   "kicker": "THE BIGGEST GAP",
+   "lines": [
+    [
+     "@0",
+     "Many have protection.",
+     "text"
+    ],
+    [
+     "@0",
+     "Very few have anyone watching.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "EDR with an MDR service",
+     "After MFA and backups: EDR + MDR"
+    ]
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "section",
+   "text": "Part Nine. Incident Response: The Plan. Incident response is the planned process for detecting, containing, eliminating, and recovering from an attack. We sketched the first six hours of a ransomware incident in Lecture Six. Now let's talk about building the plan.",
+   "part": 1,
+   "kicker": "PART NINE",
+   "title": "Incident Response: The Plan",
+   "subtitle": "",
+   "chips": [],
+   "size": 120
+  },
+  {
+   "id": "n48",
+   "type": "bullets",
+   "text": "An incident response plan is a written playbook for who does what when an incident happens. It doesn't need to be long. In fact, a short plan that people have actually read and rehearsed beats a long one sitting in a binder. A good plan for a company your size covers a handful of things. Who's on the response team, with contact information, including personal phone numbers, because company systems may be down. Typically, you or another executive, IT, finance, legal, human resources, communications, and the outside experts. Who has authority to make major decisions, like shutting down systems, engaging outside firms, notifying authorities, and considering ransom demands.",
+   "part": 1,
+   "kicker": "THE PLAN",
+   "title": "Short, read, rehearsed",
+   "items": [
+    [
+     "Who's on the response team",
+     "The team, with personal phone numbers",
+     "teal"
+    ],
+    [
+     "Who has authority",
+     "Who decides what",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n49",
+   "type": "bullets",
+   "text": "Who to call outside the company: your incident response firm, your cyber insurance carrier's claims line, your breach lawyer, the FBI, and your IT provider's emergency contact. Ideally, you'll have an incident response retainer, a pre-negotiated agreement with an incident response firm, so that you're not shopping for help in the middle of a crisis. Check your cyber insurance policy first, because many policies specify approved firms. How you'll communicate if email and chat are compromised. The basic steps for the most likely scenarios: ransomware, business email compromise and fraudulent payment, a compromised email account, a lost or stolen laptop, and a data exposure. And how you'll handle notifications. Almost every United States state, and many countries, have breach notification laws requiring you to notify affected individuals, and sometimes regulators, when certain personal information is breached, often within specific deadlines. Your lawyer handles the legal analysis, but your plan should note that the lawyer needs to be involved early.",
+   "part": 1,
+   "kicker": "THE PLAN, CONTINUED",
+   "title": "Calls, channels, scenarios",
+   "items": [
+    [
+     "Who to call outside the company",
+     "Outside calls: IR firm, insurer, lawyer, FBI",
+     "teal"
+    ],
+    [
+     "incident response retainer",
+     "An incident response retainer",
+     "amber"
+    ],
+    [
+     "How you'll communicate",
+     "A backup communication channel",
+     "teal"
+    ],
+    [
+     "breach notification laws",
+     "Lawyer early for notification laws",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n50",
+   "type": "flow",
+   "text": "Incident response professionals usually describe the process in phases. Preparation, everything you do before an incident. Detection and analysis, recognizing that something is happening and understanding it. Containment, eradication, and recovery, stopping the spread, removing the attacker, and restoring operations. And post-incident activity, learning lessons and improving. That last phase is often skipped, and it shouldn't be. Every incident, even a small one, should end with a short review: what happened, what worked, what didn't, and what we'll change.",
+   "part": 1,
+   "kicker": "THE PHASES",
+   "title": "From preparation to lessons",
+   "nodes": [
+    [
+     "Preparation",
+     "Prepare",
+     "before"
+    ],
+    [
+     "Detection and analysis",
+     "Detect",
+     "understand"
+    ],
+    [
+     "Containment, eradication, and recovery",
+     "Contain",
+     "remove, restore"
+    ],
+    [
+     "post-incident activity",
+     "Learn",
+     "don't skip it"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n51",
+   "type": "takeaway",
+   "text": "During an investigation, you'll hear about digital forensics: collecting and analyzing digital evidence, logs, disk images, memory captures, to understand exactly what happened. Forensics is how you answer the questions that determine your legal obligations: what data was accessed, and when. And it depends heavily on evidence being preserved, which is why we stressed not wiping systems too early.",
+   "part": 1,
+   "kicker": "DIGITAL FORENSICS",
+   "lines": [
+    [
+     "@0",
+     "What was accessed, and when?",
+     "text"
+    ],
+    [
+     "@0",
+     "Preserve the evidence.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n52",
+   "type": "section",
+   "text": "Part Ten. Tabletop Exercises. The single most cost-effective preparation you can do is a tabletop exercise. A tabletop exercise is a rehearsal in which leaders sit around a table and talk through a simulated incident, step by step, to test the plan and their own decision-making.",
+   "part": 1,
+   "kicker": "PART TEN",
+   "title": "Tabletop Exercises",
+   "subtitle": "",
+   "chips": [
+    [
+     "most cost-effective preparation",
+     "The most cost-effective preparation"
+    ]
+   ],
+   "size": 140
+  },
+  {
+   "id": "n53",
+   "type": "flow",
+   "text": "Here's how one works. A facilitator, often your virtual CISO, your incident response firm, or your IT provider, presents a scenario. \"It's Monday at six in the morning. Staff report that they can't log in. Several servers display a ransom note. What do you do?\" The team discusses. Then the facilitator adds new developments, sometimes called injects. \"The attackers have posted a sample of your employee records on their leak site.\" \"A reporter from the local paper calls asking for comment.\" \"Your backups appear to have been deleted.\" \"The insurance company asks whether multi-factor authentication was on the compromised account.\" Each inject forces decisions.",
+   "part": 1,
+   "kicker": "HOW IT WORKS",
+   "title": "A scenario, then injects",
+   "nodes": [
+    [
+     "presents a scenario",
+     "Scenario",
+     "\"Monday, 6 a.m....\""
+    ],
+    [
+     "The team discusses",
+     "Discuss",
+     ""
+    ],
+    [
+     "called injects",
+     "Injects",
+     "leak, reporter, backups"
+    ],
+    [
+     "forces decisions",
+     "Decisions",
+     ""
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n54",
+   "type": "bullets",
+   "text": "A good tabletop exercise takes two to three hours. It costs very little. And it reliably uncovers gaps that would otherwise surface during a real crisis. Common discoveries include: nobody has the incident response firm's phone number; the plan assumes email works; nobody knows who has authority to approve shutting down the production line; the backup restore would take far longer than the business can tolerate; legal and communications have never discussed how to talk to customers.",
+   "part": 1,
+   "kicker": "TWO TO THREE HOURS",
+   "title": "Gaps it reliably uncovers",
+   "items": [
+    [
+     "nobody has the incident response firm's phone number",
+     "Nobody has the IR firm's number",
+     "coral"
+    ],
+    [
+     "the plan assumes email works",
+     "The plan assumes email works",
+     "coral"
+    ],
+    [
+     "shutting down the production line",
+     "Unclear authority to shut down",
+     "coral"
+    ],
+    [
+     "far longer than the business can tolerate",
+     "Restores take far too long",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n55",
+   "type": "takeaway",
+   "text": "I'd encourage every chief executive listening to this course to run at least one tabletop exercise a year with their leadership team, and to participate personally. Some companies alternate scenarios: ransomware one year, a fraudulent payment the next, a data breach caused by a vendor the year after that.",
+   "part": 1,
+   "kicker": "EVERY YEAR",
+   "lines": [
+    [
+     "@0",
+     "Run a tabletop with your leaders,",
+     "text"
+    ],
+    [
+     "@0",
+     "and take part yourself.",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n56",
+   "type": "section",
+   "text": "Part Eleven. Cyber Insurance. Cyber insurance is insurance that covers losses from cyber incidents. For most small and medium-sized businesses, it's a sensible part of the risk management mix, a way to transfer some of the financial risk you can't eliminate. But it's widely misunderstood, so let me give you the essentials.",
+   "part": 1,
+   "kicker": "PART ELEVEN",
+   "title": "Cyber Insurance",
+   "subtitle": "",
+   "chips": [
+    [
+     "widely misunderstood",
+     "Widely misunderstood"
+    ]
+   ],
+   "size": 150
+  },
+  {
+   "id": "n57",
+   "type": "compare",
+   "text": "Cyber policies typically include several kinds of coverage. First-party coverage pays for your own losses: incident response and forensic investigation, legal advice, notification costs, data restoration, business interruption losses while you're down, and, in many policies, ransom payments where legally permissible. Third-party coverage pays for claims against you: lawsuits from affected customers, regulatory fines and penalties where insurable, and liability to business partners. Many policies also offer coverage for social engineering fraud, like the vendor payment fraud from Lecture Seven, but often as a separate, smaller limit, sometimes called a sublimit. Read that part carefully; many businesses discover after a fraudulent wire that their coverage for it was a fraction of what they assumed.",
+   "part": 1,
+   "kicker": "WHAT IT COVERS",
+   "title": "First-party and third-party",
+   "cols": [
+    {
+     "phrase": "First-party coverage",
+     "title": "First-party",
+     "sub": "your own losses",
+     "color": "teal",
+     "items": [
+      [
+       "business interruption",
+       "Response, restoration, downtime"
+      ]
+     ]
+    },
+    {
+     "phrase": "Third-party coverage",
+     "title": "Third-party",
+     "sub": "claims against you",
+     "color": "teal",
+     "items": [
+      [
+       "sublimit",
+       "Watch the fraud sublimit"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "n58",
+   "type": "bullets",
+   "text": "The insurance market for cyber has changed a lot. After a surge of ransomware claims around twenty twenty and twenty twenty-one, insurers raised prices sharply and became much more demanding. Today, applications ask detailed questions about your security controls, and many insurers require specific controls before they'll offer coverage at all. Common requirements include multi-factor authentication for email, remote access, and administrator accounts; endpoint detection and response; protected, tested backups; regular patching; and security awareness training. In a sense, insurers have become one of the most powerful forces pushing small businesses toward good security, because they've priced the risk.",
+   "part": 1,
+   "kicker": "INSURERS NOW REQUIRE",
+   "title": "Common conditions",
+   "items": [
+    [
+     "multi-factor authentication for email",
+     "MFA on email, remote, admin",
+     "teal"
+    ],
+    [
+     "endpoint detection and response",
+     "EDR",
+     "teal"
+    ],
+    [
+     "protected, tested backups",
+     "Protected, tested backups",
+     "teal"
+    ],
+    [
+     "security awareness training",
+     "Patching and training",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n59",
+   "type": "takeaway",
+   "text": "And here's the critical warning. Answer insurance applications accurately. If your application states that you use multi-factor authentication on all remote access, and an incident reveals that you didn't, the insurer may dispute or deny your claim, and there have been court cases over exactly this. Have your IT provider review the security questions on the application before you sign it.",
+   "part": 1,
+   "kicker": "THE CRITICAL WARNING",
+   "lines": [
+    [
+     "@0",
+     "Answer applications accurately.",
+     "coral"
+    ],
+    [
+     "@0",
+     "Have IT review them first.",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n60",
+   "type": "takeaway",
+   "text": "Also understand the exclusions. Many policies exclude acts of war, and after NotPetya, which was attributed to the Russian military, there was major litigation over whether such exclusions applied to cyberattacks. The pharmaceutical company Merck fought its insurers for years over a large NotPetya-related claim, and courts largely sided with Merck under the policy language involved, which then led parts of the insurance market to write more explicit exclusions for certain state-backed cyberattacks. Ask your broker how your policy treats attacks attributed to nation-states. Finally, use the insurer's resources. Many cyber insurers provide free or discounted services to policyholders: risk assessments, training, vulnerability scanning, and a breach hotline with pre-approved incident response firms. Many policyholders never use them.",
+   "part": 1,
+   "kicker": "EXCLUSIONS AND EXTRAS",
+   "lines": [
+    [
+     "@0",
+     "Ask how state-backed attacks are treated.",
+     "text"
+    ],
+    [
+     "@0",
+     "Use the insurer's free services.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "Merck fought its insurers",
+     "Merck vs. insurers over NotPetya"
+    ]
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "section",
+   "text": "Part Twelve. Compliance: Necessary but Not Sufficient. Compliance means meeting legal, regulatory, or contractual security requirements. Depending on your industry, you may face several. Let me name the most common ones, so you'll recognize them.",
+   "part": 1,
+   "kicker": "PART TWELVE",
+   "title": "Compliance: Necessary but Not Sufficient",
+   "subtitle": "",
+   "chips": [],
+   "size": 96
+  },
+  {
+   "id": "n62",
+   "type": "rows",
+   "text": "If you accept credit or debit cards, you're subject to PCI DSS, the Payment Card Industry Data Security Standard, set by the major card brands and enforced through your payment processor. Its requirements scale with the volume of card transactions you handle. Many small businesses reduce their burden dramatically by using payment services that keep card numbers off their own systems entirely. If you're in health care, or you handle health information on behalf of health care providers, you're subject to HIPAA, the United States law that includes security requirements for protecting health information. If you sell software or services to other businesses, customers may require a SOC two report, which we mentioned last lecture, as evidence of your security controls. If you do business with the Department of Defense, you may need CMMC certification.",
+   "part": 1,
+   "kicker": "COMMON REQUIREMENTS",
+   "title": "Which apply to you?",
+   "headers": [
+    "Rule",
+    "If you...",
+    ""
+   ],
+   "rows": [
+    [
+     "PCI DSS",
+     [
+      "PCI DSS",
+      "Accept payment cards",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "HIPAA",
+     [
+      "HIPAA",
+      "Handle health information",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "SOC two report",
+     [
+      "SOC 2",
+      "Sell to businesses",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "CMMC certification",
+     [
+      "CMMC",
+      "Work with the DoD",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n63",
+   "type": "rows",
+   "text": "If you provide financial services, broadly defined, which in the United States can include things like tax preparers, mortgage brokers, and even car dealers that arrange financing, the Federal Trade Commission's Safeguards Rule requires a written information security program, a designated qualified individual to oversee it, multi-factor authentication, encryption, and, since twenty twenty-four, notification to the FTC of certain breaches. If you're a public company, the Securities and Exchange Commission, since late twenty twenty-three, requires you to disclose a material cybersecurity incident, one that a reasonable investor would consider important, generally within four business days of determining that it's material, and to describe your cybersecurity risk management and governance in your annual report. Even if you're private, you may supply public companies who will ask about your security because of these rules. And nearly every business is subject to state breach notification laws and, increasingly, state privacy laws, plus international laws like Europe's General Data Protection Regulation, the GDPR, if you handle personal data of people in the European Union.",
+   "part": 1,
+   "kicker": "MORE REQUIREMENTS",
+   "title": "And these",
+   "headers": [
+    "Rule",
+    "If you...",
+    ""
+   ],
+   "rows": [
+    [
+     "Safeguards Rule",
+     [
+      "FTC Safeguards",
+      "Offer \"financial services\"",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "Securities and Exchange Commission",
+     [
+      "SEC",
+      "Are public: 4 business days",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "state breach notification laws",
+     [
+      "State laws, GDPR",
+      "Hold personal data",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n64",
+   "type": "takeaway",
+   "text": "Here's the essential point about compliance. It is necessary, but it is not the same as security. Compliance frameworks set minimums, often lag behind current threats, and can be satisfied on paper while real risks go unaddressed. Plenty of companies that passed their audits were breached. Use compliance requirements as a floor and a forcing function. Build your program around your actual risks, and you'll usually find that compliance follows naturally.",
+   "part": 1,
+   "kicker": "THE ESSENTIAL POINT",
+   "lines": [
+    [
+     "@0",
+     "Compliance is necessary,",
+     "text"
+    ],
+    [
+     "@0",
+     "but it is not security.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "a floor and a forcing function",
+     "Use it as a floor"
+    ]
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "section",
+   "text": "Part Thirteen. People, Partners, and Budget. Let's talk about how to staff and fund all of this.",
+   "part": 1,
+   "kicker": "PART THIRTEEN",
+   "title": "People, Partners, and Budget",
+   "subtitle": "",
+   "chips": [],
+   "size": 120
+  },
+  {
+   "id": "n66",
+   "type": "cards",
+   "text": "For most businesses in your range, the realistic model is a combination. An internal owner on the leadership team. An IT provider or internal IT staff handling day-to-day technology. A managed detection and response service watching for attacks. A virtual CISO or security consultant providing strategy and oversight, at least periodically. An incident response firm on retainer, often through your insurer. And periodic outside testing, which is the subject of our next lecture.",
+   "part": 1,
+   "kicker": "THE REALISTIC MODEL",
+   "title": "A combination",
+   "cards": [
+    [
+     "An internal owner",
+     "Internal owner",
+     "",
+     "teal"
+    ],
+    [
+     "An IT provider",
+     "IT provider",
+     "",
+     "teal"
+    ],
+    [
+     "managed detection and response service",
+     "MDR",
+     "",
+     "teal"
+    ],
+    [
+     "A virtual CISO",
+     "Virtual CISO",
+     "",
+     "teal"
+    ],
+    [
+     "incident response firm on retainer",
+     "IR retainer",
+     "",
+     "teal"
+    ],
+    [
+     "periodic outside testing",
+     "Outside testing",
+     "",
+     "amber"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "n67",
+   "type": "takeaway",
+   "text": "How much should you spend? There's no universal answer, and you should be skeptical of anyone who gives you one with great confidence. Some industry surveys suggest organizations commonly spend somewhere around ten percent of their IT budget on security, with heavily regulated or high-risk industries spending more. A better approach is to start from your risk register and ask: what are the controls that address our biggest risks, what do they cost, and how does that compare to the potential impact? You'll find that a relatively small number of controls, MFA, patching, EDR with monitoring, protected backups, and payment verification procedures, address a very large share of the risk, at a cost that's modest compared with a single serious incident.",
+   "part": 1,
+   "kicker": "HOW MUCH TO SPEND?",
+   "lines": [
+    [
+     "@0",
+     "Start from your risk register.",
+     "text"
+    ],
+    [
+     "@0",
+     "A few controls cover most risk.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "ten percent of their IT budget",
+     "Surveys: often ~10% of IT budget"
+    ]
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "rows",
+   "text": "Here's a rough priority order I'd suggest for a company starting from little. First, multi-factor authentication everywhere, moving to phishing-resistant for critical accounts. Second, protected, tested backups. Third, payment and bank-detail verification procedures with dual control. Fourth, prompt patching and replacement of end-of-life systems, especially internet-facing ones. Fifth, endpoint detection and response with round-the-clock monitoring.",
+   "part": 1,
+   "kicker": "PRIORITY ORDER",
+   "title": "Starting from little: 1 to 5",
+   "headers": [
+    "#",
+    "Control",
+    ""
+   ],
+   "rows": [
+    [
+     "First, multi-factor",
+     [
+      "1",
+      "MFA everywhere",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Second, protected",
+     [
+      "2",
+      "Protected, tested backups",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Third, payment",
+     [
+      "3",
+      "Payment verification, dual control",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fourth, prompt patching",
+     [
+      "4",
+      "Patching; replace end of life",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fifth, endpoint",
+     [
+      "5",
+      "EDR with 24/7 monitoring",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n69",
+   "type": "rows",
+   "text": "Sixth, an incident response plan, a retainer, and a tabletop exercise. Seventh, security awareness training focused on reporting. Eighth, least privilege, separate admin accounts, and offboarding discipline. Ninth, segmentation, especially for guest Wi-Fi, devices, and operational technology. And tenth, a vendor risk list and contract terms for your top-tier vendors. If you've done all ten well, you're ahead of the great majority of businesses your size.",
+   "part": 1,
+   "kicker": "PRIORITY ORDER",
+   "title": "6 to 10",
+   "headers": [
+    "#",
+    "Control",
+    ""
+   ],
+   "rows": [
+    [
+     "Sixth, an incident",
+     [
+      "6",
+      "IR plan, retainer, tabletop",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Seventh, security",
+     [
+      "7",
+      "Training focused on reporting",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Eighth, least",
+     [
+      "8",
+      "Least privilege, offboarding",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Ninth, segmentation",
+     [
+      "9",
+      "Segmentation",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "And tenth",
+     [
+      "10",
+      "Vendor list and contract terms",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": [
+    [
+     "ahead of the great majority",
+     "All ten done well: ahead of most",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "section",
+   "text": "Part Fourteen. Measuring What Matters. What gets measured gets managed. So what should you ask to see in a quarterly security report? Here's a short dashboard that tells a leadership team a great deal, without technical jargon.",
+   "part": 1,
+   "kicker": "PART FOURTEEN",
+   "title": "Measuring What Matters",
+   "subtitle": "",
+   "chips": [
+    [
+     "quarterly security report",
+     "A quarterly dashboard"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "n71",
+   "type": "rows",
+   "text": "The percentage of accounts protected by multi-factor authentication, with a list of any exceptions. The goal is one hundred percent, with exceptions justified and tracked. The percentage of computers and servers covered by endpoint detection and response. Patch latency: how many days, on average, it takes to install critical updates on internet-facing systems, and how many known critical vulnerabilities are currently open. The number of systems that are end of life, and the replacement timeline. The date of the last successful test restore of a full critical system, and how long it took compared with the recovery time objective.",
+   "part": 1,
+   "kicker": "THE DASHBOARD",
+   "title": "Part one",
+   "headers": [
+    "Metric",
+    "Goal",
+    ""
+   ],
+   "rows": [
+    [
+     "protected by multi-factor",
+     [
+      "MFA coverage",
+      "100%, exceptions tracked",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "covered by endpoint detection",
+     [
+      "EDR coverage",
+      "Every device",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Patch latency",
+     [
+      "Patch latency",
+      "Days on internet-facing",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "end of life",
+     [
+      "End-of-life count",
+      "With replacement dates",
+      ""
+     ],
+     "amber"
+    ],
+    [
+     "last successful test restore",
+     [
+      "Last full restore",
+      "Vs. recovery time objective",
+      ""
+     ],
+     "amber"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n72",
+   "type": "rows",
+   "text": "The phishing report rate: what share of employees report simulated or real phishing messages. The number of accounts belonging to people who've left, found in the last access review. The goal is zero. Incidents in the period, even minor ones, and what was learned. And progress on the top items in the risk register. A one-page report with these numbers, reviewed quarterly, will tell you more about your actual security than any vendor presentation. It will also show your insurer, your customers, and, if it ever comes to that, a court, that leadership took security seriously.",
+   "part": 1,
+   "kicker": "THE DASHBOARD",
+   "title": "Part two",
+   "headers": [
+    "Metric",
+    "Goal",
+    ""
+   ],
+   "rows": [
+    [
+     "phishing report rate",
+     [
+      "Report rate",
+      "Rising",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "people who've left",
+     [
+      "Leftover accounts",
+      "Zero",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Incidents in the period",
+     [
+      "Incidents",
+      "And lessons",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "risk register",
+     [
+      "Risk register",
+      "Progress on top items",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": [
+    [
+     "one-page report",
+     "One page, quarterly",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "section",
+   "text": "Part Fifteen. Seven Common Mistakes. Before the plan, let me name seven mistakes I see small and medium-sized businesses make again and again. Avoiding them is often worth more than any new purchase.",
+   "part": 1,
+   "kicker": "PART FIFTEEN",
+   "title": "Seven Common Mistakes",
+   "subtitle": "",
+   "chips": [
+    [
+     "Avoiding them",
+     "Avoid these first"
+    ]
+   ],
+   "size": 140
+  },
+  {
+   "id": "n74",
+   "type": "rows",
+   "text": "Mistake one: assuming the IT provider handles security. Many managed service providers are excellent at keeping computers running but offer only basic security, and their contracts often say so in the fine print. Read your agreement. Ask exactly which security services you're paying for, and which you're not. Mistake two: buying tools without anyone to run them. A company buys an endpoint detection product or a log collection system, installs it, and nobody ever looks at the alerts. A security tool that nobody watches is mostly an expense. Buy monitoring along with the tool, or don't buy the tool. Mistake three: exceptions that become permanent. \"The owner finds multi-factor authentication annoying, so we turned it off for him.\" \"That old server can't run the security software, so we left it out.\" \"The vendor needed admin access for one project, two years ago.\" Every exception is a door, and attackers are very good at finding the open ones. Track exceptions, give each one an expiry date, and review them. Mistake four: backups that share fate with production. Backups on the same network, with the same administrator password, or synced so that encrypted files overwrite good copies. If an attacker who controls your network can reach your backups, you don't have backups; you have a second target.",
+   "part": 1,
+   "kicker": "MISTAKES 1 TO 4",
+   "title": "Seen again and again",
+   "headers": [
+    "#",
+    "Mistake",
+    ""
+   ],
+   "rows": [
+    [
+     "assuming the IT provider handles security",
+     [
+      "1",
+      "Assuming the IT provider handles security",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "buying tools without anyone to run them",
+     [
+      "2",
+      "Tools nobody watches",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "exceptions that become permanent",
+     [
+      "3",
+      "Exceptions that never expire",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "backups that share fate with production",
+     [
+      "4",
+      "Backups that share fate",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "n75",
+   "type": "rows",
+   "text": "Mistake five: treating compliance as the finish line. Passing an audit or completing a questionnaire feels like success. But audits sample, questionnaires trust, and attackers don't care about either. Use compliance as a floor. Mistake six: no plan for the first hour. When an incident hits, companies without a plan lose precious time deciding who to call, arguing about whether to shut systems down, and calling the wrong firm, sometimes jeopardizing insurance coverage. One page, written in advance, prevents most of this. And mistake seven: security as a project instead of a habit. A company does a big security push after a scare, then goes quiet for three years while the environment drifts: new apps, new staff, new exceptions, old systems aging out of support. Security decays without attention. The quarterly review and dashboard we discussed earlier exist precisely to turn security into a habit. If you recognize your company in any of these, you're in good company. Almost every business does some of them. The point is to notice, and fix them one at a time.",
+   "part": 1,
+   "kicker": "MISTAKES 5 TO 7",
+   "title": "And the last three",
+   "headers": [
+    "#",
+    "Mistake",
+    ""
+   ],
+   "rows": [
+    [
+     "treating compliance as the finish line",
+     [
+      "5",
+      "Compliance as the finish line",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "no plan for the first hour",
+     [
+      "6",
+      "No plan for the first hour",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "security as a project instead of a habit",
+     [
+      "7",
+      "A project, not a habit",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "fix them one at a time",
+     [
+      "Fix",
+      "One at a time",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "n76",
+   "type": "section",
+   "text": "Part Sixteen. In the Boardroom: A Ninety-Day Plan. Let me end with a concrete plan you could start on Monday.",
+   "part": 1,
+   "kicker": "PART SIXTEEN",
+   "title": "In the Boardroom: A Ninety-Day Plan",
+   "subtitle": "",
+   "chips": [
+    [
+     "start on Monday",
+     "Start Monday"
+    ]
+   ],
+   "size": 110
+  },
+  {
+   "id": "n77",
+   "type": "bullets",
+   "text": "In the first thirty days: Designate an executive owner for cybersecurity. Ask your IT provider for the dashboard numbers I just listed, even if many come back as \"we don't know\"; that's useful information. Confirm multi-factor authentication on email, remote access, financial systems, and administrator accounts, and close the exceptions. Put in writing the rule that bank detail changes must be verified by a call to a known number, with two people involved in payments. Read your cyber insurance policy, or get a quote if you don't have one.",
+   "part": 1,
+   "kicker": "DAYS 1 TO 30",
+   "title": "Decide and confirm",
+   "items": [
+    [
+     "Designate an executive owner",
+     "Name an executive owner",
+     "teal"
+    ],
+    [
+     "dashboard numbers",
+     "Get the dashboard numbers",
+     "teal"
+    ],
+    [
+     "close the exceptions",
+     "MFA confirmed; exceptions closed",
+     "teal"
+    ],
+    [
+     "Read your cyber insurance policy",
+     "Payment rule; read the insurance",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n78",
+   "type": "bullets",
+   "text": "In days thirty to sixty: Confirm that your backups are immutable or offline, use separate credentials, and have been test-restored. Get endpoint detection and response on every device, with round-the-clock monitoring. Do an access review and remove leftover accounts. Identify your end-of-life systems and budget their replacement. List your critical vendors.",
+   "part": 1,
+   "kicker": "DAYS 30 TO 60",
+   "title": "Backups, watching, access",
+   "items": [
+    [
+     "immutable or offline",
+     "Immutable, separate, test-restored backups",
+     "teal"
+    ],
+    [
+     "round-the-clock monitoring",
+     "EDR with 24/7 monitoring",
+     "teal"
+    ],
+    [
+     "access review",
+     "Access review",
+     "teal"
+    ],
+    [
+     "end-of-life systems",
+     "End-of-life list; critical vendors",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n79",
+   "type": "bullets",
+   "text": "In days sixty to ninety: Write a short incident response plan, arrange an incident response retainer, and run a tabletop exercise with your leadership team. Start a simple risk register. Consider engaging a virtual CISO to build the program forward from here. And schedule your first quarterly security review. That's it. Ninety days, mostly decisions and conversations rather than big technology projects. It will put you in the position of the first company in our opening story.",
+   "part": 1,
+   "kicker": "DAYS 60 TO 90",
+   "title": "Plan and rehearse",
+   "items": [
+    [
+     "short incident response plan",
+     "IR plan and retainer",
+     "teal"
+    ],
+    [
+     "run a tabletop exercise",
+     "A tabletop exercise",
+     "teal"
+    ],
+    [
+     "simple risk register",
+     "A risk register",
+     "teal"
+    ],
+    [
+     "first quarterly security review",
+     "First quarterly review",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n80",
+   "type": "section",
+   "text": "Part Seventeen. Lecture in Review. Here are the five big ideas from this lecture.",
+   "part": 1,
+   "kicker": "PART SEVENTEEN",
+   "title": "Lecture in Review",
+   "subtitle": "",
+   "chips": [
+    [
+     "five big ideas",
+     "Five big ideas"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "n81",
+   "type": "rows",
+   "text": "First, security is a business risk that needs an executive owner, a regular place on the leadership agenda, and, for many companies your size, the part-time expertise of a virtual CISO. Second, frameworks give you a map. The NIST Cybersecurity Framework's six functions, govern, identify, protect, detect, respond, and recover, reveal where you're over- and under-invested. Most small businesses are weakest in detect, respond, and recover. Third, defense in depth and zero trust mean layering independent controls and assuming that some will fail. Identity, device health, least privilege, and segmentation are the practical core. Fourth, the two capabilities that most often separate survivors from casualties are backups that attackers can't delete, tested by real restores, and someone watching around the clock, which for most small businesses means endpoint detection with a managed detection and response service. And fifth, preparation is cheap compared to improvisation. A short incident response plan, a retainer, a tabletop exercise, accurate insurance applications, and a one-page quarterly dashboard put you in the position of the first company in our opening story.",
+   "part": 1,
+   "kicker": "LECTURE IN REVIEW",
+   "title": "Five big ideas",
+   "headers": [
+    "#",
+    "Idea",
+    ""
+   ],
+   "rows": [
+    [
+     "First, security",
+     [
+      "1",
+      "Security needs an executive owner",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Second, frameworks",
+     [
+      "2",
+      "Frameworks show where you're weak",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Third, defense in depth",
+     [
+      "3",
+      "Layers and zero trust assume failure",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fourth, the two capabilities",
+     [
+      "4",
+      "Untouchable backups and 24/7 watching",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "And fifth, preparation",
+     [
+      "5",
+      "Preparation is cheap; improvisation isn't",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "n82",
+   "type": "takeaway",
+   "text": "If you do one thing this week, ask for the dashboard numbers from this lecture, even if many come back as \"we don't know.\" Then start the ninety-day plan.",
+   "part": 1,
+   "kicker": "DO ONE THING THIS WEEK",
+   "lines": [
+    [
+     "@0",
+     "Ask for the dashboard numbers.",
+     "amber"
+    ],
+    [
+     "@0",
+     "Then start the ninety-day plan.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "n83",
+   "type": "section",
+   "text": "Part Eighteen. Words to Know. Let's review today's vocabulary.",
+   "part": 1,
+   "kicker": "PART EIGHTEEN",
+   "title": "Words to Know",
+   "subtitle": "",
+   "chips": [
+    [
+     "today's vocabulary",
+     "Today's vocabulary"
+    ]
+   ],
+   "size": 150
+  },
+  {
+   "id": "v01",
+   "type": "term",
+   "text": "Risk management. Identifying, assessing, and deciding how to treat risks: reduce, transfer, avoid, or accept. A risk register is the list that records those decisions.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 1 OF 24",
+   "term": "Risk management",
+   "definition": "Identifying, assessing, and deciding how to treat risks: reduce, transfer, avoid, or accept. A risk register is the list that records those decisions."
+  },
+  {
+   "id": "v02",
+   "type": "term",
+   "text": "Virtual CISO, or vCISO. A part-time, outsourced chief information security officer.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 2 OF 24",
+   "term": "Virtual CISO, or vCISO",
+   "definition": "A part-time, outsourced chief information security officer."
+  },
+  {
+   "id": "v03",
+   "type": "term",
+   "text": "NIST Cybersecurity Framework, or CSF. A framework organizing security into six functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 3 OF 24",
+   "term": "NIST Cybersecurity Framework, or CSF",
+   "definition": "A framework organizing security into six functions: Govern, Identify, Protect, Detect, Respond, and Recover."
+  },
+  {
+   "id": "v04",
+   "type": "term",
+   "text": "CIS Controls. A prioritized list of security practices, with a starter set for smaller organizations.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 4 OF 24",
+   "term": "CIS Controls",
+   "definition": "A prioritized list of security practices, with a starter set for smaller organizations."
+  },
+  {
+   "id": "v05",
+   "type": "term",
+   "text": "Defense in depth. Layering independent defenses so that one failure isn't fatal.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 5 OF 24",
+   "term": "Defense in depth",
+   "definition": "Layering independent defenses so that one failure isn't fatal."
+  },
+  {
+   "id": "v06",
+   "type": "term",
+   "text": "Zero trust. Never trust, always verify. Every user, device, and request is checked, regardless of network location. Zero trust network access, or ZTNA, connects users only to specific applications.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 6 OF 24",
+   "term": "Zero trust",
+   "definition": "Never trust, always verify. Every user, device, and request is checked, regardless of network location. Zero trust network access, or ZTNA, connects users only to specific applications."
+  },
+  {
+   "id": "v07",
+   "type": "term",
+   "text": "Backups, and the three-two-one rule. Three copies, two kinds of storage, one offsite, with at least one immutable or offline copy, and tested restores.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 7 OF 24",
+   "term": "Backups, and the three-two-one rule",
+   "definition": "Three copies, two kinds of storage, one offsite, with at least one immutable or offline copy, and tested restores."
+  },
+  {
+   "id": "v08",
+   "type": "term",
+   "text": "Immutable backup. A backup that cannot be altered or deleted, even by an administrator, for a set period.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 8 OF 24",
+   "term": "Immutable backup",
+   "definition": "A backup that cannot be altered or deleted, even by an administrator, for a set period."
+  },
+  {
+   "id": "v09",
+   "type": "term",
+   "text": "Recovery time objective and recovery point objective. How fast a system must be restored, and how much data you can afford to lose.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 9 OF 24",
+   "term": "Recovery time objective and recovery point objective",
+   "definition": "How fast a system must be restored, and how much data you can afford to lose."
+  },
+  {
+   "id": "v10",
+   "type": "term",
+   "text": "Logging. Recording events across systems so attacks can be detected and investigated.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 10 OF 24",
+   "term": "Logging",
+   "definition": "Recording events across systems so attacks can be detected and investigated."
+  },
+  {
+   "id": "v11",
+   "type": "term",
+   "text": "SIEM, security information and event management. A system that collects logs and looks for signs of attack.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 11 OF 24",
+   "term": "SIEM, security information and event management",
+   "definition": "A system that collects logs and looks for signs of attack."
+  },
+  {
+   "id": "v12",
+   "type": "term",
+   "text": "Security operations center, or SOC. The team that monitors for threats and responds, around the clock.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 12 OF 24",
+   "term": "Security operations center, or SOC",
+   "definition": "The team that monitors for threats and responds, around the clock."
+  },
+  {
+   "id": "v13",
+   "type": "term",
+   "text": "EDR, XDR, and MDR. Endpoint detection and response; extended detection and response across many systems; and managed detection and response, the outsourced service that monitors and acts for you.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 13 OF 24",
+   "term": "EDR, XDR, and MDR",
+   "definition": "Endpoint detection and response; extended detection and response across many systems; and managed detection and response, the outsourced service that monitors and acts for you."
+  },
+  {
+   "id": "v14",
+   "type": "term",
+   "text": "MSSP, managed security service provider. An outside firm providing ongoing security services.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 14 OF 24",
+   "term": "MSSP, managed security service provider",
+   "definition": "An outside firm providing ongoing security services."
+  },
+  {
+   "id": "v15",
+   "type": "term",
+   "text": "Indicator of compromise, or IOC. A clue that a system has been breached.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 15 OF 24",
+   "term": "Indicator of compromise, or IOC",
+   "definition": "A clue that a system has been breached."
+  },
+  {
+   "id": "v16",
+   "type": "term",
+   "text": "Threat intelligence. Information about attackers, their tools, and their targets.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 16 OF 24",
+   "term": "Threat intelligence",
+   "definition": "Information about attackers, their tools, and their targets."
+  },
+  {
+   "id": "v17",
+   "type": "term",
+   "text": "Threat hunting. Proactively searching for attackers who slipped past automated alarms.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 17 OF 24",
+   "term": "Threat hunting",
+   "definition": "Proactively searching for attackers who slipped past automated alarms."
+  },
+  {
+   "id": "v18",
+   "type": "term",
+   "text": "Incident response. The planned process for detecting, containing, eliminating, and recovering from an attack. An incident response plan is the written playbook.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 18 OF 24",
+   "term": "Incident response",
+   "definition": "The planned process for detecting, containing, eliminating, and recovering from an attack. An incident response plan is the written playbook."
+  },
+  {
+   "id": "v19",
+   "type": "term",
+   "text": "Tabletop exercise. A rehearsal where leaders talk through a simulated incident.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 19 OF 24",
+   "term": "Tabletop exercise",
+   "definition": "A rehearsal where leaders talk through a simulated incident."
+  },
+  {
+   "id": "v20",
+   "type": "term",
+   "text": "Digital forensics. Collecting and analyzing digital evidence to understand what happened.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 20 OF 24",
+   "term": "Digital forensics",
+   "definition": "Collecting and analyzing digital evidence to understand what happened."
+  },
+  {
+   "id": "v21",
+   "type": "term",
+   "text": "Cyber insurance. Insurance that covers losses from cyber incidents, increasingly conditioned on specific security controls.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 21 OF 24",
+   "term": "Cyber insurance",
+   "definition": "Insurance that covers losses from cyber incidents, increasingly conditioned on specific security controls."
+  },
+  {
+   "id": "v22",
+   "type": "term",
+   "text": "Compliance. Meeting legal, regulatory, or contractual security requirements, like PCI DSS, HIPAA, SOC two, or CMMC.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 22 OF 24",
+   "term": "Compliance",
+   "definition": "Meeting legal, regulatory, or contractual security requirements, like PCI DSS, HIPAA, SOC two, or CMMC."
+  },
+  {
+   "id": "v23",
+   "type": "term",
+   "text": "Material incident. An incident significant enough that a reasonable investor would want to know. Public companies must disclose them.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 23 OF 24",
+   "term": "Material incident",
+   "definition": "An incident significant enough that a reasonable investor would want to know. Public companies must disclose them."
+  },
+  {
+   "id": "v24",
+   "type": "term",
+   "text": "Security awareness training. Teaching staff to recognize and report attacks.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 24 OF 24",
+   "term": "Security awareness training",
+   "definition": "Teaching staff to recognize and report attacks."
+  },
+  {
+   "id": "n84",
+   "type": "bullets",
+   "text": "Next time, we'll talk about one of the best ways to find out whether all of this actually works: hiring ethical hackers to attack you. We'll cover penetration testing, red teams, blue teams, and purple teams, how to scope and buy a test, what to do with the report, bug bounties, and how artificial intelligence is changing the economics of testing.",
+   "part": 1,
+   "kicker": "NEXT: LECTURE 10",
+   "title": "Ethical hacking",
+   "items": [
+    [
+     "hiring ethical hackers to attack you",
+     "Hiring hackers to attack you",
+     "teal"
+    ],
+    [
+     "red teams, blue teams, and purple teams",
+     "Red, blue, and purple teams",
+     "amber"
+    ],
+    [
+     "what to do with the report",
+     "Buying a test; using the report",
+     "teal"
+    ],
+    [
+     "changing the economics of testing",
+     "AI and the economics of testing",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "n85",
+   "type": "takeaway",
+   "text": "Thank you for listening. I'll see you in Lecture Ten.",
+   "part": 1,
+   "kicker": "THANK YOU FOR LISTENING",
+   "lines": [
+    [
+     "@0",
+     "See you in Lecture 10.",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  }
+ ]
+}
