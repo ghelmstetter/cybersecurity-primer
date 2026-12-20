@@ -24,6 +24,13 @@ if TIMING:
     R.PAD = 0.15  # the cuts already carry the narrator's natural pauses
 
 
+def fit(ctx, s, size, maxw, bold=True):
+    """Largest size <= size at which s fits in maxw."""
+    font(ctx, size, bold)
+    w = ctx.text_extents(s)[4]
+    return size if w <= maxw else max(12, int(size * maxw / w))
+
+
 def at(sc, ph, d):
     if ph is None or ph.startswith("@"):
         return float(ph[1:]) if ph else 0.0
@@ -89,11 +96,11 @@ def t_compare(ctx, t, d, sc):
         p = 1.0 if col["phrase"].startswith("@") else ap(t, sc, col["phrase"], d)
         if not col["items"]:
             box(ctx, x, 400 + 20 * (1 - p), cw, 280, PANEL, p, c)
-            text(ctx, col["title"], x + cw / 2, 530 + 20 * (1 - p), 80, c, p, bold=True, align="center")
+            text(ctx, col["title"], x + cw / 2, 530 + 20 * (1 - p), fit(ctx, col["title"], 80, cw - 60), c, p, bold=True, align="center")
             text(ctx, col["sub"], x + cw / 2, 610 + 20 * (1 - p), 38, TEXT, p, align="center")
             continue
         box(ctx, x, 290 + 20 * (1 - p), cw, 640, PANEL, p, c)
-        text(ctx, col["title"], x + 50, 380 + 20 * (1 - p), 56, c, p, bold=True)
+        text(ctx, col["title"], x + 50, 380 + 20 * (1 - p), fit(ctx, col["title"], 56, cw - 100), c, p, bold=True)
         text(ctx, col["sub"], x + 50, 440 + 20 * (1 - p), 32, MUTED, p)
         y = 540
         for ph, lab in col["items"]:
@@ -135,6 +142,7 @@ def t_cards(ctx, t, d, sc):
         ts = 44 if cw > 450 else 38
         if len(title) > 18 and cw < 600:
             ts = 34
+        ts = fit(ctx, title, ts, cw - 60)
         text(ctx, title, x + 40, y + (80 if body else ch / 2 + 15) + 20 * (1 - q), ts, tc, q, bold=True)
         if body:
             for k, ln in enumerate(wrap(ctx, body, 30, cw - 80)):
@@ -242,6 +250,9 @@ def t_rows(ctx, t, d, sc):
             size = 40 if k == 0 else 36
             if mono:
                 size = 38
+            nxt = xs[k + 1] if k + 1 < len(xs) and cells[k + 1:] and any(cells[k + 1:]) else 1800
+            if not mono:
+                size = fit(ctx, cell, size, nxt - x - 50, bold=(k != 1 or sc["id"] == "k09"))
             text(ctx, cell, x + 30, mid, size, col, q, bold=(k != 1 or sc["id"] == "k09"), mono=mono or (sc["id"] == "k09" and k < 2))
         y += rh
     footer(ctx, t, sc, d)

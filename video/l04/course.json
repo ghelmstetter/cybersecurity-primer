@@ -1,0 +1,3123 @@
+{
+ "scenes": [
+  {
+   "id": "e01",
+   "type": "title",
+   "text": "Lecture Four. Who Are You? Identity, Passwords, and Authentication. Welcome back.",
+   "part": 1,
+   "kicker": "LECTURE 4",
+   "groups": [
+    [
+     "@0.3",
+     "Locks,",
+     0
+    ],
+    [
+     "@0.8",
+     "Keys,",
+     0
+    ],
+    [
+     "@1.3",
+     "and Machines That Think",
+     1
+    ]
+   ],
+   "subtitle": "Who Are You? Identity, Passwords, and Authentication"
+  },
+  {
+   "id": "e02",
+   "type": "takeaway",
+   "text": "In the last lecture we explored cryptography, the mathematics that keeps secrets secret. And we kept arriving at the same conclusion: the math rarely fails. What fails is everything around it, especially the question of who is allowed to use the keys.",
+   "part": 1,
+   "kicker": "LAST TIME",
+   "lines": [
+    [
+     "@0",
+     "The math rarely fails.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Everything around it does,",
+     "coral"
+    ],
+    [
+     "@0",
+     "especially who may use the keys.",
+     "coral"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e03",
+   "type": "takeaway",
+   "text": "Today we're going to tackle that question head on. Who are you? How does a computer system decide that the person typing at the keyboard is really your chief financial officer, and not a criminal in another country who happens to know her password? This question, the question of identity, is at the center of a startling share of modern breaches. Many security professionals now say that identity is the new perimeter. The castle walls we discussed in Lecture Two have crumbled, and what's left standing between an attacker and your data is, very often, a login screen.",
+   "part": 1,
+   "kicker": "TODAY'S QUESTION",
+   "lines": [
+    [
+     "@0",
+     "Who are you?",
+     "text"
+    ],
+    [
+     "@0",
+     "Identity is the new perimeter.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "a login screen",
+     "What's left between attackers and your data: a login screen"
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "type": "bullets",
+   "text": "By the end of this lecture, you'll understand how passwords are stored and stolen, why reusing passwords is so dangerous, why some kinds of multi-factor authentication are dramatically better than others, what passkeys are, how attackers can skip the login entirely, and what your company's identity practices should look like. Let's begin with a pipeline.",
+   "part": 1,
+   "kicker": "BY THE END OF THIS LECTURE",
+   "title": "What you'll understand",
+   "items": [
+    [
+     "how passwords are stored and stolen",
+     "How passwords are stored and stolen",
+     "teal"
+    ],
+    [
+     "some kinds of multi-factor authentication",
+     "Why some MFA beats others",
+     "teal"
+    ],
+    [
+     "what passkeys are",
+     "What passkeys are",
+     "teal"
+    ],
+    [
+     "skip the login entirely",
+     "How attackers skip the login",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e05",
+   "type": "section",
+   "text": "Part One. One Old Password.",
+   "part": 1,
+   "kicker": "PART ONE",
+   "title": "One Old Password",
+   "subtitle": "",
+   "chips": [],
+   "size": 130
+  },
+  {
+   "id": "e06",
+   "type": "cards",
+   "text": "On the morning of May seventh, twenty twenty-one, an employee at Colonial Pipeline found a ransom note on a computer in the company's control room. Colonial operates the largest refined fuel pipeline in the United States, carrying gasoline, diesel, and jet fuel from Texas to the New York area, roughly forty-five percent of the fuel consumed on the east coast.",
+   "part": 1,
+   "kicker": "MAY 7, 2021",
+   "title": "A ransom note in the control room",
+   "cards": [
+    [
+     "Colonial Pipeline",
+     "Colonial Pipeline",
+     "The largest refined fuel pipeline in the U.S., from Texas to the New York area.",
+     "teal"
+    ],
+    [
+     "gasoline, diesel, and jet fuel",
+     "Gasoline, diesel, jet fuel",
+     "",
+     "muted"
+    ],
+    [
+     "forty-five percent",
+     "~45% of East Coast fuel",
+     "",
+     "amber"
+    ],
+    [
+     "ransom note",
+     "A ransom note",
+     "",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e07",
+   "type": "compare",
+   "text": "The ransomware had hit the company's business systems, its billing and administrative computers. It had not reached the operational systems that actually controlled the flow of fuel. But the company couldn't be sure how far the attackers had gone, and it couldn't bill customers for fuel it couldn't track. So it made the decision to shut the entire pipeline down. For the first time in its fifty-seven-year history.",
+   "part": 1,
+   "kicker": "THE DECISION",
+   "title": "Shut it all down",
+   "cols": [
+    {
+     "phrase": "business systems",
+     "title": "Hit",
+     "sub": "billing and admin systems",
+     "color": "coral",
+     "items": []
+    },
+    {
+     "phrase": "had not reached the operational systems",
+     "title": "Not hit",
+     "sub": "the systems moving fuel",
+     "color": "teal",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "fifty-seven-year history",
+     "First full shutdown in 57 years",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "e08",
+   "type": "cards",
+   "text": "The shutdown lasted about six days. Panic buying followed. Gas stations across the southeast ran dry. Lines stretched around blocks. Airlines rerouted flights to pick up fuel. The governor of more than one state declared an emergency. The company paid the criminals, a group called DarkSide, a ransom of about four point four million dollars in cryptocurrency, though the FBI later managed to recover a significant portion of it.",
+   "part": 1,
+   "kicker": "SIX DAYS",
+   "title": "Fuel shortages across the Southeast",
+   "cards": [
+    [
+     "Panic buying",
+     "Panic buying",
+     "",
+     "coral"
+    ],
+    [
+     "Gas stations across the southeast ran dry",
+     "Stations ran dry",
+     "",
+     "coral"
+    ],
+    [
+     "Airlines rerouted",
+     "Flights rerouted",
+     "",
+     "coral"
+    ],
+    [
+     "declared an emergency",
+     "States of emergency",
+     "",
+     "coral"
+    ],
+    [
+     "four point four million dollars",
+     "~$4.4M ransom",
+     "",
+     "amber"
+    ],
+    [
+     "recover a significant portion",
+     "FBI recovered part",
+     "",
+     "teal"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e09",
+   "type": "bullets",
+   "text": "And how did the attackers get in? According to the company's own chief executive, testifying before the United States Senate a few weeks later, they logged in. They used a valid username and password for an old virtual private network account, the kind of remote access system we discussed in Lecture Two. The account was no longer in active use, but it had never been turned off. And it did not require a second form of verification. Just a password. Investigators believed the password had likely been exposed in an unrelated breach somewhere else, perhaps because it had been reused.",
+   "part": 1,
+   "kicker": "HOW THEY GOT IN",
+   "title": "They logged in",
+   "items": [
+    [
+     "valid username and password",
+     "A valid username and password",
+     "coral"
+    ],
+    [
+     "old virtual private network account",
+     "An old VPN account, never turned off",
+     "coral"
+    ],
+    [
+     "did not require a second form of verification",
+     "No second factor",
+     "coral"
+    ],
+    [
+     "perhaps because it had been reused",
+     "Probably exposed elsewhere, maybe reused",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e10",
+   "type": "takeaway",
+   "text": "One forgotten account. One password. No second factor. Fuel shortages across a region of the United States. This is the story of identity in modern cybersecurity. The most devastating attacks often don't involve breaking anything. They involve logging in.",
+   "part": 1,
+   "kicker": "THE STORY OF IDENTITY",
+   "lines": [
+    [
+     "@0",
+     "One forgotten account. One password.",
+     "text"
+    ],
+    [
+     "@0",
+     "No second factor.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "They involve logging in",
+     "The worst attacks often don't break anything. They log in."
+    ]
+   ]
+  },
+  {
+   "id": "e11",
+   "type": "section",
+   "text": "Part Two. Authentication, Authorization, and Identity. Let's set out some precise vocabulary, because these words get blurred constantly.",
+   "part": 1,
+   "kicker": "PART TWO",
+   "title": "Authentication, Authorization, and Identity",
+   "subtitle": "",
+   "chips": [
+    [
+     "precise vocabulary",
+     "Precise vocabulary"
+    ]
+   ],
+   "size": 80
+  },
+  {
+   "id": "e12",
+   "type": "compare",
+   "text": "Authentication is proving you are who you claim to be. When you type a password, scan a fingerprint, or tap a security key, you're authenticating. Authorization is deciding what an authenticated person is allowed to do. Once the system knows you're the payroll manager, it decides whether you can view salaries, change them, or approve a payment run. A simple way to keep them straight: authentication is the bouncer checking your ID at the door. Authorization is the wristband that determines whether you can go into the VIP room.",
+   "part": 1,
+   "kicker": "TWO WORDS PEOPLE BLUR",
+   "title": "Authentication vs. authorization",
+   "cols": [
+    {
+     "phrase": "Authentication is proving",
+     "title": "Authentication",
+     "sub": "proving who you are",
+     "color": "teal",
+     "items": [
+      [
+       "bouncer checking your ID",
+       "The bouncer checking your ID"
+      ]
+     ]
+    },
+    {
+     "phrase": "Authorization is deciding",
+     "title": "Authorization",
+     "sub": "what you're allowed to do",
+     "color": "amber",
+     "items": [
+      [
+       "the wristband",
+       "The VIP-room wristband"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "e13",
+   "type": "cards",
+   "text": "The things you use to authenticate are called credentials. Usernames, passwords, security keys, digital certificates, and the special access keys that software uses to talk to other software. When you read that attackers used \"stolen credentials\" or \"compromised credentials,\" it means they logged in with something that let them pass as someone legitimate.",
+   "part": 1,
+   "kicker": "CREDENTIALS",
+   "title": "Whatever lets you pass",
+   "cards": [
+    [
+     "called credentials",
+     "Credentials",
+     "Whatever proves identity. \"Stolen credentials\" means they passed as someone legitimate.",
+     "teal"
+    ],
+    [
+     "Usernames, passwords",
+     "Passwords",
+     "",
+     "muted"
+    ],
+    [
+     "security keys",
+     "Security keys",
+     "",
+     "muted"
+    ],
+    [
+     "special access keys that software uses",
+     "Software keys",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e14",
+   "type": "cards",
+   "text": "And the overall discipline of managing all of this, who has which accounts, how they prove who they are, what they're allowed to do, and what happens when they change roles or leave, is called identity and access management, almost always abbreviated IAM. In a big company, IAM is a whole department. In your company, it may be a part-time job for your IT provider. Either way, it's one of the most important security functions you have.",
+   "part": 1,
+   "kicker": "IAM \u00b7 IDENTITY AND ACCESS MANAGEMENT",
+   "title": "Managing who has what",
+   "cards": [
+    [
+     "who has which accounts",
+     "Who has accounts",
+     "",
+     "teal"
+    ],
+    [
+     "how they prove who they are",
+     "How they prove it",
+     "",
+     "teal"
+    ],
+    [
+     "what they're allowed to do",
+     "What they may do",
+     "",
+     "teal"
+    ],
+    [
+     "change roles or leave",
+     "When they move or leave",
+     "",
+     "amber"
+    ]
+   ],
+   "footer": [
+    [
+     "one of the most important security functions",
+     "One of your most important security functions",
+     "teal"
+    ]
+   ],
+   "cols": 4
+  },
+  {
+   "id": "e15",
+   "type": "section",
+   "text": "Part Three. How Passwords Are Stored, and Stolen. Let's start with the humble password, because despite decades of predictions about its death, it's still everywhere.",
+   "part": 1,
+   "kicker": "PART THREE",
+   "title": "How Passwords Are Stored, and Stolen",
+   "subtitle": "",
+   "chips": [
+    [
+     "still everywhere",
+     "Still everywhere"
+    ]
+   ],
+   "size": 90
+  },
+  {
+   "id": "e16",
+   "type": "flow",
+   "text": "Recall from last lecture that a well-designed system doesn't store your password. It stores a hash, a one-way fingerprint, of the password, ideally with a salt, a random value unique to each user, mixed in first. When you log in, the system hashes what you typed and compares fingerprints. So if attackers steal a database of password hashes, what can they do? They can't reverse the hashes directly. But they can guess. They take a list of likely passwords, hash each one, and compare the results to the stolen hashes. Any match reveals a password. This is called password cracking, and it's a form of brute force attack.",
+   "part": 1,
+   "kicker": "PASSWORD CRACKING",
+   "title": "Guess, hash, compare",
+   "nodes": [
+    [
+     "take a list of likely passwords",
+     "Guess",
+     "likely passwords"
+    ],
+    [
+     "hash each one",
+     "Hash",
+     "each guess"
+    ],
+    [
+     "compare the results",
+     "Compare",
+     "to stolen hashes"
+    ],
+    [
+     "Any match reveals a password",
+     "Match",
+     "password revealed"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e17",
+   "type": "rows",
+   "text": "Modern graphics processors, the same chips used for video games and artificial intelligence, can compute billions of guesses per second against some kinds of hashes. And attackers don't guess randomly. They start with lists of the most common passwords, then words from dictionaries, then common patterns like a word followed by a year and an exclamation point, then real passwords leaked from previous breaches, because people are remarkably predictable.",
+   "part": 1,
+   "kicker": "ATTACKERS GUESS SMART",
+   "title": "Billions of guesses a second",
+   "headers": [
+    "Order",
+    "Guess list",
+    ""
+   ],
+   "rows": [
+    [
+     "the most common passwords",
+     [
+      "First",
+      "The most common passwords",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "words from dictionaries",
+     [
+      "Then",
+      "Dictionary words",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "word followed by a year",
+     [
+      "Then",
+      "Word + year + !",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "leaked from previous breaches",
+     [
+      "Then",
+      "Real leaked passwords",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "e18",
+   "type": "compare",
+   "text": "This is why the way a site stores passwords matters so much. Some hashing methods are deliberately designed to be slow, so that each guess takes much more computing effort, which turns billions of guesses per second into thousands. Combined with unique salts, that makes cracking dramatically harder. Other methods are fast, which is great for checking file integrity and terrible for passwords.",
+   "part": 1,
+   "kicker": "HOW A SITE STORES PASSWORDS",
+   "title": "Slow hashing beats fast hashing",
+   "cols": [
+    {
+     "phrase": "deliberately designed to be slow",
+     "title": "Slow + salted",
+     "sub": "billions of guesses become thousands",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "Other methods are fast",
+     "title": "Fast",
+     "sub": "great for files, terrible for passwords",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "e19",
+   "type": "flow",
+   "text": "Let me tell you a cautionary tale. In twenty twelve, about six and a half million password hashes from the professional networking site LinkedIn were posted on a Russian hacking forum. The hashes had been created with an older, fast hash function, and they had not been salted. Researchers cracked a large majority of them within days. Then, in twenty sixteen, it emerged that the original breach had been far larger: well over a hundred million accounts. Those credentials were sold and circulated for years. Here's the part that matters for you: many of those cracked passwords were reused by their owners on other sites, including work accounts. A breach at one company became a key that unlocked accounts at countless others. Which brings us to the biggest problem with passwords.",
+   "part": 1,
+   "kicker": "A CAUTIONARY TALE",
+   "title": "LinkedIn, 2012",
+   "nodes": [
+    [
+     "six and a half million password hashes",
+     "6.5M hashes",
+     "posted on a forum"
+    ],
+    [
+     "had not been salted",
+     "Fast, unsalted",
+     "cracked within days"
+    ],
+    [
+     "well over a hundred million",
+     "100M+ accounts",
+     "revealed in 2016"
+    ],
+    [
+     "reused by their owners",
+     "Reused",
+     "unlocking other accounts"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e20",
+   "type": "section",
+   "text": "Part Four. The Reuse Problem. The average person has dozens, often more than a hundred, online accounts. Nobody can remember a hundred unique, strong passwords. So people reuse them, or use slight variations. And attackers know it.",
+   "part": 1,
+   "kicker": "PART FOUR",
+   "title": "The Reuse Problem",
+   "subtitle": "",
+   "chips": [
+    [
+     "Nobody can remember a hundred",
+     "Nobody remembers a hundred passwords"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "e21",
+   "type": "flow",
+   "text": "Here's how they exploit it. Every major data breach adds millions of email-and-password pairs to the vast collections circulating among criminals. Attackers take those pairs and automatically try them on other websites: email providers, banks, shopping sites, company login pages, remote access systems. This is called credential stuffing. It's cheap, it's automated, and it works because a meaningful percentage of people reuse passwords. If your employee used the same password for a breached hobby website and for your company's email, a criminal who has never heard of your company might log in as that employee, simply because the automated tool tried.",
+   "part": 1,
+   "kicker": "CREDENTIAL STUFFING",
+   "title": "Leaked pairs, tried everywhere",
+   "nodes": [
+    [
+     "Every major data breach",
+     "Breach",
+     "millions of email-password pairs"
+    ],
+    [
+     "automatically try them",
+     "Automated tries",
+     "email, banks, company logins"
+    ],
+    [
+     "reuse passwords",
+     "Reused password",
+     "works somewhere"
+    ]
+   ],
+   "footer": [
+    [
+     "simply because the automated tool tried",
+     "They log in as your employee, because a tool tried",
+     "coral"
+    ]
+   ]
+  },
+  {
+   "id": "e22",
+   "type": "compare",
+   "text": "A related technique is called password spraying. Instead of trying many passwords against one account, which tends to trigger lockouts, the attacker tries a few very common passwords against many accounts. \"Spring2026!\" against every employee at a company, for example. Somebody, statistically, will be using it.",
+   "part": 1,
+   "kicker": "PASSWORD SPRAYING",
+   "title": "Few passwords, many accounts",
+   "cols": [
+    {
+     "phrase": "trying many passwords against one account",
+     "title": "One account",
+     "sub": "many passwords: lockouts",
+     "color": "muted",
+     "items": []
+    },
+    {
+     "phrase": "a few very common passwords against many accounts",
+     "title": "Many accounts",
+     "sub": "a few common passwords",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "Spring2026",
+     "\"Spring2026!\" against every employee",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "e23",
+   "type": "flow",
+   "text": "And there's a newer, nastier source of stolen credentials. A category of malware called infostealers, which we'll look at more closely in Lecture Six, infects personal and work computers and harvests every password saved in the web browser, along with other login data. The stolen collections, often called logs, are sold in bulk on criminal markets for a few dollars each. Because they come straight from a victim's browser, they're fresh, accurate, and often include work accounts used from a home computer.",
+   "part": 1,
+   "kicker": "INFOSTEALERS",
+   "title": "Fresh passwords, by the batch",
+   "nodes": [
+    [
+     "called infostealers",
+     "Infostealer",
+     "malware on a home or work PC"
+    ],
+    [
+     "every password saved in the web browser",
+     "Harvests",
+     "every saved browser password"
+    ],
+    [
+     "sold in bulk",
+     "Sold",
+     "a few dollars per log"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e24",
+   "type": "flow",
+   "text": "In twenty twenty-four, this played out on a massive scale. Attackers accessed the accounts of around one hundred sixty-five customers of Snowflake, a popular cloud data storage company. They didn't hack Snowflake itself. They used login credentials stolen by infostealer malware from employees and contractors of those customers, sometimes years earlier. The accounts didn't require a second form of verification. Among the victims were major companies whose customer data, in some cases including records of hundreds of millions of people, was stolen and used for extortion. Same pattern as Colonial Pipeline. Valid credentials, no second factor.",
+   "part": 1,
+   "kicker": "SNOWFLAKE CUSTOMERS, 2024",
+   "title": "Same pattern, massive scale",
+   "nodes": [
+    [
+     "stolen by infostealer malware",
+     "Infostealers",
+     "employees and contractors"
+    ],
+    [
+     "one hundred sixty-five customers",
+     "~165 customers",
+     "accounts accessed"
+    ],
+    [
+     "didn't require a second form",
+     "No second factor",
+     ""
+    ],
+    [
+     "hundreds of millions of people",
+     "Extortion",
+     "data on hundreds of millions"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e25",
+   "type": "section",
+   "text": "Part Five. Better Passwords and Password Managers. So what does a good password policy look like today? The guidance has changed a lot, and much of what you may have been taught is now considered outdated.",
+   "part": 1,
+   "kicker": "PART FIVE",
+   "title": "Better Passwords and Password Managers",
+   "subtitle": "",
+   "chips": [
+    [
+     "now considered outdated",
+     "Much old advice is outdated"
+    ]
+   ],
+   "size": 86
+  },
+  {
+   "id": "e26",
+   "type": "rows",
+   "text": "The United States standards body NIST, which we met last lecture, publishes guidelines on digital identity that much of the world follows. Their current advice, in plain language, goes like this. Length matters far more than complexity. A long passphrase, several random words strung together, is both easier to remember and much harder to crack than a short password stuffed with symbols. Don't force people to change their passwords on a fixed schedule, like every ninety days, unless there's evidence of compromise, because forced changes just produce predictable patterns, like adding one to the number at the end. Do check new passwords against lists of passwords known to be breached or commonly used, and reject them. And allow people to paste passwords, which sounds trivial but matters, because it allows the use of password managers.",
+   "part": 1,
+   "kicker": "NIST'S CURRENT ADVICE",
+   "title": "Modern password policy",
+   "headers": [
+    "Do",
+    "In plain language",
+    ""
+   ],
+   "rows": [
+    [
+     "Length matters far more than complexity",
+     [
+      "Length",
+      "Long passphrases beat short complex ones",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Don't force people to change",
+     [
+      "No forced resets",
+      "Only on evidence of compromise",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Do check new passwords",
+     [
+      "Block breached",
+      "Reject known-breached passwords",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "allow people to paste passwords",
+     [
+      "Allow paste",
+      "So password managers work",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "e27",
+   "type": "cards",
+   "text": "A password manager is software that generates a unique, strong, random password for every account and stores them all securely, protected by one strong master passphrase and ideally a second factor. When you log in somewhere, the password manager fills in the right password. You never need to remember or even see most of your passwords. Password managers also provide a quiet anti-phishing benefit. A good password manager will only fill in your bank password on your bank's real domain. If you land on a look-alike phishing site, it won't recognize it and won't fill anything in, which is a useful warning sign.",
+   "part": 1,
+   "kicker": "PASSWORD MANAGER",
+   "title": "Unique, strong, remembered for you",
+   "cards": [
+    [
+     "A password manager is software",
+     "Password manager",
+     "Generates and stores a unique random password for every account, behind one strong master passphrase.",
+     "teal"
+    ],
+    [
+     "fills in the right password",
+     "Fills it in",
+     "",
+     "muted"
+    ],
+    [
+     "only fill in your bank password on your bank's real domain",
+     "Real domains only",
+     "",
+     "muted"
+    ],
+    [
+     "useful warning sign",
+     "Phishing warning",
+     "",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e28",
+   "type": "cards",
+   "text": "For a business, a company-managed password manager is one of the best investments you can make. It means every employee can have unique passwords for everything, shared accounts can be shared securely rather than on sticky notes or in spreadsheets, and when someone leaves, access to the company's stored credentials can be revoked in one place.",
+   "part": 1,
+   "kicker": "FOR A BUSINESS",
+   "title": "One of the best investments you can make",
+   "cards": [
+    [
+     "unique passwords for everything",
+     "Unique everywhere",
+     "every employee, every account",
+     "teal"
+    ],
+    [
+     "shared securely",
+     "Shared safely",
+     "not sticky notes or spreadsheets",
+     "teal"
+    ],
+    [
+     "revoked in one place",
+     "Revoked in one place",
+     "when someone leaves",
+     "amber"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e29",
+   "type": "takeaway",
+   "text": "But here's the truth: even perfect passwords have a fundamental weakness. A password is something you know, and anything you know can be stolen, guessed, phished, or captured by malware. Which is why we need more than one factor.",
+   "part": 1,
+   "kicker": "THE FUNDAMENTAL WEAKNESS",
+   "lines": [
+    [
+     "@0",
+     "Anything you know",
+     "text"
+    ],
+    [
+     "@0",
+     "can be stolen, guessed, or phished.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "more than one factor",
+     "So: more than one factor"
+    ]
+   ]
+  },
+  {
+   "id": "e30",
+   "type": "section",
+   "text": "Part Six. Multi-Factor Authentication, and Why Not All MFA Is Equal.",
+   "part": 1,
+   "kicker": "PART SIX",
+   "title": "Multi-Factor Authentication, and Why Not All MFA Is Equal",
+   "subtitle": "",
+   "chips": [],
+   "size": 56
+  },
+  {
+   "id": "e31",
+   "type": "cards",
+   "text": "Multi-factor authentication, almost universally abbreviated MFA, means requiring two or more different kinds of proof before granting access. You'll also hear two-factor authentication, or two-F-A, which is MFA with exactly two factors. The factors traditionally fall into three categories: something you know, like a password or PIN; something you have, like your phone or a physical security key; and something you are, like your fingerprint or face.",
+   "part": 1,
+   "kicker": "MFA \u00b7 MULTI-FACTOR AUTHENTICATION",
+   "title": "Two or more kinds of proof",
+   "cards": [
+    [
+     "something you know",
+     "Something you know",
+     "password, PIN",
+     "teal"
+    ],
+    [
+     "something you have",
+     "Something you have",
+     "phone, security key",
+     "amber"
+    ],
+    [
+     "something you are",
+     "Something you are",
+     "fingerprint, face",
+     "violet"
+    ]
+   ],
+   "footer": [
+    [
+     "two-factor authentication",
+     "Two-factor (2FA): MFA with exactly two",
+     "muted"
+    ]
+   ],
+   "cols": 3
+  },
+  {
+   "id": "e32",
+   "type": "takeaway",
+   "text": "The idea is that an attacker who steals one factor still can't get in. They have the password but not your phone. That's why MFA is consistently ranked among the most effective security measures a company can adopt. If Colonial Pipeline's old VPN account had required a second factor, the stolen password alone would almost certainly not have been enough.",
+   "part": 1,
+   "kicker": "WHY IT WORKS",
+   "lines": [
+    [
+     "@0",
+     "They have the password,",
+     "text"
+    ],
+    [
+     "@0",
+     "but not your phone.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "Colonial Pipeline",
+     "Colonial Pipeline: a second factor would likely have stopped it"
+    ]
+   ]
+  },
+  {
+   "id": "e33",
+   "type": "takeaway",
+   "text": "But here's what most people don't know, and what I really want you to take away from this lecture: not all multi-factor authentication is equally strong. Attackers have spent years developing ways around the weaker forms. Let me walk you through them, from weakest to strongest.",
+   "part": 1,
+   "kicker": "THE KEY TAKEAWAY",
+   "lines": [
+    [
+     "@0",
+     "Not all MFA",
+     "text"
+    ],
+    [
+     "@0",
+     "is equally strong.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "from weakest to strongest",
+     "From weakest to strongest"
+    ]
+   ]
+  },
+  {
+   "id": "e34",
+   "type": "rows",
+   "text": "The weakest common form is the text message code. You log in, and the service texts a six-digit code to your phone. It's far better than nothing. But it has two big weaknesses. First, text messages can be intercepted through an attack called a SIM swap. The attacker calls your mobile carrier, pretends to be you, often using personal details gathered from data breaches or social media, and convinces the carrier to move your phone number to a SIM card the attacker controls. Now your texts, including your login codes, go to them. SIM swapping has been used to steal millions of dollars in cryptocurrency and to take over the accounts of executives. Second, a text code can simply be phished. A fake login page asks for your code, and you type it in.",
+   "part": 1,
+   "kicker": "MFA LADDER \u00b7 RUNG 1 (WEAKEST)",
+   "title": "Text message codes",
+   "headers": [
+    "Weakness",
+    "How it works",
+    ""
+   ],
+   "rows": [
+    [
+     "through an attack called a SIM swap",
+     [
+      "SIM swap",
+      "Carrier tricked into moving your number",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "simply be phished",
+     [
+      "Phishing",
+      "A fake page asks for the code",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": false,
+   "footer": [
+    [
+     "far better than nothing",
+     "Far better than nothing, but the weakest rung",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "e35",
+   "type": "compare",
+   "text": "The next step up is an authenticator app that generates a new six-digit code every thirty seconds. This avoids SIM swapping, because the code is generated on your device, not sent over the phone network. But it can still be phished, because a fake page can ask for the current code, and a criminal can use it immediately.",
+   "part": 1,
+   "kicker": "RUNG 2",
+   "title": "Authenticator app codes",
+   "cols": [
+    {
+     "phrase": "avoids SIM swapping",
+     "title": "Better",
+     "sub": "no SIM swaps: made on your device",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "it can still be phished",
+     "title": "Still",
+     "sub": "phishable: a fake page asks",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "e36",
+   "type": "flow",
+   "text": "Next are push notifications, where your phone pops up a message: \"Are you trying to sign in? Approve or deny.\" Very convenient. But attackers who already have your password discovered they could simply trigger login attempts over and over, sending dozens or hundreds of push notifications, often late at night, until the exhausted or confused victim taps approve just to make it stop. This is called MFA fatigue, or push bombing. In twenty twenty-two, an attacker reportedly used exactly this technique against a contractor at Uber, combined with a message on a chat app pretending to be from Uber's IT department, saying the notifications would stop if he approved one. He did. The attacker got in.",
+   "part": 1,
+   "kicker": "RUNG 3 \u00b7 PUSH NOTIFICATIONS",
+   "title": "MFA fatigue",
+   "nodes": [
+    [
+     "Are you trying to sign in",
+     "Approve?",
+     "one tap, very convenient"
+    ],
+    [
+     "over and over",
+     "Push bombing",
+     "dozens of prompts, late at night"
+    ],
+    [
+     "taps approve just to make it stop",
+     "Approved",
+     "to make it stop"
+    ],
+    [
+     "against a contractor at Uber",
+     "Uber, 2022",
+     "plus a fake IT message"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e37",
+   "type": "takeaway",
+   "text": "The fix that most providers now use is called number matching: the login screen shows a number, and you must type that number into your phone to approve, which means you can't approve a login you're not actually looking at. If your company uses push approvals, make sure number matching is turned on.",
+   "part": 1,
+   "kicker": "THE FIX",
+   "lines": [
+    [
+     "@0",
+     "Number matching:",
+     "teal"
+    ],
+    [
+     "@0",
+     "type the number shown on screen.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "make sure number matching is turned on",
+     "Using push? Make sure number matching is on"
+    ]
+   ]
+  },
+  {
+   "id": "e38",
+   "type": "cards",
+   "text": "And at the top of the ladder is what's called phishing-resistant MFA. This means physical security keys, small devices that plug into a computer or tap against a phone, and passkeys, which we'll explain in a moment. What makes them special is that they're cryptographically tied to the real website's domain. If you're on a phishing site, the key simply won't respond, because the domain doesn't match. There's no code for you to type into the wrong place, and nothing for an attacker in the middle to relay. Major technology companies that have rolled out security keys to all their employees have reported essentially eliminating successful phishing of employee accounts.",
+   "part": 1,
+   "kicker": "RUNG 4 (STRONGEST) \u00b7 PHISHING-RESISTANT MFA",
+   "title": "Keys tied to the real domain",
+   "cards": [
+    [
+     "physical security keys",
+     "Security keys",
+     "plug in or tap",
+     "teal"
+    ],
+    [
+     "passkeys",
+     "Passkeys",
+     "next",
+     "teal"
+    ],
+    [
+     "key simply won't respond",
+     "Phishing site?",
+     "the key won't respond",
+     "amber"
+    ],
+    [
+     "essentially eliminating successful phishing",
+     "Phishing eliminated",
+     "where fully rolled out",
+     "teal"
+    ]
+   ],
+   "footer": [],
+   "cols": 2
+  },
+  {
+   "id": "e39",
+   "type": "takeaway",
+   "text": "The practical takeaway is this. MFA of any kind, everywhere, is the first priority. Then, for your most important accounts, your administrators, your finance team, your executives, and your email, move toward phishing-resistant methods. And never let anyone tell you that because you \"have MFA,\" you're done thinking about identity.",
+   "part": 1,
+   "kicker": "THE PRACTICAL TAKEAWAY",
+   "lines": [
+    [
+     "@0",
+     "First: MFA of any kind, everywhere.",
+     "teal"
+    ],
+    [
+     "@0",
+     "Then: phishing-resistant",
+     "amber"
+    ],
+    [
+     "@0",
+     "for your most important accounts.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "administrators, your finance team",
+     "Admins, finance, executives, email"
+    ]
+   ]
+  },
+  {
+   "id": "e40",
+   "type": "section",
+   "text": "Part Seven. Passkeys: The Beginning of the End of Passwords. Let me spend a few minutes on passkeys, because you'll be hearing much more about them, and they're built on ideas you learned last lecture.",
+   "part": 1,
+   "kicker": "PART SEVEN",
+   "title": "Passkeys: The Beginning of the End of Passwords",
+   "subtitle": "",
+   "chips": [
+    [
+     "built on ideas you learned last lecture",
+     "Built on last lecture's ideas"
+    ]
+   ],
+   "size": 66
+  },
+  {
+   "id": "e41",
+   "type": "flow",
+   "text": "A passkey is a replacement for a password, built on public-key cryptography and developed by an industry group called the FIDO Alliance, which is why you'll sometimes hear the standard called FIDO2. When you create a passkey for a website, your device generates a matched pair of keys. The public key goes to the website. The private key stays on your device, locked inside secure hardware, and never leaves. When you log in, the website sends a challenge, your device signs it with the private key after you unlock the device with your fingerprint, face, or PIN, and the website checks the signature with your public key.",
+   "part": 1,
+   "kicker": "HOW A PASSKEY WORKS",
+   "title": "Public-key cryptography, for logging in",
+   "nodes": [
+    [
+     "generates a matched pair of keys",
+     "Key pair",
+     "public to the site, private stays"
+    ],
+    [
+     "sends a challenge",
+     "Challenge",
+     "from the website"
+    ],
+    [
+     "signs it with the private key",
+     "Sign",
+     "after your face, finger or PIN"
+    ],
+    [
+     "checks the signature",
+     "Verified",
+     "with your public key"
+    ]
+   ],
+   "footer": [
+    [
+     "FIDO2",
+     "FIDO Alliance standard: FIDO2",
+     "muted"
+    ]
+   ]
+  },
+  {
+   "id": "e42",
+   "type": "bullets",
+   "text": "Remember the padlock analogy from last time? It's that, applied to logging in. And notice what this achieves. There's no shared secret stored on the website, so there's nothing useful to steal in a database breach. There's nothing for you to type, so there's nothing to phish. The passkey is bound to the real domain, so a look-alike site gets nothing. And because unlocking it requires your device plus your fingerprint or PIN, it's inherently multi-factor.",
+   "part": 1,
+   "kicker": "WHAT PASSKEYS ACHIEVE",
+   "title": "Nothing to steal, nothing to phish",
+   "items": [
+    [
+     "nothing useful to steal",
+     "Nothing useful to steal from the website",
+     "teal"
+    ],
+    [
+     "nothing to phish",
+     "Nothing to type, nothing to phish",
+     "teal"
+    ],
+    [
+     "bound to the real domain",
+     "Bound to the real domain",
+     "teal"
+    ],
+    [
+     "inherently multi-factor",
+     "Inherently multi-factor",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e43",
+   "type": "compare",
+   "text": "Passkeys can be stored on a single device, like a hardware security key, or synchronized across your devices through a password manager or your phone's operating system, which makes them much more convenient, with some trade-offs in how tightly they're controlled.",
+   "part": 1,
+   "kicker": "WHERE PASSKEYS LIVE",
+   "title": "One device, or synced",
+   "cols": [
+    {
+     "phrase": "single device",
+     "title": "Single device",
+     "sub": "e.g. a hardware key: tight control",
+     "color": "teal",
+     "items": []
+    },
+    {
+     "phrase": "synchronized across your devices",
+     "title": "Synced",
+     "sub": "convenient, some trade-offs",
+     "color": "amber",
+     "items": []
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "e44",
+   "type": "takeaway",
+   "text": "Major platforms, including the big email providers, operating system makers, and many banks and retailers, now support passkeys, and adoption has accelerated sharply over the past couple of years. For your business, the practical step is to prefer passkeys or security keys wherever your critical systems support them, starting with administrator accounts and email.",
+   "part": 1,
+   "kicker": "ADOPTION IS ACCELERATING",
+   "lines": [
+    [
+     "@0",
+     "Prefer passkeys or security keys",
+     "teal"
+    ],
+    [
+     "@0",
+     "wherever critical systems support them.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "administrator accounts and email",
+     "Start with administrators and email"
+    ]
+   ]
+  },
+  {
+   "id": "e45",
+   "type": "section",
+   "text": "Part Eight. Skipping the Login: Session Tokens. Now for something that surprises almost everyone. What if an attacker doesn't need your password or your second factor at all?",
+   "part": 1,
+   "kicker": "PART EIGHT",
+   "title": "Skipping the Login: Session Tokens",
+   "subtitle": "",
+   "chips": [
+    [
+     "surprises almost everyone",
+     "This surprises almost everyone"
+    ]
+   ],
+   "size": 96
+  },
+  {
+   "id": "e46",
+   "type": "flow",
+   "text": "When you log into a website successfully, the site doesn't make you log in again for every single page. Instead, it hands your browser a session token, usually stored in what's called a cookie. Think of it like the wristband you get at a concert after showing your ticket and ID at the entrance. For the rest of the night, you just show the wristband. Nobody checks your ID again. The problem is that if an attacker can steal your wristband, they can walk around the concert as you. If they can steal your session token, they can be logged in as you, without ever knowing your password and without triggering your multi-factor authentication, because, as far as the website is concerned, you already authenticated.",
+   "part": 1,
+   "kicker": "SESSION TOKENS",
+   "title": "The concert wristband",
+   "nodes": [
+    [
+     "showing your ticket and ID",
+     "Log in",
+     "show ticket and ID once"
+    ],
+    [
+     "session token",
+     "Session token",
+     "a wristband in a cookie"
+    ],
+    [
+     "steal your wristband",
+     "Stolen",
+     "they're you, no MFA prompt"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e47",
+   "type": "compare",
+   "text": "How do attackers steal session tokens? Two main ways. First, the adversary-in-the-middle phishing kits we mentioned in Lecture Two. The fake page sits between you and the real site, relays your password and your MFA code in real time, and captures the session token the real site hands back. Second, infostealer malware, which grabs session cookies straight out of the browser along with saved passwords. Stolen session tokens are bought and sold on criminal markets, and attacks that reuse them are sometimes called pass-the-cookie attacks.",
+   "part": 1,
+   "kicker": "HOW TOKENS ARE STOLEN",
+   "title": "Two main ways",
+   "cols": [
+    {
+     "phrase": "adversary-in-the-middle phishing kits",
+     "title": "Phishing kits",
+     "sub": "relay you, capture the token",
+     "color": "coral",
+     "items": []
+    },
+    {
+     "phrase": "infostealer malware",
+     "title": "Infostealers",
+     "sub": "grab cookies from the browser",
+     "color": "coral",
+     "items": []
+    }
+   ],
+   "footer": [
+    [
+     "pass-the-cookie attacks",
+     "Reusing stolen tokens: pass-the-cookie attacks",
+     "muted"
+    ]
+   ]
+  },
+  {
+   "id": "e48",
+   "type": "rows",
+   "text": "Defenses exist, and they're improving. Phishing-resistant MFA stops the first method, because the passkey won't work on the fake site in the first place. Shorter session lifetimes reduce how long a stolen token is useful. Many identity systems can now check whether a session is suddenly being used from a different device or location and force a fresh login if it is; this kind of rule is often called conditional access. And newer technologies are emerging that bind a session to the specific device it was created on, so a stolen token won't work anywhere else. You don't need to configure these yourself, but you should know that \"we have MFA\" is not the end of the identity conversation, and you should ask your IT provider how session theft is addressed.",
+   "part": 1,
+   "kicker": "DEFENSES",
+   "title": "Making stolen tokens useless",
+   "headers": [
+    "Defense",
+    "What it does",
+    ""
+   ],
+   "rows": [
+    [
+     "Phishing-resistant MFA stops the first method",
+     [
+      "Phishing-proof MFA",
+      "Kills the fake-page route",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Shorter session lifetimes",
+     [
+      "Shorter sessions",
+      "Tokens expire sooner",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "conditional access",
+     [
+      "Conditional access",
+      "New device or place: log in again",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "bind a session to the specific device",
+     [
+      "Device binding",
+      "Token works only on its device",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": false,
+   "footer": []
+  },
+  {
+   "id": "e49",
+   "type": "section",
+   "text": "Part Nine. Single Sign-On and Its Double Edge.",
+   "part": 1,
+   "kicker": "PART NINE",
+   "title": "Single Sign-On and Its Double Edge",
+   "subtitle": "",
+   "chips": [],
+   "size": 100
+  },
+  {
+   "id": "e50",
+   "type": "flow",
+   "text": "Many businesses now use single sign-on, or SSO. With single sign-on, employees log in once, to a central identity provider, often the same company that provides your email, and that login grants access to many other applications: your customer relationship management system, your accounting software, your file sharing, your project management tools.",
+   "part": 1,
+   "kicker": "SSO \u00b7 SINGLE SIGN-ON",
+   "title": "Log in once, reach everything",
+   "nodes": [
+    [
+     "log in once",
+     "Log in once",
+     "to an identity provider"
+    ],
+    [
+     "central identity provider",
+     "Identity provider",
+     "often your email company"
+    ],
+    [
+     "access to many other applications",
+     "Many apps",
+     "CRM, accounting, files"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e51",
+   "type": "cards",
+   "text": "Single sign-on is, overall, a big security win, for three reasons. First, there's one place to enforce strong authentication. Instead of hoping that thirty different applications each have MFA properly turned on, you enforce it once, at the identity provider. Second, there's one place to turn off access. When an employee leaves, you disable one account, and their access to everything connected to it disappears at once. Third, employees have fewer passwords to manage, so they're less tempted to reuse them.",
+   "part": 1,
+   "kicker": "WHY SSO IS A WIN",
+   "title": "Three reasons",
+   "cards": [
+    [
+     "one place to enforce strong authentication",
+     "One place to enforce MFA",
+     "",
+     "teal"
+    ],
+    [
+     "one place to turn off access",
+     "One place to cut access",
+     "",
+     "teal"
+    ],
+    [
+     "fewer passwords",
+     "Fewer passwords",
+     "",
+     "teal"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e52",
+   "type": "takeaway",
+   "text": "But there's a double edge. The identity provider becomes a single key to the kingdom. If an attacker compromises it, or compromises an administrator account on it, they get everything. So that central account, and especially the administrator accounts that control it, need your very strongest protections: phishing-resistant MFA, a small number of administrators, and careful monitoring.",
+   "part": 1,
+   "kicker": "THE DOUBLE EDGE",
+   "lines": [
+    [
+     "@0",
+     "One login to everything",
+     "text"
+    ],
+    [
+     "@0",
+     "is one key to the kingdom.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "very strongest protections",
+     "Give its admins your very strongest protections"
+    ]
+   ]
+  },
+  {
+   "id": "e53",
+   "type": "flow",
+   "text": "There's also a technology behind many \"Sign in with\" buttons and app connections called OAuth. When an app asks, \"Do you want to allow this application to read your email and access your files?\", that's OAuth at work, granting the app a token to act on your behalf without giving it your password. It's useful and generally secure. But attackers have learned to abuse it with a trick called consent phishing. They create a malicious app with an innocent-sounding name, send you a link, and ask you to grant it access. If you click \"allow,\" you've handed the attacker a token to read your email, no password required, and changing your password won't revoke it. Your IT provider can, and should, restrict which apps employees are allowed to grant access to, and review which apps already have it.",
+   "part": 1,
+   "kicker": "OAUTH AND CONSENT PHISHING",
+   "title": "\"Allow this app to read your email?\"",
+   "nodes": [
+    [
+     "malicious app",
+     "Malicious app",
+     "innocent-sounding name"
+    ],
+    [
+     "ask you to grant it access",
+     "You click Allow",
+     ""
+    ],
+    [
+     "no password required",
+     "Token granted",
+     "a password change won't revoke it"
+    ]
+   ],
+   "footer": [
+    [
+     "restrict which apps employees are allowed",
+     "Restrict and review which apps can be granted access",
+     "teal"
+    ]
+   ]
+  },
+  {
+   "id": "e54",
+   "type": "section",
+   "text": "Part Ten. Authorization and the Principle of Least Privilege.",
+   "part": 1,
+   "kicker": "PART TEN",
+   "title": "Authorization and the Principle of Least Privilege",
+   "subtitle": "",
+   "chips": [],
+   "size": 70
+  },
+  {
+   "id": "e55",
+   "type": "takeaway",
+   "text": "So far we've focused on authentication, proving who you are. Now let's turn to authorization, what you're allowed to do. Because even when attackers do get in, how much damage they can cause depends almost entirely on what the compromised account can do.",
+   "part": 1,
+   "kicker": "WHY AUTHORIZATION MATTERS",
+   "lines": [
+    [
+     "@0",
+     "Damage depends on what",
+     "text"
+    ],
+    [
+     "@0",
+     "the compromised account can do.",
+     "amber"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e56",
+   "type": "cards",
+   "text": "The guiding principle here is called least privilege. Every person, and every system, should have the minimum access needed to do their job, and nothing more. The receptionist doesn't need access to the payroll system. The marketing intern doesn't need administrator rights on their laptop. The vendor who maintains your heating system doesn't need access to your billing server. Remember the Target breach from Lecture Two? It was a failure of least privilege as much as anything.",
+   "part": 1,
+   "kicker": "LEAST PRIVILEGE",
+   "title": "Only what the job needs",
+   "cards": [
+    [
+     "called least privilege",
+     "Least privilege",
+     "Every person and system gets the minimum access needed, nothing more.",
+     "teal"
+    ],
+    [
+     "The receptionist",
+     "Receptionist: no payroll",
+     "",
+     "muted"
+    ],
+    [
+     "marketing intern",
+     "Intern: no admin rights",
+     "",
+     "muted"
+    ],
+    [
+     "heating system",
+     "HVAC vendor: no billing",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e57",
+   "type": "takeaway",
+   "text": "Least privilege sounds obvious, but in practice access tends to accumulate. Someone needs temporary access for a project, and it's never removed. Someone changes roles and keeps their old access while gaining new access. After a few years, long-tenured employees often have access to almost everything. Security people call this privilege creep. The fix is a regular access review, at least once or twice a year, where managers confirm that each person on their team still needs what they have.",
+   "part": 1,
+   "kicker": "PRIVILEGE CREEP",
+   "lines": [
+    [
+     "@0",
+     "Access accumulates.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "regular access review",
+     "Fix: access reviews, once or twice a year"
+    ]
+   ]
+  },
+  {
+   "id": "e58",
+   "type": "flow",
+   "text": "Some accounts deserve special attention. A privileged account, also called an administrator account, has powerful rights: the ability to change system settings, create new accounts, access all data, or turn off security tools. These are the crown jewels for attackers, because once they control an administrator account, they control the environment. That's why so many attacks follow the same arc: get in with an ordinary account, then try to escalate to an administrator account. We'll talk about that escalation, technically called privilege escalation, in the next lecture.",
+   "part": 1,
+   "kicker": "PRIVILEGED ACCOUNTS",
+   "title": "The crown jewels for attackers",
+   "nodes": [
+    [
+     "ordinary account",
+     "Ordinary account",
+     "how they get in"
+    ],
+    [
+     "escalate to an administrator account",
+     "Escalate",
+     "privilege escalation"
+    ],
+    [
+     "they control the environment",
+     "Control",
+     "the whole environment"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e59",
+   "type": "bullets",
+   "text": "Some practical rules for privileged accounts. Keep the number of administrators as small as possible. Administrators should have two accounts: a normal one for everyday email and web browsing, and a separate administrator account used only for administrative tasks. That way, if they click a malicious link while reading email, the attacker gets an ordinary account, not the keys to the kingdom. Protect administrator accounts with phishing-resistant MFA. And log and review what they do. Larger organizations use specialized tools for this, called privileged access management, or PAM, which can require approval before administrator access is granted, grant it only for a limited time, and record the session.",
+   "part": 1,
+   "kicker": "RULES FOR ADMINISTRATORS",
+   "title": "Fewer, separate, strongest, logged",
+   "items": [
+    [
+     "as small as possible",
+     "As few administrators as possible",
+     "teal"
+    ],
+    [
+     "two accounts",
+     "Separate everyday and admin accounts",
+     "teal"
+    ],
+    [
+     "phishing-resistant MFA",
+     "Phishing-resistant MFA",
+     "teal"
+    ],
+    [
+     "privileged access management",
+     "Log and review: PAM tools",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e60",
+   "type": "takeaway",
+   "text": "And remember your outside IT provider. If a managed service provider handles your IT, its technicians almost certainly have administrator access to your systems. That's normal and necessary. But it means their security is your security. Ask how they protect the accounts they use to access your environment. We'll see in Lecture Six what happened when attackers compromised a tool used by IT providers to manage their clients.",
+   "part": 1,
+   "kicker": "YOUR IT PROVIDER",
+   "lines": [
+    [
+     "@0",
+     "Their security",
+     "text"
+    ],
+    [
+     "@0",
+     "is your security.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "how they protect the accounts",
+     "Ask how they protect accounts that reach you"
+    ]
+   ]
+  },
+  {
+   "id": "e61",
+   "type": "section",
+   "text": "Part Eleven. Joiners, Movers, and Leavers.",
+   "part": 1,
+   "kicker": "PART ELEVEN",
+   "title": "Joiners, Movers, and Leavers",
+   "subtitle": "",
+   "chips": [],
+   "size": 110
+  },
+  {
+   "id": "e62",
+   "type": "takeaway",
+   "text": "Let's go back to Colonial Pipeline's old VPN account for a moment. It belonged, in effect, to nobody. It wasn't in use. It had never been turned off. Security people have a name for accounts like this: orphaned accounts. And they're everywhere. The way to prevent them is to manage identity across the whole employee lifecycle, often described as joiners, movers, and leavers.",
+   "part": 1,
+   "kicker": "ORPHANED ACCOUNTS",
+   "lines": [
+    [
+     "@0",
+     "An account that belongs",
+     "text"
+    ],
+    [
+     "@0",
+     "to nobody.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "joiners, movers, and leavers",
+     "Prevent them across the whole employee lifecycle"
+    ]
+   ]
+  },
+  {
+   "id": "e63",
+   "type": "flow",
+   "text": "Joiners: when someone starts, they get exactly the accounts and access their role requires, set up with MFA from day one. Movers: when someone changes roles, they get the new access they need, and, this is the part that's usually skipped, they lose the old access they no longer need. Leavers: when someone leaves, all their access is removed promptly, ideally on their last day, and for sensitive departures, before they're told. That includes not just their main account, but every application, every shared password they knew, every remote access account, every company device, and any personal devices that have company email on them.",
+   "part": 1,
+   "kicker": "THE EMPLOYEE LIFECYCLE",
+   "title": "Joiners, movers, leavers",
+   "nodes": [
+    [
+     "Joiners",
+     "Joiners",
+     "exact access, MFA from day one"
+    ],
+    [
+     "Movers",
+     "Movers",
+     "gain new access, lose the old"
+    ],
+    [
+     "Leavers",
+     "Leavers",
+     "everything removed, promptly"
+    ]
+   ],
+   "footer": [
+    [
+     "personal devices that have company email",
+     "Leavers: every app, shared password, device, and phone with company email",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "e64",
+   "type": "takeaway",
+   "text": "Here's an exercise I'd strongly recommend. Ask your IT provider for a list of every active account in your main systems, and compare it against your current employee list. At many companies, you'll find accounts for people who left months or years ago, test accounts nobody remembers creating, and accounts for vendors you no longer use. Each one is an unlocked door.",
+   "part": 1,
+   "kicker": "A RECOMMENDED EXERCISE",
+   "lines": [
+    [
+     "@0",
+     "Compare every active account",
+     "text"
+    ],
+    [
+     "@0",
+     "to your current employee list.",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "unlocked door",
+     "Each leftover account is an unlocked door"
+    ]
+   ]
+  },
+  {
+   "id": "e65",
+   "type": "cards",
+   "text": "And don't forget service accounts. These are accounts used by software rather than people, for example, an account that lets your backup system access your file server. They often have broad access, passwords that never change, and nobody watching them. They need an owner, a strong credential, and only the access they need.",
+   "part": 1,
+   "kicker": "SERVICE ACCOUNTS",
+   "title": "Accounts used by software",
+   "cards": [
+    [
+     "used by software rather than people",
+     "Service accounts",
+     "Used by software, not people. Often broad access, passwords that never change, nobody watching.",
+     "violet"
+    ],
+    [
+     "need an owner",
+     "An owner",
+     "",
+     "muted"
+    ],
+    [
+     "a strong credential",
+     "A strong credential",
+     "",
+     "muted"
+    ],
+    [
+     "only the access they need",
+     "Least privilege",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e66",
+   "type": "section",
+   "text": "Part Twelve. The Help Desk: The Side Door to Identity. Here's an uncomfortable truth. You can deploy the strongest authentication in the world, and an attacker can sometimes bypass it with a phone call.",
+   "part": 1,
+   "kicker": "PART TWELVE",
+   "title": "The Help Desk: The Side Door to Identity",
+   "subtitle": "",
+   "chips": [
+    [
+     "with a phone call",
+     "Bypassing it all with a phone call"
+    ]
+   ],
+   "size": 86
+  },
+  {
+   "id": "e67",
+   "type": "flow",
+   "text": "Every company needs a way for people who have lost access to get it back: forgotten password, new phone, lost security key. Usually that's the IT help desk. And the help desk's job is to be helpful. A caller says, \"Hi, this is Dana from accounting. I'm traveling, I got a new phone, and I'm locked out. Can you reset my MFA?\" If the help desk agent resets it based on that call, the attacker now controls Dana's account.",
+   "part": 1,
+   "kicker": "ACCOUNT RECOVERY",
+   "title": "\"Hi, this is Dana from accounting\"",
+   "nodes": [
+    [
+     "I'm traveling, I got a new phone",
+     "The call",
+     "new phone, locked out"
+    ],
+    [
+     "Can you reset my MFA",
+     "The ask",
+     "reset my MFA"
+    ],
+    [
+     "the attacker now controls",
+     "The result",
+     "attacker owns the account"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e68",
+   "type": "flow",
+   "text": "This is not hypothetical. In twenty twenty-three, attackers associated with a loosely organized group that security researchers call Scattered Spider reportedly gained access to the casino and hotel company MGM Resorts by calling its IT help desk and impersonating an employee whose details they'd found on LinkedIn. The resulting attack disrupted hotel check-ins, slot machines, and digital room keys across multiple properties for days, and the company later estimated the financial impact at around one hundred million dollars. We'll examine this case in detail in Lecture Seven, on social engineering.",
+   "part": 1,
+   "kicker": "MGM RESORTS, 2023",
+   "title": "A phone call to the help desk",
+   "nodes": [
+    [
+     "Scattered Spider",
+     "Scattered Spider",
+     "found details on LinkedIn"
+    ],
+    [
+     "calling its IT help desk",
+     "Help desk call",
+     "impersonating an employee"
+    ],
+    [
+     "hotel check-ins, slot machines",
+     "Days of disruption",
+     "check-ins, slots, room keys"
+    ],
+    [
+     "one hundred million dollars",
+     "~$100M",
+     "estimated impact"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e69",
+   "type": "bullets",
+   "text": "The lesson for identity is this: your account recovery process is part of your authentication system, and it's only as strong as its weakest step. Your help desk, whether in-house or outsourced, needs a verification procedure that a well-researched impostor can't pass. That might mean calling the employee back at a number already on file, requiring a manager to confirm the request, or using a video call where the person shows identification. And this matters even more now, because, as we'll see in Lecture Eleven, artificial intelligence can clone a person's voice from a short sample.",
+   "part": 1,
+   "kicker": "THE LESSON",
+   "title": "Recovery is part of authentication",
+   "items": [
+    [
+     "only as strong as its weakest step",
+     "Only as strong as its weakest step",
+     "amber"
+    ],
+    [
+     "calling the employee back",
+     "Call back on a number on file",
+     "teal"
+    ],
+    [
+     "requiring a manager to confirm",
+     "A manager confirms",
+     "teal"
+    ],
+    [
+     "clone a person's voice",
+     "Voices can now be cloned (Lecture 11)",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e70",
+   "type": "section",
+   "text": "Part Thirteen. Change Healthcare: The Price of a Missing Second Factor. Let me give you one more case study, because it shows the scale of what's at stake.",
+   "part": 1,
+   "kicker": "PART THIRTEEN",
+   "title": "Change Healthcare: The Price of a Missing Second Factor",
+   "subtitle": "",
+   "chips": [
+    [
+     "what's at stake",
+     "What's at stake"
+    ]
+   ],
+   "size": 58
+  },
+  {
+   "id": "e71",
+   "type": "cards",
+   "text": "Change Healthcare is a company most patients have never heard of, but it sits in the middle of the American health care system, processing a large share of the country's medical claims, prescriptions, and payments. In February of twenty twenty-four, a ransomware group known as ALPHV, or BlackCat, broke in and shut it down.",
+   "part": 1,
+   "kicker": "FEBRUARY 2024",
+   "title": "In the middle of American health care",
+   "cards": [
+    [
+     "Change Healthcare",
+     "Change Healthcare",
+     "Processes a large share of U.S. medical claims, prescriptions and payments.",
+     "teal"
+    ],
+    [
+     "ALPHV, or BlackCat",
+     "ALPHV / BlackCat",
+     "",
+     "coral"
+    ],
+    [
+     "broke in",
+     "Broke in",
+     "",
+     "coral"
+    ],
+    [
+     "shut it down",
+     "Shut it down",
+     "",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e72",
+   "type": "cards",
+   "text": "The effects were staggering. Pharmacies couldn't process insurance claims. Doctors' offices and small medical practices couldn't get paid, some for weeks, and some had to take out loans or dip into personal savings to make payroll. The company's parent, UnitedHealth Group, paid a ransom reported at twenty-two million dollars, and the total cost of the attack ran into the billions. And the personal and health information of roughly a hundred ninety million people, more than half the population of the United States, was eventually found to be affected, making it the largest health care data breach in the country's history.",
+   "part": 1,
+   "kicker": "THE EFFECTS",
+   "title": "Staggering",
+   "cards": [
+    [
+     "Pharmacies couldn't process",
+     "Pharmacies stalled",
+     "",
+     "coral"
+    ],
+    [
+     "small medical practices couldn't get paid",
+     "Practices unpaid",
+     "",
+     "coral"
+    ],
+    [
+     "twenty-two million dollars",
+     "$22M ransom",
+     "",
+     "amber"
+    ],
+    [
+     "ran into the billions",
+     "Billions in cost",
+     "",
+     "coral"
+    ],
+    [
+     "a hundred ninety million people",
+     "~190M people",
+     "",
+     "coral"
+    ],
+    [
+     "largest health care data breach",
+     "Largest ever",
+     "",
+     "amber"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e73",
+   "type": "takeaway",
+   "text": "How did the attackers get in? UnitedHealth's chief executive told Congress that they used stolen credentials to log into a remote access portal, and that the portal did not have multi-factor authentication turned on.",
+   "part": 1,
+   "kicker": "HOW THEY GOT IN",
+   "lines": [
+    [
+     "@0",
+     "Stolen credentials.",
+     "coral"
+    ],
+    [
+     "@0",
+     "A remote access portal.",
+     "text"
+    ],
+    [
+     "@0",
+     "No multi-factor authentication.",
+     "coral"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e74",
+   "type": "rows",
+   "text": "Colonial Pipeline. Snowflake's customers. Change Healthcare. Three of the most consequential cyberattacks of the decade, and in all three, the front door was a valid login with no second factor. If you remember nothing else from this lecture, remember that pattern.",
+   "part": 1,
+   "kicker": "THE PATTERN",
+   "title": "Three of the decade's biggest attacks",
+   "headers": [
+    "Attack",
+    "Front door",
+    ""
+   ],
+   "rows": [
+    [
+     "Colonial Pipeline",
+     [
+      "Colonial Pipeline",
+      "Valid login, no second factor",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Snowflake's customers",
+     [
+      "Snowflake users",
+      "Valid login, no second factor",
+      ""
+     ],
+     "coral"
+    ],
+    [
+     "Change Healthcare",
+     [
+      "Change Healthcare",
+      "Valid login, no second factor",
+      ""
+     ],
+     "coral"
+    ]
+   ],
+   "numcol": false,
+   "footer": [
+    [
+     "remember that pattern",
+     "Remember that pattern",
+     "amber"
+    ]
+   ]
+  },
+  {
+   "id": "e75",
+   "type": "section",
+   "text": "Part Fourteen. Something You Are: A Word on Biometrics. We've talked a lot about something you know and something you have. Let's give the third factor, something you are, its due.",
+   "part": 1,
+   "kicker": "PART FOURTEEN",
+   "title": "Something You Are: A Word on Biometrics",
+   "subtitle": "",
+   "chips": [
+    [
+     "the third factor",
+     "The third factor"
+    ]
+   ],
+   "size": 80
+  },
+  {
+   "id": "e76",
+   "type": "cards",
+   "text": "Biometrics means authenticating with a physical characteristic: a fingerprint, your face, the pattern of your iris, your voice. You use biometrics every time you unlock your phone with your face or a fingerprint. They're convenient, and when used properly, they're quite secure.",
+   "part": 1,
+   "kicker": "BIOMETRICS",
+   "title": "Authenticating with your body",
+   "cards": [
+    [
+     "fingerprint",
+     "Fingerprint",
+     "",
+     "violet"
+    ],
+    [
+     "your face",
+     "Face",
+     "",
+     "violet"
+    ],
+    [
+     "your iris",
+     "Iris",
+     "",
+     "violet"
+    ],
+    [
+     "your voice",
+     "Voice",
+     "",
+     "violet"
+    ]
+   ],
+   "footer": [],
+   "cols": 4
+  },
+  {
+   "id": "e77",
+   "type": "flow",
+   "text": "But it's important to understand how biometrics are used well. On a modern phone or laptop, your fingerprint or face never leaves the device. It's checked locally, inside secure hardware, and all it does is unlock something else, like the private key of a passkey. In that design, the biometric is a convenient way of proving to your own device that it's really you. That's excellent.",
+   "part": 1,
+   "kicker": "BIOMETRICS DONE WELL",
+   "title": "Never leaves the device",
+   "nodes": [
+    [
+     "never leaves the device",
+     "Your face or finger",
+     "checked on the device"
+    ],
+    [
+     "inside secure hardware",
+     "Secure hardware",
+     "local check"
+    ],
+    [
+     "unlock something else",
+     "Unlocks",
+     "e.g. a passkey's private key"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e78",
+   "type": "compare",
+   "text": "Biometrics have real weaknesses when used differently. First, you can't change them. If a password leaks, you choose a new one. If a database of fingerprints leaks, you can't get new fingers. That's why systems that store biometric data centrally carry special risk, and why several jurisdictions have strict laws about collecting biometric information from employees and customers. If a vendor proposes a timekeeping system that scans employees' fingerprints, for example, talk to your lawyer first; some of those laws carry significant penalties per violation. Second, some biometrics can now be faked by artificial intelligence. Voice is the clearest example. A few years ago, some banks let customers authenticate by saying a phrase like \"my voice is my password.\" Today, as we'll discuss in Lectures Eleven and Twelve, AI can clone a person's voice convincingly from a short recording. A voice on a phone call is no longer proof of identity, and any process, at your bank or at your company, that treats it as proof needs to change. Face verification over video faces similar pressure from deepfake technology, though well-designed systems use additional checks to tell a live person from a synthetic one.",
+   "part": 1,
+   "kicker": "REAL WEAKNESSES",
+   "title": "When used differently",
+   "cols": [
+    {
+     "phrase": "you can't change them",
+     "title": "Can't change them",
+     "sub": "no new fingers after a leak",
+     "color": "coral",
+     "items": [
+      [
+       "talk to your lawyer first",
+       "Fingerprint time clocks? Lawyer first"
+      ]
+     ]
+    },
+    {
+     "phrase": "faked by artificial intelligence",
+     "title": "AI fakes",
+     "sub": "voice, increasingly video",
+     "color": "coral",
+     "items": [
+      [
+       "no longer proof of identity",
+       "A voice is no longer proof"
+      ]
+     ]
+    }
+   ],
+   "footer": []
+  },
+  {
+   "id": "e79",
+   "type": "takeaway",
+   "text": "The practical summary: biometrics on your own device, unlocking a passkey or security key, are great. Biometrics as a remote proof of identity, especially voice, deserve real skepticism.",
+   "part": 1,
+   "kicker": "THE PRACTICAL SUMMARY",
+   "lines": [
+    [
+     "@0",
+     "On your own device: great.",
+     "teal"
+    ],
+    [
+     "@0",
+     "As remote proof, especially voice:",
+     "coral"
+    ],
+    [
+     "@0",
+     "real skepticism.",
+     "coral"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e80",
+   "type": "section",
+   "text": "Part Fifteen. Machines Have Identities Too.",
+   "part": 1,
+   "kicker": "PART FIFTEEN",
+   "title": "Machines Have Identities Too",
+   "subtitle": "",
+   "chips": [],
+   "size": 110
+  },
+  {
+   "id": "e81",
+   "type": "cards",
+   "text": "So far, we've been talking about people. But in a modern business, people are outnumbered by machines that also log into things. Your accounting software connects to your bank. Your website connects to your payment processor. Your customer relationship system connects to your email marketing tool. Your backup system connects to your file server. Each of those connections requires credentials, often in the form of a long secret string called an API key or an access token. API, by the way, stands for application programming interface, which is simply the way one piece of software talks to another.",
+   "part": 1,
+   "kicker": "MACHINE CONNECTIONS",
+   "title": "Software logging into software",
+   "cards": [
+    [
+     "Your accounting software connects to your bank",
+     "Accounting \u2192 bank",
+     "",
+     "teal"
+    ],
+    [
+     "Your website connects",
+     "Website \u2192 payments",
+     "",
+     "teal"
+    ],
+    [
+     "Your customer relationship system",
+     "CRM \u2192 email tool",
+     "",
+     "teal"
+    ],
+    [
+     "Your backup system",
+     "Backups \u2192 files",
+     "",
+     "teal"
+    ],
+    [
+     "called an API key",
+     "API keys, tokens",
+     "",
+     "amber"
+    ],
+    [
+     "application programming interface",
+     "API = app to app",
+     "",
+     "muted"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e82",
+   "type": "bullets",
+   "text": "Security people call these non-human identities, or machine identities, and in many organizations they now vastly outnumber the human accounts. They're also, very often, the least managed. They're created by a developer or a vendor during setup, given broad access to make sure things work, never set to expire, and then forgotten. Their secrets end up stored in configuration files, in spreadsheets, in chat messages, and sometimes, as we mentioned in the last lecture, accidentally published in public code repositories, where automated criminal tools find them within minutes.",
+   "part": 1,
+   "kicker": "NON-HUMAN IDENTITIES",
+   "title": "Outnumbering people, rarely managed",
+   "items": [
+    [
+     "vastly outnumber the human accounts",
+     "They vastly outnumber human accounts",
+     "violet"
+    ],
+    [
+     "given broad access",
+     "Given broad access",
+     "coral"
+    ],
+    [
+     "never set to expire",
+     "Never expire, then forgotten",
+     "coral"
+    ],
+    [
+     "accidentally published in public code",
+     "Secrets end up in public code",
+     "coral"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "e83",
+   "type": "takeaway",
+   "text": "Here's why this matters more every month. Many recent breaches have involved stolen tokens for connections between cloud applications. An attacker who steals the token that lets one software service access another can often pull data out quietly, with no login screen, no MFA prompt, and nothing that looks like a human logging in at a strange hour. And because the connection is supposed to exist, it can be very hard to notice.",
+   "part": 1,
+   "kicker": "WHY IT MATTERS MORE EVERY MONTH",
+   "lines": [
+    [
+     "@0",
+     "A stolen token: no login screen,",
+     "text"
+    ],
+    [
+     "@0",
+     "no MFA prompt, nothing strange.",
+     "coral"
+    ]
+   ],
+   "bullets": [
+    [
+     "very hard to notice",
+     "Because the connection should exist, it's hard to notice"
+    ]
+   ]
+  },
+  {
+   "id": "e84",
+   "type": "takeaway",
+   "text": "And now there's a new kind of non-human identity arriving in businesses everywhere: the AI agent. When you give an AI assistant access to your email, your calendar, your files, or your customer database so it can act on your behalf, you're creating a new identity with new permissions. Everything in this lecture applies to it. It should have least privilege, only the access it needs. Its access should be reviewed. Its credentials should be protected. And, as we'll see in Lectures Eleven and Twelve, it has some unique weaknesses of its own, because, unlike your backup software, an AI agent can be talked into doing things by the content it reads.",
+   "part": 1,
+   "kicker": "A NEW IDENTITY \u00b7 THE AI AGENT",
+   "lines": [
+    [
+     "@0",
+     "Giving AI access creates",
+     "text"
+    ],
+    [
+     "@0",
+     "a new identity with permissions.",
+     "violet"
+    ]
+   ],
+   "bullets": [
+    [
+     "least privilege",
+     "Least privilege, reviews, protected credentials"
+    ],
+    [
+     "talked into doing things",
+     "Unique risk: it can be talked into things (Lectures 11\u201312)"
+    ]
+   ]
+  },
+  {
+   "id": "e85",
+   "type": "takeaway",
+   "text": "So when you think about identity in your business, don't just think about employees. Ask: what software connections do we have, what can each one access, who owns each one, and would we know if one of them started behaving strangely?",
+   "part": 1,
+   "kicker": "ASK ABOUT YOUR SOFTWARE CONNECTIONS",
+   "lines": [
+    [
+     "@0",
+     "What can each one access,",
+     "text"
+    ],
+    [
+     "@0",
+     "who owns it, and would we notice?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e86",
+   "type": "section",
+   "text": "Part Sixteen. Identity Theft and Personal Information. One last set of terms, because they come up constantly in breach notifications and regulations.",
+   "part": 1,
+   "kicker": "PART SIXTEEN",
+   "title": "Identity Theft and Personal Information",
+   "subtitle": "",
+   "chips": [
+    [
+     "breach notifications and regulations",
+     "Terms from breach notices and laws"
+    ]
+   ],
+   "size": 86
+  },
+  {
+   "id": "e87",
+   "type": "cards",
+   "text": "Personally identifiable information, abbreviated PII, means information that can identify a specific person, especially in combination: name, address, date of birth, Social Security number, driver's license number, account numbers, and so on. Many laws define specific categories of PII that, if breached, trigger notification requirements. Health information and financial information usually carry additional rules.",
+   "part": 1,
+   "kicker": "PII \u00b7 PERSONALLY IDENTIFIABLE INFORMATION",
+   "title": "Information that identifies a person",
+   "cards": [
+    [
+     "name, address, date of birth",
+     "Name, address, birth date",
+     "",
+     "teal"
+    ],
+    [
+     "Social Security number",
+     "Social Security number",
+     "",
+     "teal"
+    ],
+    [
+     "driver's license number",
+     "Driver's license",
+     "",
+     "teal"
+    ],
+    [
+     "trigger notification requirements",
+     "Breached: notices required",
+     "",
+     "amber"
+    ],
+    [
+     "Health information",
+     "Health data: more rules",
+     "",
+     "amber"
+    ],
+    [
+     "financial information",
+     "Financial data: more rules",
+     "",
+     "amber"
+    ]
+   ],
+   "footer": [],
+   "cols": 3
+  },
+  {
+   "id": "e88",
+   "type": "flow",
+   "text": "Identity theft is using someone else's personal information to impersonate them, opening credit cards, filing fraudulent tax returns, taking out loans, or, increasingly, passing the identity checks at a phone carrier or a help desk. Stolen PII from breaches fuels identity theft, and identity theft in turn helps attackers defeat authentication elsewhere. It's a cycle.",
+   "part": 1,
+   "kicker": "IDENTITY THEFT",
+   "title": "A cycle",
+   "nodes": [
+    [
+     "Identity theft is using",
+     "Identity theft",
+     "impersonation with stolen PII"
+    ],
+    [
+     "opening credit cards",
+     "Fraud",
+     "cards, tax returns, loans"
+    ],
+    [
+     "passing the identity checks",
+     "Defeat checks",
+     "at carriers and help desks"
+    ]
+   ],
+   "footer": [
+    [
+     "It's a cycle",
+     "Stolen PII fuels identity theft, which fuels more breaches",
+     "coral"
+    ]
+   ]
+  },
+  {
+   "id": "e89",
+   "type": "takeaway",
+   "text": "For your business, PII is both a liability and a responsibility. The less of it you collect and keep, the less you have to protect, and the less damage a breach can do. A surprisingly effective security measure is simply deleting customer and employee data you no longer need.",
+   "part": 1,
+   "kicker": "FOR YOUR BUSINESS",
+   "lines": [
+    [
+     "@0",
+     "Collect less. Keep less.",
+     "teal"
+    ]
+   ],
+   "bullets": [
+    [
+     "deleting customer and employee data",
+     "Delete data you no longer need"
+    ]
+   ]
+  },
+  {
+   "id": "e90",
+   "type": "section",
+   "text": "Part Seventeen. In the Boardroom. Let's bring this home.",
+   "part": 1,
+   "kicker": "PART SEVENTEEN",
+   "title": "In the Boardroom",
+   "subtitle": "",
+   "chips": [
+    [
+     "bring this home",
+     "Bringing it home"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "e91",
+   "type": "takeaway",
+   "text": "The central lesson of this lecture is that identity is the new perimeter. Many of the most damaging attacks of recent years began with a valid login. Your goal is to make sure a stolen password is never enough. Here's your action list and the questions to ask.",
+   "part": 1,
+   "kicker": "THE CENTRAL LESSON",
+   "lines": [
+    [
+     "@0",
+     "Make sure a stolen password",
+     "text"
+    ],
+    [
+     "@0",
+     "is never enough.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "action list",
+     "Your action list and questions"
+    ]
+   ]
+  },
+  {
+   "id": "e92",
+   "type": "takeaway",
+   "text": "One. Is multi-factor authentication required on every account that matters, with no exceptions? Specifically, email, remote access, VPN, cloud services, financial systems, payroll, and administrator accounts. Ask specifically about exceptions, because there are almost always a few, and those exceptions are exactly where attackers get in.",
+   "part": 1,
+   "kicker": "QUESTION 1 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Is MFA required on every account",
+     "text"
+    ],
+    [
+     "@0",
+     "that matters, with no exceptions?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "Ask specifically about exceptions",
+     "Ask about exceptions: that's where attackers get in"
+    ]
+   ]
+  },
+  {
+   "id": "e93",
+   "type": "takeaway",
+   "text": "Two. For our most critical accounts, are we using phishing-resistant MFA, meaning passkeys or security keys? If we use push approvals, is number matching on? Are we relying on text message codes anywhere important, and can we move away from them?",
+   "part": 1,
+   "kicker": "QUESTION 2 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Phishing-resistant MFA",
+     "text"
+    ],
+    [
+     "@0",
+     "for our most critical accounts?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "number matching on",
+     "Push approvals: number matching on?"
+    ],
+    [
+     "text message codes anywhere important",
+     "Text codes anywhere important?"
+    ]
+   ]
+  },
+  {
+   "id": "e94",
+   "type": "takeaway",
+   "text": "Three. Do we provide a company password manager, and do employees actually use it?",
+   "part": 1,
+   "kicker": "QUESTION 3 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Do we provide a company",
+     "text"
+    ],
+    [
+     "@0",
+     "password manager, and is it used?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e95",
+   "type": "takeaway",
+   "text": "Four. Do we have single sign-on, and how are the administrator accounts on our identity provider protected?",
+   "part": 1,
+   "kicker": "QUESTION 4 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Single sign-on? How are its",
+     "text"
+    ],
+    [
+     "@0",
+     "administrator accounts protected?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e96",
+   "type": "takeaway",
+   "text": "Five. How quickly is access removed when someone leaves? When was the last time we compared our account list to our employee list? Ask for that comparison this month.",
+   "part": 1,
+   "kicker": "QUESTION 5 OF 8",
+   "lines": [
+    [
+     "@0",
+     "How fast is access removed",
+     "text"
+    ],
+    [
+     "@0",
+     "when someone leaves?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "Ask for that comparison this month",
+     "Compare accounts to staff this month"
+    ]
+   ]
+  },
+  {
+   "id": "e97",
+   "type": "takeaway",
+   "text": "Six. Do administrators have separate administrator accounts? How many people have administrator access, and does each of them truly need it?",
+   "part": 1,
+   "kicker": "QUESTION 6 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Separate admin accounts?",
+     "text"
+    ],
+    [
+     "@0",
+     "Does everyone with admin need it?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "e98",
+   "type": "takeaway",
+   "text": "Seven. What exactly does our help desk do to verify someone's identity before resetting a password or MFA? Could a well-prepared impostor pass it?",
+   "part": 1,
+   "kicker": "QUESTION 7 OF 8",
+   "lines": [
+    [
+     "@0",
+     "How does our help desk verify",
+     "text"
+    ],
+    [
+     "@0",
+     "someone before a reset?",
+     "text"
+    ]
+   ],
+   "bullets": [
+    [
+     "well-prepared impostor",
+     "Could a well-prepared impostor pass?"
+    ]
+   ]
+  },
+  {
+   "id": "e99",
+   "type": "takeaway",
+   "text": "Eight. Does our IT provider protect its own access to our systems with strong MFA?",
+   "part": 1,
+   "kicker": "QUESTION 8 OF 8",
+   "lines": [
+    [
+     "@0",
+     "Does our IT provider protect",
+     "text"
+    ],
+    [
+     "@0",
+     "its access to us with strong MFA?",
+     "text"
+    ]
+   ],
+   "bullets": []
+  },
+  {
+   "id": "f01",
+   "type": "bullets",
+   "text": "And for you personally. Your accounts are among the most valuable targets in the company. Use a password manager. Use passkeys or security keys on your email and financial accounts. Be especially careful with your mobile carrier account, and ask your carrier to add a PIN or other protection against SIM swaps. Your executive assistant's accounts deserve the same treatment, since they often have access to your email and calendar.",
+   "part": 1,
+   "kicker": "AND FOR YOU PERSONALLY",
+   "title": "You're a top target",
+   "items": [
+    [
+     "Use a password manager",
+     "A password manager",
+     "teal"
+    ],
+    [
+     "passkeys or security keys on your email",
+     "Passkeys or keys on email and finance",
+     "teal"
+    ],
+    [
+     "protection against SIM swaps",
+     "A carrier PIN against SIM swaps",
+     "amber"
+    ],
+    [
+     "executive assistant's accounts",
+     "Your assistant's accounts too",
+     "amber"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "f02",
+   "type": "section",
+   "text": "Part Eighteen. Lecture in Review. Let me pull this lecture together into five big ideas.",
+   "part": 1,
+   "kicker": "PART EIGHTEEN",
+   "title": "Lecture in Review",
+   "subtitle": "",
+   "chips": [
+    [
+     "five big ideas",
+     "Five big ideas"
+    ]
+   ],
+   "size": 130
+  },
+  {
+   "id": "f03",
+   "type": "rows",
+   "text": "First, identity is the new perimeter. Some of the most consequential attacks of the decade, Colonial Pipeline, Snowflake's customers, Change Healthcare, began with a valid login and no second factor. Second, passwords leak and get reused, and attackers test leaked credentials everywhere automatically. A password manager and unique passwords for everything are basic hygiene. Third, multi-factor authentication is essential, but not all of it is equal. Text message codes can be intercepted or phished; push approvals can be spammed. Passkeys and security keys resist phishing, and belong first on administrators, finance, executives, and email. Fourth, attackers can skip the login entirely by stealing session tokens, and they can bypass strong authentication by calling the help desk. Your account recovery process is part of your security. And fifth, authorization matters as much as authentication. Least privilege, separate administrator accounts, prompt removal of access for leavers, and careful management of machine and AI agent identities all limit the damage when an account is compromised.",
+   "part": 1,
+   "kicker": "LECTURE IN REVIEW",
+   "title": "Five big ideas",
+   "headers": [
+    "#",
+    "Idea",
+    ""
+   ],
+   "rows": [
+    [
+     "First, identity",
+     [
+      "1",
+      "Identity is the new perimeter",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Second, passwords",
+     [
+      "2",
+      "Passwords leak and get reused: use a manager",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Third, multi-factor",
+     [
+      "3",
+      "Not all MFA is equal: passkeys for the critical",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "Fourth, attackers",
+     [
+      "4",
+      "Session theft and help-desk calls skip logins",
+      ""
+     ],
+     "teal"
+    ],
+    [
+     "And fifth, authorization",
+     [
+      "5",
+      "Least privilege limits the damage",
+      ""
+     ],
+     "teal"
+    ]
+   ],
+   "numcol": true,
+   "footer": []
+  },
+  {
+   "id": "f04",
+   "type": "takeaway",
+   "text": "If you do one thing this week, ask for a list of every account that can log in without a second factor, and a comparison of active accounts against your current staff list.",
+   "part": 1,
+   "kicker": "DO ONE THING THIS WEEK",
+   "lines": [
+    [
+     "@0",
+     "List every account that logs in",
+     "amber"
+    ],
+    [
+     "@0",
+     "without a second factor.",
+     "amber"
+    ]
+   ],
+   "bullets": [
+    [
+     "comparison of active accounts",
+     "And compare active accounts to current staff"
+    ]
+   ]
+  },
+  {
+   "id": "f05",
+   "type": "section",
+   "text": "Part Nineteen. Words to Know. Let's review today's vocabulary.",
+   "part": 1,
+   "kicker": "PART NINETEEN",
+   "title": "Words to Know",
+   "subtitle": "",
+   "chips": [
+    [
+     "today's vocabulary",
+     "Today's vocabulary"
+    ]
+   ],
+   "size": 150
+  },
+  {
+   "id": "v01",
+   "type": "term",
+   "text": "Authentication. Proving you are who you claim to be.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 1 OF 19",
+   "term": "Authentication",
+   "definition": "Proving you are who you claim to be."
+  },
+  {
+   "id": "v02",
+   "type": "term",
+   "text": "Authorization. Deciding what an authenticated person is allowed to do.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 2 OF 19",
+   "term": "Authorization",
+   "definition": "Deciding what an authenticated person is allowed to do."
+  },
+  {
+   "id": "v03",
+   "type": "term",
+   "text": "Credentials. Whatever proves identity: usernames, passwords, tokens, keys.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 3 OF 19",
+   "term": "Credentials",
+   "definition": "Whatever proves identity: usernames, passwords, tokens, keys."
+  },
+  {
+   "id": "v04",
+   "type": "term",
+   "text": "Identity and access management, or IAM. The policies and tools that control who has which accounts and what they can access.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 4 OF 19",
+   "term": "Identity and access management, or IAM",
+   "definition": "The policies and tools that control who has which accounts and what they can access."
+  },
+  {
+   "id": "v05",
+   "type": "term",
+   "text": "Brute force attack. Guessing passwords by trying enormous numbers of combinations.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 5 OF 19",
+   "term": "Brute force attack",
+   "definition": "Guessing passwords by trying enormous numbers of combinations."
+  },
+  {
+   "id": "v06",
+   "type": "term",
+   "text": "Credential stuffing. Trying username and password pairs leaked from one site on many other sites.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 6 OF 19",
+   "term": "Credential stuffing",
+   "definition": "Trying username and password pairs leaked from one site on many other sites."
+  },
+  {
+   "id": "v07",
+   "type": "term",
+   "text": "Passphrase. A long password made of several words. Easier to remember, harder to crack.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 7 OF 19",
+   "term": "Passphrase",
+   "definition": "A long password made of several words. Easier to remember, harder to crack."
+  },
+  {
+   "id": "v08",
+   "type": "term",
+   "text": "Password manager. Software that generates and stores a unique, strong password for every account.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 8 OF 19",
+   "term": "Password manager",
+   "definition": "Software that generates and stores a unique, strong password for every account."
+  },
+  {
+   "id": "v09",
+   "type": "term",
+   "text": "Multi-factor authentication, or MFA. Requiring two or more kinds of proof: something you know, something you have, something you are. Two-factor authentication is MFA with two factors.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 9 OF 19",
+   "term": "Multi-factor authentication, or MFA",
+   "definition": "Requiring two or more kinds of proof: something you know, something you have, something you are. Two-factor authentication is MFA with two factors."
+  },
+  {
+   "id": "v10",
+   "type": "term",
+   "text": "SIM swap. Tricking a phone carrier into moving a victim's number to the attacker's SIM card, to intercept text message codes.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 10 OF 19",
+   "term": "SIM swap",
+   "definition": "Tricking a phone carrier into moving a victim's number to the attacker's SIM card, to intercept text message codes."
+  },
+  {
+   "id": "v11",
+   "type": "term",
+   "text": "MFA fatigue, also called push bombing. Flooding a victim with login approval prompts until they approve one.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 11 OF 19",
+   "term": "MFA fatigue, also called push bombing",
+   "definition": "Flooding a victim with login approval prompts until they approve one."
+  },
+  {
+   "id": "v12",
+   "type": "term",
+   "text": "Passkey. A phishing-resistant replacement for passwords, built on public-key cryptography and the FIDO2 standard.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 12 OF 19",
+   "term": "Passkey",
+   "definition": "A phishing-resistant replacement for passwords, built on public-key cryptography and the FIDO2 standard."
+  },
+  {
+   "id": "v13",
+   "type": "term",
+   "text": "Session token. The digital wristband a site gives you after login, usually stored in a cookie. Stealing it can bypass passwords and MFA.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 13 OF 19",
+   "term": "Session token",
+   "definition": "The digital wristband a site gives you after login, usually stored in a cookie. Stealing it can bypass passwords and MFA."
+  },
+  {
+   "id": "v14",
+   "type": "term",
+   "text": "Single sign-on, or SSO. One login that grants access to many applications.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 14 OF 19",
+   "term": "Single sign-on, or SSO",
+   "definition": "One login that grants access to many applications."
+  },
+  {
+   "id": "v15",
+   "type": "term",
+   "text": "Least privilege. Giving every person and system only the access they need, and nothing more.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 15 OF 19",
+   "term": "Least privilege",
+   "definition": "Giving every person and system only the access they need, and nothing more."
+  },
+  {
+   "id": "v16",
+   "type": "term",
+   "text": "Privileged account, or administrator account. An account with powerful rights to change systems.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 16 OF 19",
+   "term": "Privileged account, or administrator account",
+   "definition": "An account with powerful rights to change systems."
+  },
+  {
+   "id": "v17",
+   "type": "term",
+   "text": "Privileged access management, or PAM. Tools and processes for tightly controlling and monitoring administrator accounts.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 17 OF 19",
+   "term": "Privileged access management, or PAM",
+   "definition": "Tools and processes for tightly controlling and monitoring administrator accounts."
+  },
+  {
+   "id": "v18",
+   "type": "term",
+   "text": "Personally identifiable information, or PII. Information that can identify a specific person.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 18 OF 19",
+   "term": "Personally identifiable information, or PII",
+   "definition": "Information that can identify a specific person."
+  },
+  {
+   "id": "v19",
+   "type": "term",
+   "text": "Identity theft. Using someone else's personal information to impersonate them.",
+   "part": 1,
+   "kicker": "WORDS TO KNOW \u00b7 19 OF 19",
+   "term": "Identity theft",
+   "definition": "Using someone else's personal information to impersonate them."
+  },
+  {
+   "id": "f06",
+   "type": "bullets",
+   "text": "Next time, we're going to look at how software breaks. Why is all software full of bugs? What turns a bug into a vulnerability, and a vulnerability into an exploit? What's a zero-day, and why do they sell for millions of dollars? We'll look at the vulnerability that one security leader called the most serious he'd seen in his career, hiding in a piece of free software almost nobody had heard of, and we'll talk about why updating your software is the least glamorous and most important thing your company does.",
+   "part": 1,
+   "kicker": "NEXT: LECTURE 5",
+   "title": "How software breaks",
+   "items": [
+    [
+     "Why is all software full of bugs",
+     "Why all software is full of bugs",
+     "teal"
+    ],
+    [
+     "a vulnerability into an exploit",
+     "From bug to vulnerability to exploit",
+     "amber"
+    ],
+    [
+     "What's a zero-day",
+     "Zero-days, and why they cost millions",
+     "coral"
+    ],
+    [
+     "updating your software",
+     "Why updating matters most",
+     "teal"
+    ]
+   ],
+   "footer": []
+  },
+  {
+   "id": "f07",
+   "type": "takeaway",
+   "text": "Thank you for listening. I'll see you in Lecture Five.",
+   "part": 1,
+   "kicker": "THANK YOU FOR LISTENING",
+   "lines": [
+    [
+     "@0",
+     "See you in Lecture 5.",
+     "teal"
+    ]
+   ],
+   "bullets": []
+  }
+ ]
+}
