@@ -1,6 +1,32 @@
 {
-  "weekly_cutoff_unix": 1797231600,
-  "alert_cutoff_unix": 1797792665,
+  "weekly_cutoff_unix": 1797855692,
+  "alert_cutoff_unix": 1797855692,
   "note": "Cutoffs are Unix times; emails labeled 'cyber news' after them go into the next episode. First briefing covers from Dec 14, 2026. See NEWS.md.",
-  "recent": []
+  "recent": [
+    {
+      "date": "2026-12-21",
+      "episode": "news-2026-12-21",
+      "story": "FreshBooks offline Dec 17-20 after security threat"
+    },
+    {
+      "date": "2026-12-21",
+      "episode": "news-2026-12-21",
+      "story": "Fake IT help desk on Microsoft Teams steals SharePoint files"
+    },
+    {
+      "date": "2026-12-21",
+      "episode": "news-2026-12-21",
+      "story": "Veeam Service Provider Console flaws exploited; CISA KEV Dec 16 (Cisco ASA, FortiWeb, Windows)"
+    },
+    {
+      "date": "2026-12-21",
+      "episode": "news-2026-12-21",
+      "story": "Akira ransomware infrastructure disrupted, bulletproof host arrested"
+    },
+    {
+      "date": "2026-12-21",
+      "episode": "news-2026-12-21",
+      "story": "1Password breach began with fake job interview"
+    }
+  ]
 }

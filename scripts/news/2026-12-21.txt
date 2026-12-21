@@ -1,0 +1,93 @@
+Weekly Security Briefing. The week of December 21, 2026.
+
+This is your weekly security briefing for the week of December 21, 2026. We have five stories: a popular small-business accounting platform that went dark for three days; a scam in which criminals call your staff on Microsoft Teams pretending to be the help desk; a backup tool used by managed IT providers that attackers are now breaking into, along with a fresh batch of firewall flaws; an international operation against one of the ransomware gangs most likely to hit a company your size; and a password manager breach that started with a fake job interview.
+
+* * *
+
+Our first story is about what happens when a service you run your business on simply stops.
+
+On the morning of Thursday, December 17, 2026, FreshBooks, the cloud accounting and invoicing service popular with small businesses, freelancers and professional firms, took its systems offline. Its first public notice described the outage as emergency maintenance. On December 18, the company said it had identified, in its words, a security threat attempting to target its system, and that it had isolated its systems as a precaution.
+
+Nearly everything went down at once. The accounting platform, payment processing, automatic expense imports, the mobile apps, payroll, the free invoice tool, billing and even customer support were all listed as unavailable. For three days, customers could not send invoices, collect card payments or run payroll through the service.
+
+Customers were able to log in again on the morning of December 20, and late that evening the company marked the main incident resolved, saying its core services were fully operational. A few features were still unavailable after that, including the connections that let outside AI assistants work with FreshBooks data, the AI invoice builder, and automatic categorization of imported bank transactions.
+
+What we don't know matters as much as what we do. FreshBooks has not said what the threat was, whether any of its systems were actually compromised, or whether ransomware was involved. No criminal group has claimed responsibility. The company says that, based on what it has confirmed so far, it has no indication that information in customer accounts was affected, but it also says its investigation is ongoing. Treat that as a preliminary answer, not a final one.
+
+Why does this matter to you even if you don't use FreshBooks? Because almost every small and medium-sized business now runs on software it does not own: accounting, payroll, customer records, email, scheduling. We talked in Lecture 8 about how the cloud moves your risk onto your vendors. This is what that looks like in practice. The company may have done exactly the right thing by pulling the plug quickly. But its customers still lost three business days of invoicing and payroll a week before the holidays, with no say in the matter.
+
+Here is what to do. If you use FreshBooks, have your bookkeeper confirm that every invoice, payment and payroll run from December 17 through December 20 actually went through, and that nothing was sent twice once service came back. Watch for messages that claim to be from FreshBooks asking you to re-enter card details or log in through a link; criminals love to piggyback on real outages. Change the FreshBooks password if it is shared with any other account, and turn on multi-factor sign-in if it isn't on already.
+
+Whatever you use, ask yourself one question: if our accounting or payroll system disappeared for three days without warning, what would we do? Make sure someone can export your customer list, open invoices and payroll details on a regular schedule, so you are never fully dependent on a vendor's login page. And know how you would pay your people by another route if payroll were down on a pay day.
+
+* * *
+
+Our second story is a scam that walks straight past passwords and multi-factor sign-in, using tools your company already trusts.
+
+On December 16 and 17, 2026, security researchers described intrusions at two organizations that followed the same pattern. An employee received a call or chat on Microsoft Teams from someone claiming to be the internal help desk. The "help desk" was actually an outside account, set up by the attackers in a separate Microsoft 365 tenant, which is simply another company's Microsoft account space, with a display name made to look like IT support. The caller talked the employee into opening Quick Assist, a remote-support tool that comes built into Windows, and handing over control of the computer.
+
+With the employee's screen in hand, the attackers did not need a password. They reportedly reused the employee's already signed-in Microsoft 365 session to download documents from SharePoint, the company file-sharing system, using whatever access that employee already had. In some cases the computer itself showed nothing suspicious. The downloads appeared only in Microsoft 365's activity logs. One of the victims later received an extortion demand by fax, which researchers linked to a new data-theft group that claims to have about ninety victims; that number is the criminals' own claim.
+
+On December 21, 2026, New Zealand's National Cyber Security Centre issued an alert saying it had received several reports of the same kind of activity. The agency stressed that this is not a flaw in Teams. It works by abusing trusted channels, legitimate remote-support tools and sessions that are already signed in, and the agency noted that multi-factor sign-in on its own does not stop someone who is riding an existing session.
+
+We covered why this works in Lecture 7, on social engineering. People are trained to be wary of strange emails. Far fewer are wary of a chat inside the company's own Teams window from someone named "IT Support." And at a company your size, staff often don't know every person in IT by name, especially if IT is an outside provider.
+
+Here is what to do. First, tell every employee, in plain words, how your real IT support will and will not contact them. For example: "IT will never call you out of the blue on Teams and ask you to open Quick Assist. If anyone does, hang up and call the help desk at the number you already have." Second, ask your IT provider to restrict external Teams messages and calls to the outside organizations you actually work with, rather than allowing anyone on the internet to reach your staff. Third, ask whether Quick Assist needs to be available on your computers at all. If your provider uses a different remote-support tool, Quick Assist can usually be turned off. Fourth, ask whether you get alerts when one account suddenly downloads a large number of files, and whether your sign-in rules require company-managed devices. And if anyone has already let a caller in, the computer scan is not enough. Have your provider review the Microsoft 365 audit logs, revoke that person's sessions and reset their credentials.
+
+* * *
+
+Our third story is about the tools your IT provider uses to manage you, and a reminder about the devices at the edge of your network.
+
+Veeam is one of the most widely used backup products for businesses. Many managed service providers, the outside IT firms that run technology for small and medium businesses, use a Veeam product called the Service Provider Console to manage backups for all of their clients from a single screen. In August 2026, Veeam fixed two serious flaws in that console. Chained together, they let an attacker who can reach the console run their own code on it without logging in.
+
+That fix sat unapplied in too many places. By December 2, 2026, the Canadian Centre for Cyber Security reported that both flaws were being actively exploited, and on December 16, 2026, the United States Cybersecurity and Infrastructure Security Agency, CISA, added both to its Known Exploited Vulnerabilities catalog, the government's list of flaws that criminals are confirmed to be using right now. Researchers who follow these attacks link the activity to ransomware operators, though no specific gang has been publicly named for this campaign.
+
+Why should a chief executive care about a backup console? Because, as we covered in Lecture 6, ransomware gangs go after backups first. If they can quietly delete your restore points or change your backup settings, you have no way to recover except to pay. And a console that manages backups for dozens of an IT provider's clients is a skeleton key: one break-in can reach every one of them.
+
+The same December 16 batch from CISA contained twenty-two flaws in all. For most of our listeners, the ones that matter are in Cisco's Secure Firewall A.S.A. and Firepower software, which many companies use as their firewall and remote-access VPN; Fortinet's FortiWeb, a web application firewall; and Microsoft Windows. CISA added ten more exploited flaws on December 18. Firewalls and VPNs keep showing up on these lists because they sit on the open internet by design.
+
+Here is what to do. Send your IT provider three questions in writing. One: do you use the Veeam Service Provider Console, and if so, is it on version nine point three or later, and can it be reached from the internet? Two: have you checked for any sign of compromise since August, and have you confirmed that our backups can actually be restored? Three: are our firewalls and VPN devices, and our Windows machines, patched against the flaws CISA added on December 16 and December 18? A good provider will answer quickly and without defensiveness. If yours can't tell you which version of their own tools they run, that is worth knowing too. And if you are not on one already, ask for at least one copy of your backups that cannot be changed or deleted, even by an administrator, for a set period.
+
+* * *
+
+Our fourth story is good news, with an asterisk.
+
+On December 9, 2026, police in Romania arrested a twenty-five-year-old Ukrainian man as part of an international operation against the Akira ransomware group. European authorities say he ran what's called bulletproof hosting for Akira and other gangs, meaning computer servers rented to criminals under fake identities and kept running no matter how many complaints come in. Romanian prosecutors say he was paid about fifteen thousand dollars a month in cryptocurrency. Details of the operation, coordinated by Europol and Eurojust with police from thirteen countries including the United States, became public on December 14 and 15, 2026.
+
+Authorities say they seized or disrupted more than three hundred servers and internet domains, took copies of more than seven hundred and fifty servers, and seized more than three million euros, roughly three point two million dollars, in cryptocurrency and cash. German authorities alone sent more than sixteen hundred notifications to victims.
+
+The numbers on Akira itself are staggering. Authorities say they have identified more than twelve thousand victim organizations since the group appeared in March 2023, with ransom payments estimated at about three hundred and eighty-seven million dollars. United States estimates put payments from American victims alone at more than four hundred million dollars, across more than eighteen hundred confirmed attacks. Twelve thousand victims means this is not a gang that only goes after famous names. Its known victims range from universities and a zoo to energy and technology companies, and most of the twelve thousand are organizations you have never heard of.
+
+Now the asterisk. The group is still active. Its leak site, where it posts stolen data to pressure victims, remained online after the operation. And authorities are warning victims not to pay, because Akira may not delete stolen data and may sell it anyway.
+
+The lesson for you is in how Akira gets in. Investigators say it mainly breaks in through company VPNs, especially Cisco and SonicWall devices, using known flaws that had patches available, and sometimes through VPN accounts that lacked multi-factor sign-in or where that protection was weak. Once inside, it often goes after backup systems before encrypting files. That is the same pattern as our previous story. Takedowns slow these groups down. They do not replace patching your VPN.
+
+Here is what to do. Confirm with your IT provider that every remote-access account, including old accounts belonging to former employees and outside vendors, requires multi-factor sign-in, and that any accounts no longer needed are shut off. Confirm your VPN or firewall is on a supported, patched version. And if your company was ever hit by Akira, it's worth asking your lawyer whether you have received, or should expect, a notification from law enforcement.
+
+* * *
+
+Our fifth story is about a company whose entire business is keeping secrets, and how it was breached through a job interview.
+
+1Password, a popular password manager that many small businesses use to share logins among staff, disclosed in mid-December 2026 how a breach it suffered in November began. According to the company's account, in early November a person posing as a recruiter approached one of its software developers with a job opportunity. As part of the fake interview, the developer was asked to complete a live coding challenge, and on November 14 downloaded the challenge's code. That code was booby-trapped. It gave the attacker a way into the developer's work computer, where they stole a digital key that let them into the company's software development accounts.
+
+From there, between November 17 and 19, the attacker used other stolen credentials and managed to push malicious code into a live backend service. The company says it rolled that change back in roughly twenty-four minutes. For a subset of customers in its United States service, the attacker took names, email addresses and some technical account records used in the login process. The company says that data cannot be used to get into accounts or vaults, that no vault data was accessed or downloaded, and that it has found no evidence it has been used to break into any account. It did not say how many customers were affected.
+
+So if your company uses 1Password, there's no reason to panic or switch products based on what the company has disclosed. Do be alert for convincing phishing emails, since the attacker has names and email addresses, and remember that 1Password will not ask for your secret key or master password by email.
+
+The bigger lesson is the method. Fake job offers have become a favorite way to attack companies, because a job seeker is eager, a little flattered and willing to download whatever the "interviewer" sends. And the target here wasn't a careless employee; it was a professional developer at a security company. The company's own review points to weaknesses that made it worse: the developer's computer was missing some of the security tools the company used elsewhere, and the stolen key worked from anywhere on the internet.
+
+Here is what to do. Set a simple rule that work computers are not used to download files from outside recruiters or for side projects, and say it out loud, kindly, because people do job-hunt and you'd rather they do it on their own devices. Ask your IT provider whether the access keys and logins your staff use for important systems can be limited to company devices or company networks. And if you have developers or contractors writing code for you, ask whether changes to your live systems require a second person to approve them. 1Password's own review found that one of its release processes skipped that approval step.
+
+* * *
+
+Now our word of the week, and since the stories handed us two, we'll take both.
+
+The first is session hijacking. When you sign in to Microsoft 365 or any cloud service, and pass the password and multi-factor check, the service gives your browser a kind of temporary pass, called a session token, so you don't have to sign in again every few minutes. Session hijacking is when an attacker steals or rides that pass. They never need your password or your phone, because, as far as the service is concerned, you already proved who you are. That's why the Teams scam in our second story worked, and why defenders now talk about requiring company-managed devices and cutting off sessions quickly, not just about stronger passwords.
+
+The second is bulletproof hosting, from our Akira story. These are hosting companies that knowingly rent servers to criminals, ignore complaints and take-down requests, and hide who their customers are. Ransomware gangs need them for their leak sites and command systems, which is why police increasingly go after the hosts, not just the gangs.
+
+* * *
+
+And the one thing to do this week. Send a short message to every employee explaining exactly how your IT support will contact them, and what it will never do: never call unannounced on Teams, never ask them to open a remote-control tool they didn't request, never ask for a password or a sign-in code. Give them the one phone number to call if anything feels off. It takes ten minutes to write, it costs nothing, and it would have stopped the intrusions in our second story cold.
+
+That's the briefing for this week.
