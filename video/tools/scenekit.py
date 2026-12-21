@@ -29,7 +29,7 @@ def title(id, text, lec, name):
     g = (["Locks,", "Keys,", "and Machines That Think"] if spoken else ["@0.3", "@0.8", "@1.3"])
     add(id, "title", text, kicker=f"LECTURE {lec}" if not spoken else f"LECTURE {lec} · {name.upper()}",
         groups=[[g[0], "Locks,", 0], [g[1], "Keys,", 0], [g[2], "and Machines That Think", 1]],
-        subtitle=name if not spoken else "A course in cybersecurity for people who run businesses")
+        subtitle=name if not spoken else "Cybersecurity for people who run businesses")
 def words_to_know(prefix, paras):
     """paras: list of paragraph indices or (index, sentence_start, sentence_end) for paragraphs holding 2 terms"""
     items = []

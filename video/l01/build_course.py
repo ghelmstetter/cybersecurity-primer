@@ -25,7 +25,7 @@ def term(id, text, n):
 
 add("b01", "title", j(P[1], sp(2, 0, 1)), kicker="LECTURE 1 · THINKING LIKE AN ATTACKER",
     groups=[["Locks,", "Locks,", 0], ["Keys,", "Keys,", 0], ["and Machines That Think", "and Machines That Think", 1]],
-    subtitle="A course in cybersecurity for people who run businesses")
+    subtitle="Cybersecurity for people who run businesses")
 cards("b02", j(sp(2, 1), P[3]), "WHO IT'S FOR", "The CEO without a security team",
       [["chief executive of a small", "Small and mid-size CEOs", "Manufacturing, dental, logistics, accounting, software", "teal"],
        ["comfortable with technology", "Comfortable with tech", "You use it every day", "teal"],
