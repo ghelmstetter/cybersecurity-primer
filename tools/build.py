@@ -77,10 +77,11 @@ def save_usage():
 _prior = {}
 WPM = float(os.environ.get("EXPECTED_WPM", "150"))
 TITLE = "Locks, Keys, and Machines That Think"
-FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
-             "businesses: from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography. "
-             "Season 1 is the course. Season 2 is a weekly security briefing every Monday, plus alert episodes "
-             "when something big happens. Season 3 is Deep Dives: new long-form lectures on Wednesdays.")
+FEED_DESC = ("Cybersecurity for people who run businesses. Plain-language explanations of how attacks work and what to "
+             "do about them, for leaders of small and medium-sized businesses. Start with The Primer (Season 1): a "
+             "fourteen-lecture course from the foundations to AI-era threats, AI countermeasures and post-quantum "
+             "cryptography. Season 2 is a weekly security briefing every Monday, plus alert episodes when something big "
+             "happens. Season 3 is Deep Dives: new long-form episodes on Wednesdays.")
 
 RATE = 24000
 
