@@ -1,5 +1,5 @@
 import json, re
-NAMES = {'00': 'Lecture 00 Welcome to the Course.mp4', '01': 'Lecture 01 Thinking Like an Attacker.mp4', '02': 'Lecture 02 How the Internet Works and Where It Leaks.mp4', '03': 'Lecture 03 Secrets and Math.mp4', '04': 'Lecture 04 Who Are You.mp4', '05': 'Lecture 05 How Software Breaks.mp4', '06': 'Lecture 06 Malware and the Ransomware Economy.mp4', '07': 'Lecture 07 The Human Layer Social Engineering.mp4', '08': 'Lecture 08 Nation-States Supply Chains and the Cloud.mp4 (coming)', '09': 'Lecture 09 Defense in Depth.mp4', '10': 'Lecture 10 Hiring the Burglars.mp4', '11': 'Lecture 11 AI as Weapon AI as Target.mp4', '12': 'Lecture 12 Fighting Back AI Countermeasures.mp4', '13': 'Lecture 13 The Cryptographic Reckoning.mp4 (coming)', '14': 'Lecture 14 Where the Arms Race Settles.mp4'}
+NAMES = {'00': 'Lecture 00 Welcome to the Course.mp4', '01': 'Lecture 01 Thinking Like an Attacker.mp4', '02': 'Lecture 02 How the Internet Works and Where It Leaks.mp4', '03': 'Lecture 03 Secrets and Math.mp4', '04': 'Lecture 04 Who Are You.mp4', '05': 'Lecture 05 How Software Breaks.mp4', '06': 'Lecture 06 Malware and the Ransomware Economy.mp4', '07': 'Lecture 07 The Human Layer Social Engineering.mp4', '08': 'Lecture 08 Nation-States Supply Chains and the Cloud.mp4', '09': 'Lecture 09 Defense in Depth.mp4', '10': 'Lecture 10 Hiring the Burglars.mp4', '11': 'Lecture 11 AI as Weapon AI as Target.mp4', '12': 'Lecture 12 Fighting Back AI Countermeasures.mp4', '13': 'Lecture 13 The Cryptographic Reckoning.mp4', '14': 'Lecture 14 Where the Arms Race Settles.mp4'}
 CH = json.load(open("/home/claude/video/chapters.json"))
 BASE = "https://ghelmstetter.github.io/cybersecurity-primer/"
 FEED = BASE + "feed.xml"
@@ -97,7 +97,7 @@ md = ["# Locks, Keys, and Machines That Think: YouTube titles and descriptions",
       "- Category: Education. Audience: not made for kids.",
       "- Add each video to the playlist in lecture order (0 to 14).",
       "- Altered or synthetic content: the narration is an AI voice, but it isn't a real person and nothing realistic is depicted, so YouTube's disclosure label likely isn't required. The descriptions say so anyway; delete that line if you prefer.",
-      "- Lectures 8 and 13: chapters get added here after their re-voiced videos are rendered.", ""]
+      ""]
 for n, title, hook, covers, tags in L:
     num = int(n)
     guide = f"{BASE}guides/Course%20Guide.pdf" if n == "00" else f"{BASE}guides/Lecture%20{n}%20Companion%20Guide.pdf"
