@@ -1,0 +1,94 @@
+{
+ "key_ideas": [
+  "Your IT provider holds the keys to almost everything: remote control of every computer, administrator rights in your cloud accounts, your backups, your passwords and your domain. Its security is your security, and it is probably the largest risk you carry that you don't directly control.",
+  "Attackers reach you through your provider in four ways: flaws in its tools, its people at the help desk, its own suppliers, and fake versions of its remote-support tools. In the final weeks of 2026, every one of those routes was in active use.",
+  "Choose and contract with your provider as the critical partner it is: ask how it protects itself, ask for evidence, and write down who is responsible for what, how fast it must fix its own tools, how quickly it must tell you about its own breaches, and how it will hand everything back.",
+  "Keep control of your own company regardless: own the emergency administrator accounts, keep one backup the provider can't touch, prune partner access and connected applications, and know which remote-control tools are supposed to exist.",
+  "Plan for the day your provider is the one breached, and for the day you leave. Both are moments when the usual trust breaks down, and both go well only if you've prepared before they arrive."
+ ],
+ "cases": [
+  "Clorox and its outsourced help desk: attack (2023), lawsuit against Cognizant (2025), partial ruling (2026)",
+  "Kaseya VSA: one remote management tool used to reach hundreds of businesses (2021)",
+  "ConnectWise ScreenConnect login-bypass flaw exploited for ransomware within days of the fix (2024)",
+  "SimpleHelp remote-support tool at a utility billing software provider used to reach its customers (2025)",
+  "ScreenConnect flaw used to infect provider technicians' own computers (2026)",
+  "MSP Process, a software supplier to more than 1,000 providers, breached and used to reach client Microsoft accounts (2026)",
+  "Veeam Service Provider Console flaws added to CISA's exploited-vulnerabilities catalog (2026)",
+  "Ivanti suspends its cloud IT service management platform after stored credentials are used against customers' Microsoft 365 (2026)",
+  "Harrow and Pine: a composite engineering firm hit through its provider's backup console (illustrative)"
+ ],
+ "boardroom": [
+  "Ask your provider for a written inventory of every way it can access your company: its remote management and remote-support tools, administrator accounts, partner relationships, backup console, password vault, connected applications and the suppliers behind them. Review it with them.",
+  "Ask how the provider's own technicians sign in to its tools and to your systems, and require phishing-resistant multi-factor sign-in for all of it, with separate administrator accounts.",
+  "Ask how quickly the provider applied the 2026 fixes for its own tools, such as the remote-support, remote management and backup console flaws, and write a deadline for critical fixes to its own tools into the contract.",
+  "Make sure your company owns at least two emergency administrator accounts, with the means to use them held by your company, not the provider.",
+  "Create or confirm one backup copy of your critical data that the provider's console cannot change or delete, and watch a test restore from it.",
+  "Have your administrator review the Partner relationships page in Microsoft 365, and the list of connected outside applications, and remove any access you don't recognize or no longer need.",
+  "Ask the provider to describe, in writing, how its help desk verifies a caller asking for a password or multi-factor reset, and arrange a test call.",
+  "Tell your staff which remote-support tool your real provider uses and how it will contact them, and ask the provider to block all other remote-control tools.",
+  "Have your lawyer review the provider contract for a responsibility matrix, notice of the provider's own breaches, ownership, log retention, the liability cap and exit assistance, and ask your insurer whether your coverage fills the gap.",
+  "And ten. Add a section to your incident response plan called \"If our IT provider is compromised,\" naming an independent incident response firm, your insurer's hotline and your lawyer, and confirm your domain name is registered to the company in an account you control."
+ ],
+ "do_this_week": "Ask your provider for a list of every way it can access your company, and ask who besides the provider holds the keys to get you back in if the provider can't.",
+ "terms": [
+  {
+   "term": "Remote monitoring and management",
+   "aka": "RMM",
+   "def": "Software an IT provider installs on every computer to monitor, update and control it remotely, one machine at a time or all at once."
+  },
+  {
+   "term": "Remote-support tool",
+   "aka": "",
+   "def": "Software that lets a technician see and control a user's screen during a support session, such as ScreenConnect or Quick Assist. Attackers also use these tools, or trick people into installing them."
+  },
+  {
+   "term": "Fourth party",
+   "aka": "",
+   "def": "Your vendor's vendor: a company your provider relies on, whose security can affect you even though you have no contract with it."
+  },
+  {
+   "term": "Granular delegated admin privileges",
+   "aka": "GDAP",
+   "def": "Microsoft's way of giving a partner firm only the specific administrator roles it needs in a client's account, for a limited time, with the client's approval."
+  },
+  {
+   "term": "Break-glass account",
+   "aka": "",
+   "def": "An emergency administrator account owned by the company and used only when normal access fails or must be cut off."
+  },
+  {
+   "term": "App registration",
+   "aka": "",
+   "def": "A standing permission in your Microsoft account for a piece of software to read or change data, signing in with a secret key rather than a person's password."
+  },
+  {
+   "term": "Responsibility matrix",
+   "aka": "",
+   "def": "A table in a contract that says, for each area of security, whether the provider, the client, or both are responsible."
+  },
+  {
+   "term": "Limitation of liability",
+   "aka": "",
+   "def": "A contract clause capping how much one party can recover from the other, often limited to a period of fees paid."
+  },
+  {
+   "term": "Help desk verification",
+   "aka": "",
+   "def": "The procedure a help desk uses to confirm a caller's identity before resetting a password or multi-factor sign-in, using information or channels an attacker can't easily fake."
+  },
+  {
+   "term": "Exit plan",
+   "aka": "",
+   "def": "The agreed steps, timeline and cost for transferring access, documentation and data to a new provider, and removing the old one's access, when a relationship ends."
+  }
+ ],
+ "reading": [
+  "CISA, Ransomware Actors Exploit Unpatched SimpleHelp RMM to Compromise Utility Billing Software Provider (AA25-163A): cisa.gov/news-events/cybersecurity-advisories/aa25-163a",
+  "CISA and partners, Protecting Against Cyber Threats to Managed Service Providers and their Customers (2022): cisa.gov/news-events/alerts/2022/05/11/cisa-joins-partners-release-advisory-protecting-msps-and-their",
+  "UK National Cyber Security Centre, Choosing a managed service provider (MSP): ncsc.gov.uk/pdfs/guidance/choosing-a-managed-service-provider-msp.pdf",
+  "CISA and partners, Scattered Spider advisory (AA23-320A): cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+  "Microsoft, Introduction to granular delegated admin privileges (GDAP): learn.microsoft.com/partner-center/customers/gdap-introduction",
+  "Verizon, 2026 Data Breach Investigations Report news release: verizon.com/about/news/breach-industry-wide-dbir-finds"
+ ],
+ "as_of": "December 23, 2026"
+}

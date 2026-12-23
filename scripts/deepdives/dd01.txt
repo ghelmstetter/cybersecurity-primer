@@ -1,0 +1,327 @@
+Deep Dive One. The Keys You Handed Over: Your IT Provider as Your Biggest Risk.
+
+Welcome to a Deep Dive, a long-form lecture on a topic that has become too important to leave out of the course.
+
+Our topic is the company that runs your technology for you. For most businesses of ten to five hundred people, that is an outside firm, a managed service provider, and it holds more power over your company than almost any employee you have. It can log into every computer. It can read every mailbox. It can change your backups, reset anyone's password, and install software on every machine at once. You gave it that power on purpose, because that is how the service works.
+
+In Lecture Six, Part Ten, we spent a few minutes on this, under the heading "Watch Your IT Provider's Keys." In Lecture Eight we covered third-party risk in general and a checklist of vendor contract terms. This lecture goes much further. We'll look at exactly which keys you have handed over, the four ways attackers turn your provider into their way in, how to choose and contract with a provider, how to keep control of your own company, what to do on the day your provider is the one that's breached, and how to leave a provider without leaving the door open behind you.
+
+Why now? Because between early November and late December of twenty twenty-six, attackers went after nearly every layer of the provider relationship: the remote-support software providers use, a software company that serves more than a thousand providers, the console providers use to manage all their clients' backups, and a major help desk platform whose stored credentials were used to read customers' email. Together they make one point: your provider's tools, people and suppliers are now a front door to your company, and attackers know it.
+
+Let's start with a phone call.
+
+* * *
+
+Part One. Just Asking.
+
+In August of twenty twenty-three, the Clorox Company, the maker of bleach, cat litter and charcoal, was hit by a cyberattack that forced it to shut down systems and slowed its production and shipping for weeks. Store shelves ran short of its products. Investigators and reporters at the time linked the attack to a loosely organized group of young, mostly English-speaking criminals known as Scattered Spider, which specializes in talking its way into companies by phone.
+
+Clorox did not run its own help desk. It had outsourced that work, including password resets, to Cognizant, a large information technology services company. In July of twenty twenty-five, Clorox sued Cognizant in California state court, in Alameda County, asking for three hundred and eighty million dollars. That figure included forty-nine million dollars Clorox said it spent on remediation, plus what it described as hundreds of millions of dollars in business interruption losses.
+
+What Clorox alleges is the heart of this lecture. According to the complaint, an attacker simply called Cognizant's help desk, claimed to be a Clorox employee who couldn't log in, and asked for a new password. Clorox says the help desk agents did not follow the verification procedures they were supposed to follow. Over several calls, it says, agents reset passwords and helped reset multi-factor sign-in for the attacker, without confirming who was on the other end of the line. In the complaint's words, "Cognizant was not duped by any elaborate ploy or sophisticated hacking techniques."
+
+Cognizant tells a different story. It says it was hired for a narrow scope of help desk services, that it did not manage Clorox's cybersecurity, and that Clorox is trying to blame it for Clorox's own failures. Those are allegations on both sides, and nothing has been proven. In March of twenty twenty-six, the judge dismissed one of Clorox's claims, for intentional misrepresentation, but allowed the bulk of the case to go forward. It may take years to resolve.
+
+I'm not telling this story to judge who is right. I'm telling it because of three things it shows, which apply to a company of fifty as much as one of fifty thousand.
+
+First, the most powerful thing your IT provider does may be the most ordinary: resetting a password. Whoever can reset passwords and multi-factor sign-in for your staff can become any of your staff. Second, the attack defeated no technology. Clorox had multi-factor sign-in; the attacker went around it by asking the people allowed to turn it off. And third, the question of who was responsible ended up in a courtroom, because nobody had settled it clearly beforehand. Most of my listeners couldn't afford that fight, and many provider contracts would cap what they could recover at a small fraction of their losses.
+
+* * *
+
+Part Two. Why This Is Different from Any Other Vendor.
+
+In Lecture Eight we sorted vendors by risk, and we said that the vendor with administrator access to your network, usually your IT provider, sits at the top of the list. Let me make the case that it deserves a lecture of its own.
+
+Most vendors hold one kind of thing: your payroll company holds payroll data, your accounting platform holds your books. Your IT provider is different in kind. It holds the keys to all of it, and the ability to act as you.
+
+The numbers bear this out. Verizon's Data Breach Investigations Report, published in May of twenty twenty-six and covering breaches from twenty twenty-five, found that a third party was involved in forty-eight percent of breaches, up sixty percent from the year before. The same report found that exploiting software flaws had overtaken stolen passwords as the most common way attackers first get in, for the first time in the report's nineteen years. Both of those trends land squarely on IT providers, because providers run a lot of internet-facing software with powerful access, and they sit in the middle of everyone's supply chain.
+
+Providers are under heavy fire themselves. In a twenty twenty-six survey by the security company CyberSmart of three hundred and fifty leaders of managed service providers in the United Kingdom and Ireland, three out of four said their firm had suffered at least one breach in the previous twelve months. Severity varies widely, and it's a survey, not an audit. But you should not assume your provider has never been touched.
+
+So here is the thesis of this lecture. Your IT provider is very likely the single largest security risk you carry that you don't directly control. That is not a reason to fire it. A good provider is far more secure than most small companies could be on their own. It's a reason to manage the relationship as the critical risk it is, which very few companies your size do.
+
+* * *
+
+Part Three. An Inventory of the Keys.
+
+Let's get specific about what you've handed over. Most chief executives I talk to can't list it, and that is the first problem. Here is what a typical provider holds at a company your size.
+
+First, the remote monitoring and management tool, usually shortened to RMM. This is software the provider installs on every one of your computers and servers. It reports each machine's health, installs updates, and lets a technician take control, run commands or push out software, to one machine or to all of them at once, with the highest level of rights. An RMM is, quite literally, a remote control for your entire company. Kaseya's VSA, which we met in Lecture Six, was exactly this kind of tool. Closely related are remote-support tools, such as ScreenConnect, SimpleHelp or TeamViewer, which let a technician see and control a user's screen during a support session.
+
+Second, administrator rights in your cloud services. If you run on Microsoft 365 or Google Workspace, your provider almost certainly has administrator access, either through its own accounts inside your company's account space, which Microsoft calls a tenant, or through a special partner relationship. With that access, someone can read any mailbox, create new accounts, change sign-in rules, and grant permissions to outside applications.
+
+Third, your backups. Many providers manage all their clients' backups from a single console, a central screen that lets them see, change and delete backups for dozens or hundreds of companies at once.
+
+Fourth, a password vault and documentation system. Providers keep detailed notes on every client: network diagrams, firewall settings, administrator passwords, the login to your domain registrar. Good documentation is a sign of a good provider. It is also, from an attacker's point of view, a complete burglary kit for every client, kept in one place.
+
+Fifth, application integrations. To do their work, providers' tools and their software suppliers' tools are often connected to your Microsoft or Google account through what Microsoft calls an app registration. It is a standing permission for a piece of software, not a person, to read or change things in your account. These integrations sign in with a secret key rather than a password, and that is important for a reason we'll see: a stolen secret key is usually not stopped by multi-factor sign-in, because there's no person signing in.
+
+Sixth, your network equipment: the firewall and VPN at the edge of your network, often managed from the provider's own portal.
+
+And seventh, your domain and email routing. Often the provider registered your company's internet domain and controls the DNS settings that tell the world where your email and website live. Sometimes the domain is even registered in the provider's name. Many providers also resell your Microsoft licenses, which matters when you change providers.
+
+When you lay it out like that, you can see why one break-in at a provider can be worse than a break-in at your own company. Your own company has one set of keys. Your provider has a ring of keys for every client it serves.
+
+* * *
+
+Part Four. Four Ways In Through Your Provider.
+
+Attackers have four broad routes to you through your provider. Let's take them one at a time, because each calls for different defenses.
+
+The first route is through the provider's tools. These are internet-facing software with enormous power, which makes any flaw in them extraordinarily valuable.
+
+The history is consistent. In July of twenty twenty-one there was Kaseya, which we covered in Lecture Six. In February of twenty twenty-four, ConnectWise fixed a flaw in its ScreenConnect remote-support server that let anyone bypass the login entirely. Working attack code appeared two days later, and within three days the security firm Sophos was seeing ransomware deployed into more than thirty customer networks. In June of twenty twenty-five, CISA described how ransomware criminals had exploited an unpatched copy of another remote-support tool, SimpleHelp, at a company that makes billing software for utilities, and used it to reach that company's own customers.
+
+In twenty twenty-six the pace picked up. ConnectWise fixed a new, critical ScreenConnect flaw on September eighth, and CISA added it to its catalog of actively exploited flaws three days later. This one attacked the technician, not the server. When a provider's technician joined a remote-support session, a malicious participant could push a file onto the technician's own computer and run it, with no prompt and no warning. The security firm Huntress, which works mostly with providers and their small-business clients, reported a campaign beginning October twentieth in which attackers sent at least six hundred and eighty-eight thousand malicious file requests to forty-two providers' ScreenConnect servers, waiting for any technician to connect. In one case, rogue remote-control software was running on the technician's machine nine seconds after the file arrived. And a provider technician's computer is the machine from which they manage all of their clients.
+
+And then the backup console. In August of twenty twenty-six, Veeam, one of the most widely used business backup companies, fixed two critical flaws in its Service Provider Console, the central screen providers use to manage backups for all their clients. One flaw let an attacker who had no login at all pose as one of the managed machines and obtain its credentials. The other let an attacker with even a low-level account write files onto the console's server and take it over. Four months later, many consoles still hadn't been updated. In early December, Canada's national cyber security centre warned that the flaws were being exploited, and on December sixteenth, CISA added both to its catalog of actively exploited flaws. As we've discussed throughout the course, ransomware gangs go after backups first, so that you have no way to recover except to pay. A console that controls the backups of every client a provider serves is, for them, the jackpot.
+
+Notice the pattern. In nearly every case, a fix existed before the damage was done. The question was whether the provider applied it to its own tools quickly. That is a question you can ask.
+
+The second route is through the provider's people. Providers run help desks whose job is to say yes: to reset the password, to unlock the account, to remove the old phone from multi-factor sign-in and add a new one. Criminal groups such as Scattered Spider have made a specialty of calling help desks while posing as employees. A joint advisory from the FBI, CISA and their allies, first published in November of twenty twenty-three and updated in July of twenty twenty-five, describes exactly this: the group gathers names and personal details, then calls the IT help desk posing as an employee to get a password or multi-factor reset, and it abuses trusted relationships with contracted help desks. That's the route alleged in the Clorox case.
+
+It also works in reverse: attackers pose as the help desk to your staff. In our weekly briefing for December twenty-first, we covered criminals contacting employees on Microsoft Teams as "IT support" and talking them into opening Quick Assist, a remote-control tool built into Windows. When IT is outsourced, employees often don't know the people who support them, and they can't spot the fake help desk if they don't know what the real one looks like.
+
+The third route is through the provider's own suppliers. Security people call these fourth parties: your vendor's vendors. Providers run their businesses on a stack of specialized software, for ticketing, billing, documentation, automation and Microsoft account management, and some of that software is connected to your systems.
+
+In early November of twenty twenty-six, a company called MSP Process, which makes software used by more than a thousand managed service providers in twenty-two countries, was breached. On November seventh, according to published reporting, the intruders used a stolen key to reach into Microsoft accounts of providers and their clients, because the company's software held standing permissions there, including the ability to change users and their sign-in methods. Huntress said it saw malicious access granted in forty-seven customer accounts, with significant follow-on activity in one, where the attackers created accounts, planted additional keys and took data. The company's chief executive said the breach had been caught early and contained, while noting that this did not by itself prove every customer account was clean. Most of those providers' clients had never heard of MSP Process.
+
+Then, in December, came Ivanti. Ivanti sells IT service management software, the ticketing and help desk platform many organizations and providers use, including a cloud-hosted version that customers connect to their Microsoft accounts. According to Ivanti and Microsoft, suspicious activity began on December seventeenth, twenty twenty-six. Attackers obtained connection keys that customers had stored with the platform and used them to sign into customers' Microsoft accounts as those applications, searching mailboxes and setting up persistent access. Microsoft began tracking the campaign on December nineteenth. Ivanti suspended its entire cloud service management platform, said the attack was automated using artificial intelligence tools and affected a limited number of customer environments, and as of December twenty-second had given no date for restoring service. Its advice was blunt: treat every credential you shared with the hosted service as exposed, and replace it, starting with email.
+
+The lesson applies whether or not you use Ivanti. Every time your provider, or a tool it uses, connects to your Microsoft or Google account, you create a key that lives somewhere else, protected by someone else's security. And because no person is signing in, your multi-factor protection usually doesn't apply.
+
+The fourth route doesn't involve your provider at all. Attackers simply bring their own remote-support tools. A fake invoice, meeting invitation or recruiter asks someone to download a "viewer" or a "meeting app," which is actually a legitimate remote-control product configured to connect to the criminals. Because it's a legitimate, signed product, often the same brand your provider uses, many antivirus tools let it run. Huntress reported in its twenty twenty-six Cyber Threat Report that abuse of these tools rose two hundred and seventy-seven percent in a year. The defense is knowing which remote-support tools are supposed to be in your company, and blocking all the others.
+
+* * *
+
+Part Five. A Scenario: The Friday Before the Holiday.
+
+Let me put this together in a composite scenario. The companies and people are invented, but every step has happened in real incidents.
+
+Harrow and Pine is an eighty-five-person engineering and architecture firm. Its IT is run by a well-regarded local provider, which we'll call Summit Ridge Technology, with about twenty employees and a hundred and forty clients. The chief executive, Dana, trusts them completely after nine responsive years, and they have earned it.
+
+In August, a critical fix comes out for the backup console Summit Ridge uses to manage every client's backups. The team is short-staffed in the summer, and updating it means a weekend of work. It goes on a list.
+
+In early December, attackers scanning the internet find Summit Ridge's console, still unpatched. They get in quietly. From the console, they learn which clients have the most data and which backup settings would make recovery hardest. Over the next week, using credentials found on the console's server, they reach the provider's password vault. Now they have the administrator passwords for many of the hundred and forty clients, Harrow and Pine among them.
+
+On the Friday before the holiday break, at nine in the evening, the attackers log into Summit Ridge's remote management tool and do what it was built to do. They push a program to every computer at every client they've chosen. At Harrow and Pine, the backup copies are deleted first, through the same console Summit Ridge used to protect them. Then the files on every computer and server are encrypted. A note demands one point two million dollars, and threatens to publish the firm's project files, including drawings for a client's secure facility.
+
+Dana finds out at seven the next morning, from her own staff. Summit Ridge's phones go to voicemail, because Summit Ridge is fighting for its own survival, and forty other clients are calling at the same moment. Dana's first question, who do we call, has no good answer, because the only number on the list is the provider that has just been used to attack her.
+
+Now let's replay the same week at a company that took this lecture seriously.
+
+The contract says Summit Ridge applies critical security fixes to its own tools within fourteen days and reports on it every quarter. Dana's operations manager asks about it at the September review and gets a written answer. That alone might have closed the door. But suppose it didn't.
+
+Harrow and Pine keeps a second copy of its most important data, with a different backup service, under an account that Harrow and Pine owns and Summit Ridge cannot change or delete. It's set so that each night's copy can't be altered for thirty days. When the main backups are destroyed, the second copy is untouched.
+
+Harrow and Pine's company accounts have two emergency administrator logins, owned by the company, not the provider, with the passwords sealed and stored with Dana and the chief financial officer. Within an hour, Dana's outside incident response firm, whose number is on her plan, uses them to cut off Summit Ridge's access and its remote management agent.
+
+The incident response plan has a section called "If our IT provider is compromised," written the previous spring after a tabletop exercise. It names the insurer's hotline, a law firm, an incident response firm with no ties to Summit Ridge, and the steps for taking the provider's access away.
+
+The company still has a bad weekend. Some laptops are encrypted. Staff work from the second copy for a few days. But there's no ransom payment, no lost project archive, and the firm is open on Monday.
+
+Nothing in that second version required Dana to become technical. It required four decisions she could make in a meeting: write the patching promise into the contract, own a backup the provider can't touch, own the emergency keys, and plan for the day the provider is the problem.
+
+* * *
+
+Part Six. Choosing a Provider, or Choosing Again.
+
+Many of my listeners chose their provider years ago, on price and responsiveness. Those matter. But security maturity among providers varies enormously, from firms with better security than their largest clients to one-person shops whose owner reuses a password across every client. Here's what to look for, whether you're choosing for the first time or quietly re-evaluating the one you have.
+
+Several governments have published plain guidance on this. CISA published "Risk Considerations for Managed Service Provider Customers" in September of twenty twenty-one. In May of twenty twenty-two, the cyber agencies of the United States, the United Kingdom, Australia, Canada and New Zealand published a joint advisory on protecting providers and their customers. And in November of twenty twenty-five, the United Kingdom's National Cyber Security Centre published a short guide called "Choosing a managed service provider," written for small and medium-sized organizations. I'll draw on all three.
+
+Start with how the provider protects itself, because its security is your security. Ask these questions, and ask for evidence, not just a yes.
+
+How do your technicians sign in to your remote management tool, your backup console, your password vault and our systems? The answer you want is phishing-resistant multi-factor sign-in, such as passkeys or hardware security keys, which we covered in Lecture Four, for every technician, on every one of those tools, with no exceptions for the owner.
+
+Do your technicians use separate administrator accounts for client work, distinct from the accounts they use for email and web browsing? An administrator who reads email with the same account that can control a hundred client networks is one phishing message away from disaster.
+
+Is your remote management tool reachable from the open internet, and if so, how is it protected?
+
+How quickly do you apply security fixes to your own tools, and to ours? The British guidance suggests that critical and high-risk flaws be fixed within fourteen days of a fix being released; for flaws already under active attack, aim for days, not weeks. If they use ScreenConnect or Veeam, ask what they did about the twenty twenty-six flaws, and when. A good provider will know immediately.
+
+Who watches your own systems for intrusions at night and on weekends? And who on your staff can see our passwords, and is every access logged?
+
+How do you verify the identity of someone who calls your help desk asking for a password or multi-factor reset? This is the Clorox question. You want a procedure that doesn't rely on facts an attacker could find, like a name, title or birth date: calling the person back at a number already on file, or having a manager confirm through a separate channel. And the help desk should refuse to skip it, however urgent or senior the caller sounds.
+
+Have you been breached, and how would you tell us if you were?
+
+Then look for outside validation. In the United States, the most common is a SOC two report, an independent auditor's assessment of a company's security controls, which we covered in Lecture Eight. The Type Two version tests whether controls actually worked over a period of months. Others include the international ISO twenty-seven oh oh one certification and, in the United Kingdom, Cyber Essentials Plus. None guarantees safety, and a small provider may not have them. But a provider that has never been examined by anyone is asking you to take its word for everything.
+
+Ask about insurance: a provider should carry both cyber insurance and professional liability insurance, sometimes called errors and omissions coverage, which pays when a mistake in its service harms a client. Ask about depth: who does the work if your main technician is sick, quits or unreachable during a crisis?
+
+And ask for evidence, not assurances. Instead of "Do all our accounts have multi-factor sign-in?", ask for the report showing which accounts don't. Instead of "Are our backups working?", ask to see the last test restore. Reports are easy for a competent provider to produce; difficulty producing them is itself a finding. A good provider welcomes the conversation. A defensive one, or one that says "we've never had a problem," is telling you something important.
+
+* * *
+
+Part Seven. The Contract.
+
+In Lecture Eight, Part Fourteen, we went through a general vendor contract checklist: incident notification, security standards, access limits, subcontractors, data location, return and deletion, insurance and liability, and the right to ask questions. All of that applies here. Let me add the terms that matter specifically for an IT provider, which most small companies' provider agreements leave out. This is educational, not legal advice; take these points to your own lawyer, and to your insurer, who may have requirements of its own.
+
+First, a responsibility matrix. This is a simple table, attached to the contract, that says for each area of security, patching, backups, monitoring, account management, the firewall, multi-factor sign-in, training, who is responsible: the provider, your company, or both. The British guidance recommends it explicitly. Its value is in what it forces you to discover. Many companies assume their provider handles security monitoring, while the contract says it monitors whether computers are switched on. The Clorox dispute, at its heart, is a disagreement about scope. Settle that question in writing before something goes wrong.
+
+Second, the provider's own incidents. Your contract should require the provider to tell you promptly, within a set number of hours, if the provider itself is breached, or if any tool or supplier it uses to serve you is breached, whether or not it has confirmed that your data was touched. In the MSP Process and Ivanti incidents, the clients who knew within hours could change their keys; the ones who learned weeks later couldn't.
+
+Third, security commitments for the provider's own operations, with specifics: phishing-resistant multi-factor sign-in for all technicians, separate administrator accounts, critical fixes to its own tools within a set number of days, monitoring of its own systems, and a documented help desk identity verification procedure. Vague promises of "industry-standard security" are close to meaningless.
+
+Fourth, a list of the provider's tools and suppliers that touch your systems, with notice before new ones are added.
+
+Fifth, ownership. Your company owns its accounts, data, domain names, documentation and passwords; the provider holds them on your behalf.
+
+Sixth, logs. The joint advisory recommends keeping the most important security logs for at least six months. Without logs, nobody can tell you afterward what an attacker did, which matters for notification duties and insurance claims.
+
+Seventh, liability. Read this clause yourself. Many provider contracts limit the provider's total liability to the fees you paid over some period, often a few months or a year, and exclude lost profits and business interruption entirely. A firm paying four thousand dollars a month might recover, at most, a few tens of thousands of dollars after a seven-figure incident caused by the provider's mistake. That may not be negotiable, but you need to know the number, so your own cyber insurance can be sized to cover the gap.
+
+And eighth, exit. The contract should commit the provider to an orderly handover if the relationship ends for any reason, including a dispute: transfer of all administrator access, documentation and passwords; removal of its tools; help moving licenses; and a defined period of cooperation, at a defined price.
+
+You won't get all of this from every provider. But asking is a test in itself. The providers who agree readily are usually the ones who already operate that way.
+
+* * *
+
+Part Eight. Keeping Control of Your Own Company.
+
+The contract sets expectations. These next steps make sure that, whatever happens, your company keeps control of itself. None of them requires you to understand the technology. All of them require you to insist.
+
+One. Own the emergency keys. Your company should have at least two emergency administrator accounts in your Microsoft or Google environment, often called break-glass accounts, that belong to the company, not to the provider. They should be protected with strong multi-factor sign-in, such as hardware security keys kept in a safe, and monitored so that any use sets off an alert. The provider can help set them up, but should not hold the only means of using them. If your provider vanished, was breached, or turned hostile in a billing dispute, these are how you would take your company back.
+
+Two. Know who has administrator access, and shrink it. Ask for a list of every account with administrator rights in your main systems, and who each belongs to. Technicians who have left the provider should have no access, and accounts should be individual, never one shared "admin" login, so every action can be traced to a person.
+
+In Microsoft 365, there is a specific thing to check. Microsoft lets partner firms administer client accounts through a partner relationship. The older version typically gave the provider sweeping administrative rights with no end date. Its replacement, granular delegated admin privileges, usually shortened to GDAP, gives the provider only the specific roles it needs, for a limited period, with your explicit approval, and since September of twenty twenty-three Microsoft has stopped granting the old kind to new customers. Your administrator can see every partner with access in the Microsoft 365 admin center, on the page called "Partner relationships," and remove any no longer needed. Ask your provider to walk you through it. You may find a partner relationship left over from a reseller or a provider you parted with years ago.
+
+Three. Review the applications connected to your accounts. Ask for a list of every outside application with permission to read or change data in your Microsoft or Google account, what each can do, and who asked for it. Remove the ones nobody needs. For the ones that stay, ask whether their permissions can be narrowed, and whether their secret keys are replaced on a schedule. The MSP Process and Ivanti incidents both came through this door.
+
+Four. Keep one backup your provider can't touch. This is the single most important item in this lecture. Your provider should manage your main backups. But your company should also own an independent copy of its most critical data, in a separate service, under an account the provider's console cannot reach, set so that copies can't be changed or deleted for a fixed period. In Lecture Nine we talked about immutable backups. This adds independence from the provider. If the provider's backup console is breached, this copy is what you recover from. Test restoring from it at least twice a year, with someone other than the provider watching.
+
+Five. Know which remote-control tools belong in your company. Ask your provider which remote management and remote-support tools it uses, and ask it to block every other one on your computers. If staff know that "our provider only ever uses this one tool, and will never ask you to install another," a fake help desk becomes much easier to spot.
+
+Six. Fix your side of the help desk. Give your provider what its verification procedure needs, such as an up-to-date list of who may request administrator changes, with phone numbers on file. Then test it: with an employee's permission, have someone the provider doesn't know call and ask for that employee's password to be reset. You'll learn a great deal either way.
+
+Seven. Own your domain. Your company's internet domain should be registered in the company's name, in an account the company controls, with multi-factor sign-in and registrar lock turned on. Whoever controls your domain controls where your email goes. If your provider registered it in its own name years ago, have it transferred.
+
+Eight. Watch the watchers, at least lightly. Make sure alerts about administrator activity, such as a new administrator account or a new connected application, go to someone at your company, not only to the provider. For a company with significant data or regulatory exposure, consider a managed detection and response service that reports to you as well as to the provider.
+
+None of these steps signals distrust. They're the same controls you'd put around a chief financial officer, who has enormous authority over your money and whom you still require to get a second signature on large payments. Good providers recognize that.
+
+* * *
+
+Part Nine. Asking Good Questions When You're Not Technical.
+
+A common worry I hear is: "I can ask these questions, but I can't evaluate the answers." That's a real limitation, so here are some practical ways around it.
+
+Use a regular business review. Many providers hold quarterly meetings with clients. Make security a standing agenda item, with the same handful of measures every time: the percentage of accounts with phishing-resistant sign-in, the number of computers missing critical updates and for how long, the date of the last successful test restore, the number of administrator accounts, and any incidents at the provider or its suppliers.
+
+Watch the trend, not the number. You don't need to know whether ninety-four percent is good. You need to know whether it's getting better or worse, and why.
+
+Bring someone in once a year. A few hours of an independent expert's time, reviewing your provider's answers, is cheap compared with the risk, and many cyber insurers offer such services to policyholders.
+
+And pay attention to the news, through a lens. When a story breaks about a flaw in a tool providers use, such as ScreenConnect, SimpleHelp, Veeam, Kaseya or a firewall brand, send your provider a short note: "Do you use this? Are we affected? What did you do, and when?" Their speed and clarity in answering will tell you more than any certificate.
+
+* * *
+
+Part Ten. When Your Provider Is the One Breached.
+
+Sooner or later, you may learn, perhaps from the news, that your provider, or a tool it uses, has been breached. In Lecture Six, Part Eleven, we walked through the first six hours of a ransomware attack on your own company. This situation is different: the people you would normally call are themselves the victim, possibly the attacker's route in, and overwhelmed by every other client calling at once.
+
+Here is how to think about it.
+
+First, assume the worst until shown otherwise. If the provider's remote management tool, password vault or backup console has been compromised, treat every credential the provider held for you as exposed, and every way the provider could reach your systems as potentially in the attacker's hands. That's exactly what Ivanti told its customers in December of twenty twenty-six.
+
+Second, decide quickly whether to cut the provider's access. Cutting it stops an attacker who may be using the provider's tools; it also takes away the people who know your environment best. That's your decision, advised by your own incident responder, and ideally settled in advance in your incident response plan. Your emergency administrator accounts are what make it possible.
+
+Third, call your own team, not just theirs: an incident response firm with no ties to your provider, your cyber insurer's claims hotline, and your lawyer. Many cyber policies require prompt notice and the use of approved firms; read yours now, not then. As the British guidance says, your plan should cover what happens if the provider itself is hit.
+
+Fourth, change the keys, starting with email and identity, which unlock everything else, then the secret keys of connected applications, the firewall and VPN, and everything else the provider documented. Then confirm the old keys no longer work.
+
+Fifth, confirm your independent backup is intact and restorable.
+
+And sixth, keep records. What you knew and when, who you told, and what you did. Depending on the data involved and where your customers live, you may have legal duties to notify people or regulators within set deadlines, and the fact that the breach started at your provider generally does not relieve you of them. Your lawyer will guide you on this.
+
+* * *
+
+Part Eleven. Leaving Well.
+
+Eventually, many companies change providers: they outgrow a small one, the provider is acquired, service declines, or trust breaks down. The moment of leaving is one of the most dangerous in the relationship. On the last day, an organization that knows all your passwords, has administrator rights everywhere, and has software installed on every computer becomes a stranger. Sometimes an unhappy one. And sometimes, especially when a small provider is struggling or being sold, nobody on its side is paying attention to the old client's access at all.
+
+Here's how to leave well.
+
+Before you announce anything, make sure you hold your own keys. Confirm that your company's emergency administrator accounts work, that your domain is registered to you in an account you control, and that you have a current copy of the provider's documentation for your company. A provider that controls your domain and your only administrator accounts holds your company hostage, whether or not it means to.
+
+Plan an overlap. The new provider should be onboarded and should have its own access before the old one loses access, with a defined handover period. Ask the new provider to run the transition from a checklist, and ask to see it.
+
+Then take everything back, and change everything. Remove the old provider's partner relationships and administrator accounts. Uninstall its remote management and remote-support agents from every computer and server, and confirm none remain; an orphaned agent is an open door nobody is watching. Replace the secret keys of every application integration it set up. Change every password it knew: administrator accounts, firewall, Wi-Fi, domain registrar, business applications, the phone system. Confirm your backups now report to the new provider, move any licenses it resold, and get written confirmation that it has deleted its copies of your passwords and documentation.
+
+Finally, have someone other than the old provider verify it. A week or two after the transition, ask the new provider, or an independent reviewer, to look for anything left behind: old accounts, old agents, old connected applications, old partner relationships. Something usually turns up.
+
+The same principle applies in miniature whenever a technician leaves your provider. Ask, in your contract and at your reviews, how quickly a departing technician's access to client systems is removed. Your company's security can depend on the offboarding discipline of a company you don't run.
+
+* * *
+
+Part Twelve. In the Boardroom.
+
+Here are the questions to ask and the actions to take. Most can be delegated to your operations or finance lead, but the first and last should come from you.
+
+One. Ask your provider for a written inventory of every way it can access your company: its remote management and remote-support tools, administrator accounts, partner relationships, backup console, password vault, connected applications and the suppliers behind them. Review it with them.
+
+Two. Ask how the provider's own technicians sign in to its tools and to your systems, and require phishing-resistant multi-factor sign-in for all of it, with separate administrator accounts.
+
+Three. Ask how quickly the provider applied the twenty twenty-six fixes for its own tools, such as the remote-support, remote management and backup console flaws, and write a deadline for critical fixes to its own tools into the contract.
+
+Four. Make sure your company owns at least two emergency administrator accounts, with the means to use them held by your company, not the provider.
+
+Five. Create or confirm one backup copy of your critical data that the provider's console cannot change or delete, and watch a test restore from it.
+
+Six. Have your administrator review the Partner relationships page in Microsoft 365, and the list of connected outside applications, and remove any access you don't recognize or no longer need.
+
+Seven. Ask the provider to describe, in writing, how its help desk verifies a caller asking for a password or multi-factor reset, and arrange a test call.
+
+Eight. Tell your staff which remote-support tool your real provider uses and how it will contact them, and ask the provider to block all other remote-control tools.
+
+Nine. Have your lawyer review the provider contract for a responsibility matrix, notice of the provider's own breaches, ownership, log retention, the liability cap and exit assistance, and ask your insurer whether your coverage fills the gap.
+
+And ten. Add a section to your incident response plan called "If our IT provider is compromised," naming an independent incident response firm, your insurer's hotline and your lawyer, and confirm your domain name is registered to the company in an account you control.
+
+* * *
+
+Part Thirteen. In Review.
+
+Let me pull this Deep Dive together into five big ideas.
+
+First, your IT provider holds the keys to almost everything: remote control of every computer, administrator rights in your cloud accounts, your backups, your passwords and your domain. Its security is your security, and it is probably the largest risk you carry that you don't directly control.
+
+Second, attackers reach you through your provider in four ways: flaws in its tools, its people at the help desk, its own suppliers, and fake versions of its remote-support tools. In the final weeks of twenty twenty-six, every one of those routes was in active use.
+
+Third, choose and contract with your provider as the critical partner it is: ask how it protects itself, ask for evidence, and write down who is responsible for what, how fast it must fix its own tools, how quickly it must tell you about its own breaches, and how it will hand everything back.
+
+Fourth, keep control of your own company regardless: own the emergency administrator accounts, keep one backup the provider can't touch, prune partner access and connected applications, and know which remote-control tools are supposed to exist.
+
+And fifth, plan for the day your provider is the one breached, and for the day you leave. Both are moments when the usual trust breaks down, and both go well only if you've prepared before they arrive.
+
+If you do one thing this week, ask your provider for a list of every way it can access your company, and ask who besides the provider holds the keys to get you back in if the provider can't.
+
+* * *
+
+Part Fourteen. Words to Know.
+
+Let's review the vocabulary from this Deep Dive.
+
+Remote monitoring and management, or RMM. Software an IT provider installs on every computer to monitor, update and control it remotely, one machine at a time or all at once.
+
+Remote-support tool. Software that lets a technician see and control a user's screen during a support session, such as ScreenConnect or Quick Assist. Attackers also use these tools, or trick people into installing them.
+
+Fourth party. Your vendor's vendor: a company your provider relies on, whose security can affect you even though you have no contract with it.
+
+Granular delegated admin privileges, or GDAP. Microsoft's way of giving a partner firm only the specific administrator roles it needs in a client's account, for a limited time, with the client's approval.
+
+Break-glass account. An emergency administrator account owned by the company and used only when normal access fails or must be cut off.
+
+App registration. A standing permission in your Microsoft account for a piece of software to read or change data, signing in with a secret key rather than a person's password.
+
+Responsibility matrix. A table in a contract that says, for each area of security, whether the provider, the client, or both are responsible.
+
+Limitation of liability. A contract clause capping how much one party can recover from the other, often limited to a period of fees paid.
+
+Help desk verification. The procedure a help desk uses to confirm a caller's identity before resetting a password or multi-factor sign-in, using information or channels an attacker can't easily fake.
+
+Exit plan. The agreed steps, timeline and cost for transferring access, documentation and data to a new provider, and removing the old one's access, when a relationship ends.
+
+Thank you for listening.
