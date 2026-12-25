@@ -1,6 +1,6 @@
 {
   "weekly_cutoff_unix": 1797855692,
-  "alert_cutoff_unix": 1798138250,
+  "alert_cutoff_unix": 1798224654,
   "note": "Cutoffs are Unix times; emails labeled 'cyber news' after them go into the next episode. First briefing covers from Dec 14, 2026. See NEWS.md.",
   "recent": [
     {
