@@ -113,3 +113,21 @@ jobs:
           git add -A
           git commit -q -m "Publish $(date -u +%F)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: Mirror the public site to lockskeysmachines.github.io (fresh single commit)
+        if: always() && steps.check.outputs.done != 'true'
+        env:
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          [ -f site/feed.xml ] || exit 0
+          [ -n "$SITE_TOKEN" ] || { echo "SITE_TOKEN secret missing; skipping mirror"; exit 0; }
+          rm -rf public && mkdir public
+          # public files only: the internal qa/ folder (usage counts, QA reports) stays in this private repo
+          rsync -a --exclude '.git' --exclude 'qa' site/ public/
+          cd public
+          git init -q -b main
+          git config user.name "Locks, Keys, and Machines That Think"
+          git config user.email "lockskeysmachines@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish $(date -u +%F)"
+          git push -f "https://x-access-token:${SITE_TOKEN}@github.com/lockskeysmachines/lockskeysmachines.github.io.git" main

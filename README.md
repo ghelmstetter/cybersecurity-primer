@@ -16,7 +16,7 @@ A 14-lecture spoken course in cybersecurity for CEOs of small and medium-sized b
 4. Settings → Pages → deploy from branch `gh-pages` / root. The branch appears after the first run.
 5. If the repo name differs, set `BASE_URL` in `tools/build.py`.
 
-Feed: `https://ghelmstetter.github.io/cybersecurity-primer/feed.xml`. It is hidden from podcast directories (`itunes:block`), so add it to your podcast app by URL.
+Feed: `https://lockskeysmachines.github.io/feed.xml` (published from this repo's build to the lockskeysmachines.github.io repo using the SITE_TOKEN secret). It is hidden from podcast directories (`itunes:block`), so add it to your podcast app by URL.
 
 ## Re-voicing a lecture
 Add its number to `redo.txt` and push, or run the workflow manually with `redo` = `3,7`.
