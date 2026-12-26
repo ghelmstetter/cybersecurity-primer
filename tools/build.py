@@ -13,6 +13,7 @@ Layout:
 
 Env: GEMINI_API_KEY (+ optional GEMINI_API_KEY_2/_3 from other Google projects, each with its own daily quota),
      MAX_REQUESTS (per key per run, default 80), CHUNK_CHARS (default 1600), TTS_MODEL, TTS_VOICE, TTS_STYLE, MAX_LECTURES (per run), REDO (e.g. "3,7"),
+     REDO_CHUNKS (e.g. "lecture01:1" to re-voice only chunk 1 of lecture 1; combine with REDO),
      FAKE_TTS=1 (local test: silent audio, no API), BASE_URL.
 """
 import base64, datetime as dt, email.utils, glob, html, json, os, re, shutil, struct, subprocess, sys, time
@@ -76,8 +77,12 @@ def save_usage():
 _prior = {}
 WPM = float(os.environ.get("EXPECTED_WPM", "150"))
 TITLE = "Locks, Keys, and Machines That Think"
-FEED_DESC = ("A fourteen-lecture spoken course in cybersecurity for chief executives of small and medium-sized "
-             "businesses: from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography.")
+FEED_DESC = ("Cybersecurity for people who run businesses. Plain-language explanations of how attacks work and what to "
+             "do about them, for leaders of small and medium-sized businesses. Start with The Primer (Season 1): a "
+             "fourteen-lecture course from the foundations to AI-era threats, AI countermeasures and post-quantum "
+             "cryptography. Season 2 is a weekly security briefing every Monday, plus alert episodes when something big "
+             "happens. Season 3 is Deep Dives: new long-form episodes on Wednesdays.")
+
 RATE = 24000
 
 
@@ -242,9 +247,17 @@ def check_audio(wav, text):
         return g
     hg, wg = grams(heard), grams(want)
     repeated = [" ".join(t) for t, c in hg.items() if c > max(1, wg.get(t, 0))]
-    ok = not repeated and 0.65 <= ratio <= 1.50
-    reason = f"length={ratio:.2f}x expected" + (f"; repeated: '{repeated[0]}'" if repeated else "")
-    return ok, reason, len(repeated) + abs(1 - ratio), secs
+    # skipped passages: a run of 8+ script words with (almost) nothing heard in their place
+    # (number words vs digits show up as short replacements, so they don't trigger this)
+    import difflib
+    missing = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, heard, autojunk=False).get_opcodes():
+        if op in ("delete", "replace") and i2 - i1 >= 8 and (j2 - j1) <= (i2 - i1) / 4:
+            missing.append(" ".join(want[i1:i2]))
+    ok = not repeated and not missing and 0.65 <= ratio <= 1.50
+    reason = (f"length={ratio:.2f}x expected" + (f"; repeated: '{repeated[0]}'" if repeated else "")
+              + (f"; skipped: '{missing[0][:60]}'" if missing else ""))
+    return ok, reason, len(repeated) + 2 * len(missing) + abs(1 - ratio), secs
 
 
 # ---------- building ----------
@@ -252,13 +265,24 @@ def silence_wav(path, seconds):
     open(path, "wb").write(pcm_to_wav(b"\x00\x00" * int(RATE * seconds)))
 
 
-def make_episode(n, report):
-    src = os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")
+def make_episode(n, report, src=None, slug=None, out_dir=None):
+    """n: lecture number (or None for a news episode, which passes src/slug/out_dir)."""
+    src = src or os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")
+    slug = slug or f"lecture{n:02d}"
+    out_dir = out_dir or EP_DIR
     raw = open(src, encoding="utf-8").read()
     text = apply_pronunciation(raw)
     segs = segments(text)
-    tmp = os.path.join(ROOT, f".parts{n:02d}")
+    tmp = os.path.join(ROOT, f".parts-{slug}")
+    legacy = os.path.join(ROOT, f".parts{n:02d}") if n is not None else None
+    if legacy and os.path.isdir(legacy) and not os.path.isdir(tmp):  # chunk cache from before the folder rename
+        os.rename(legacy, tmp)
     os.makedirs(tmp, exist_ok=True)
+    # REDO_CHUNKS="lecture01:1,3" re-voices only those spoken chunks (1-based), ignoring their cache
+    redo_chunks = set()
+    for item in os.environ.get("REDO_CHUNKS", "").split(";"):
+        if ":" in item and item.split(":")[0].strip() == slug:
+            redo_chunks = {int(x) for x in item.split(":")[1].split(",") if x.strip()}
     listing, spoken, total = [], 0, 0.0
     gap = os.path.join(tmp, "gap.wav"); silence_wav(gap, 0.55)
     nspeech = sum(1 for k, _ in segs if k == "speech")
@@ -269,9 +293,9 @@ def make_episode(n, report):
         spoken += 1
         wav = os.path.join(tmp, f"{i:04d}.wav")
         okf = wav + ".ok"
-        if os.path.exists(okf) and open(okf, encoding="utf-8").read() == val:  # cached chunk, same text
+        if spoken not in redo_chunks and os.path.exists(okf) and open(okf, encoding="utf-8").read() == val:  # cached chunk, same text
             listing += [f"file '{wav}'", f"file '{gap}'"]; total += wav_seconds(wav) + 0.55; continue
-        log(f"  lecture {n} chunk {spoken}/{nspeech} ({len(val)} chars)")
+        log(f"  {slug} chunk {spoken}/{nspeech} ({len(val)} chars)")
         best = None
         for attempt in range(1, 5):
             open(wav, "wb").write(tts(val))
@@ -290,16 +314,16 @@ def make_episode(n, report):
                       f"({best[2]}) :: {val[:60]}...")
         listing += [f"file '{wav}'", f"file '{gap}'"]; total += best[4] + 0.55
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("\n".join(listing))
-    os.makedirs(EP_DIR, exist_ok=True)
-    mp3 = os.path.join(EP_DIR, f"lecture{n:02d}.mp3")
+    os.makedirs(out_dir, exist_ok=True)
+    mp3 = os.path.join(out_dir, f"{slug}.mp3")
     title = raw.splitlines()[0].strip()
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000",
                     "-codec:a", "libmp3lame", "-b:a", "64k",
                     "-metadata", f"title={title}", "-metadata", f"album={TITLE}", "-metadata", f"artist={TITLE}",
-                    "-metadata", f"track={n}", mp3], check=True)
+                    *(["-metadata", f"track={n}"] if n else []), mp3], check=True)
     shutil.rmtree(tmp)
-    report.insert(0, f"Lecture {n}: {len(raw.split())} words, {total/60:.1f} minutes, "
+    report.insert(0, f"{slug}: {len(raw.split())} words, {total/60:.1f} minutes, "
                      f"{len(raw.split())/(total/60):.0f} words per minute overall")
     return total
 
@@ -315,14 +339,18 @@ def build_feed():
     for mp3 in sorted(glob.glob(os.path.join(EP_DIR, "lecture*.mp3")), reverse=True):
         n = int(re.search(r"(\d+)", os.path.basename(mp3)).group(1))
         title, desc = meta(n)
-        guide = f"{BASE_URL}/guides/Lecture {n:02d} Companion Guide.pdf".replace(" ", "%20")
-        desc_full = f"{desc} Companion guide (PDF): {guide}"
+        if n == 0:  # Lecture 0 is the course trailer; it points to the course guide
+            guide = f"{BASE_URL}/guides/Course Guide.pdf".replace(" ", "%20")
+            desc_full = f"{desc} Course guide (PDF): {guide}"
+        else:
+            guide = f"{BASE_URL}/guides/Lecture {n:02d} Companion Guide.pdf".replace(" ", "%20")
+            desc_full = f"{desc} Companion guide (PDF): {guide}"
         secs = int(wav_seconds(mp3))
         pub = base_date + dt.timedelta(minutes=n)  # strictly increasing so apps keep course order
         items.append(f"""    <item>
       <title>{html.escape(title)}</title>
-      <itunes:episode>{n}</itunes:episode>
-      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>{f"{chr(10)}      <itunes:episode>{n}</itunes:episode>" if n else ""}
+      <itunes:episodeType>{"trailer" if n == 0 else "full"}</itunes:episodeType>
       <description>{html.escape(desc_full)}</description>
       <link>{guide}</link>
       <guid isPermaLink="false">cybersecurity-primer-lecture-{n:02d}{redo_suffix(n)}</guid>
@@ -330,6 +358,7 @@ def build_feed():
       <enclosure url="{BASE_URL}/episodes/lecture{n:02d}.mp3" length="{os.path.getsize(mp3)}" type="audio/mpeg"/>
       <itunes:duration>{secs // 60}:{secs % 60:02d}</itunes:duration>
     </item>""")
+    items = news_items() + items
     now = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -342,7 +371,7 @@ def build_feed():
     <lastBuildDate>{now}</lastBuildDate>
     <itunes:author>{TITLE}</itunes:author>
     <itunes:image href="{BASE_URL}/cover.png"/>
-    <itunes:type>serial</itunes:type>
+    <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <itunes:category text="Technology"/>
@@ -355,6 +384,88 @@ def build_feed():
         '<!doctype html><meta name="robots" content="noindex"><title>Nothing here</title>')
     open(os.path.join(SITE, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
     open(os.path.join(SITE, ".nojekyll"), "w").close()
+
+
+# Series beyond the course: (source dir, episode subdir, season, guid prefix)
+SERIES = {
+    "news": (os.path.join(ROOT, "scripts", "news"), "news", 2, "news"),
+    "deepdives": (os.path.join(ROOT, "scripts", "deepdives"), "deepdives", 3, "deepdive"),
+}
+
+
+def series_meta(name, slug):
+    src_dir = SERIES[name][0]
+    m = json.load(open(os.path.join(src_dir, f"{slug}.json")))
+    pub = m.get("pubdate")
+    if pub:
+        pub = dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))
+    elif name == "news":  # weekly: Monday 6 am Mountain (13:00 UTC); alerts sort just after their day's slot
+        d = dt.datetime.strptime(slug[:10], "%Y-%m-%d").replace(hour=13, tzinfo=dt.timezone.utc)
+        pub = d + dt.timedelta(hours=6 if "alert" in slug else 0)
+    elif m.get("date"):
+        pub = dt.datetime.strptime(m["date"], "%Y-%m-%d").replace(hour=13, tzinfo=dt.timezone.utc)
+    else:
+        pub = dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(src_dir, f"{slug}.txt")), dt.timezone.utc)
+    return m, pub
+
+
+def deepdive_guide_name(slug):
+    n = int(re.search(r"(\d+)", slug).group(1))
+    return f"Deep Dive {n:02d} Companion Guide.pdf"
+
+
+def news_items():
+    items = []
+    for name, (src_dir, sub, season, prefix) in SERIES.items():
+        for mp3 in glob.glob(os.path.join(EP_DIR, sub, "*.mp3")):
+            slug = os.path.basename(mp3)[:-4]
+            if not os.path.exists(os.path.join(src_dir, f"{slug}.json")):
+                continue
+            m, pub = series_meta(name, slug)
+            desc, extra = m["description"], ""
+            if name == "deepdives":
+                n = int(re.search(r"(\d+)", slug).group(1))
+                guide = f"{BASE_URL}/guides/{deepdive_guide_name(slug)}".replace(" ", "%20")
+                if os.path.exists(os.path.join(SITE, "guides", deepdive_guide_name(slug))):
+                    desc = f"{desc} Companion guide (PDF): {guide}"
+                    extra += f"\n      <link>{guide}</link>"
+                extra += f"\n      <itunes:episode>{n}</itunes:episode>"
+            secs = int(wav_seconds(mp3))
+            kind = "bonus" if "alert" in slug else "full"
+            items.append((pub, f"""    <item>
+      <title>{html.escape(m["title"])}</title>
+      <itunes:season>{season}</itunes:season>{extra}
+      <itunes:episodeType>{kind}</itunes:episodeType>
+      <description>{html.escape(desc)}</description>
+      <guid isPermaLink="false">cybersecurity-primer-{prefix}-{slug}</guid>
+      <pubDate>{email.utils.format_datetime(pub)}</pubDate>
+      <enclosure url="{BASE_URL}/episodes/{sub}/{slug}.mp3" length="{os.path.getsize(mp3)}" type="audio/mpeg"/>
+      <itunes:duration>{secs // 60}:{secs % 60:02d}</itunes:duration>
+    </item>"""))
+    return [x for _, x in sorted(items, key=lambda t: t[0], reverse=True)]
+
+
+def build_news():
+    """Voice any news or deep-dive script that has no MP3 yet (oldest first). Returns False if the quota ran out."""
+    for name, (src_dir, sub, season, prefix) in SERIES.items():
+        out_dir = os.path.join(EP_DIR, sub)
+        for src in sorted(glob.glob(os.path.join(src_dir, "*.txt"))):
+            slug = os.path.basename(src)[:-4]
+            if os.path.exists(os.path.join(out_dir, f"{slug}.mp3")) or not os.path.exists(src[:-4] + ".json"):
+                continue
+            if not API_KEYS and not FAKE:
+                sys.exit("GEMINI_API_KEY secret is not set")
+            log(f"Generating {name} episode {slug}")
+            report = []
+            try:
+                make_episode(None, report, src=src, slug=slug, out_dir=out_dir)
+            except QuotaExhausted as e:
+                log(f"Stopping for today ({e}); finished chunks are cached for the next run.")
+                return False
+            open(os.path.join(QA_DIR, f"{prefix}-{slug}.txt"), "w").write("\n".join(report) + "\n")
+            save_usage()
+            build_feed()
+    return True
 
 
 def redone():
@@ -370,7 +481,7 @@ def redo_suffix(n):
 def main():
     os.makedirs(EP_DIR, exist_ok=True); os.makedirs(QA_DIR, exist_ok=True)
     os.makedirs(os.path.join(SITE, "guides"), exist_ok=True)
-    for f in glob.glob(os.path.join(ROOT, "guides", "*.pdf")):
+    for f in glob.glob(os.path.join(ROOT, "guides", "*.pdf")) + glob.glob(os.path.join(ROOT, ".guides-built", "*.pdf")):
         shutil.copy(f, os.path.join(SITE, "guides"))
     cover = os.path.join(ROOT, "tools", "cover.png")
     if os.path.exists(cover):
@@ -382,7 +493,7 @@ def main():
     load_usage()
     log(f"Requests already used today: {sum(_prior.values())} (daily budget {MAX_REQUESTS} per key)")
     made = 0
-    for n in range(1, 15):
+    for n in range(0, 15):
         if not os.path.exists(os.path.join(ROOT, "scripts", f"lecture{n:02d}.txt")):
             continue
         mp3 = os.path.join(EP_DIR, f"lecture{n:02d}.mp3")
@@ -407,9 +518,10 @@ def main():
         made += 1
         save_usage()
         build_feed()  # keep the feed current even if a later lecture times out
+    build_news()
     save_usage()
     build_feed()
-    remaining = [n for n in range(1, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
+    remaining = [n for n in range(0, 15) if not os.path.exists(os.path.join(EP_DIR, f"lecture{n:02d}.mp3"))]
     open(os.path.join(ROOT, ".remaining"), "w").write(" ".join(map(str, remaining)))
     log(f"Done: {made} new lecture(s); requests used: {sum(_used.values())}; remaining: {remaining or 'none'}; feed at {BASE_URL}/feed.xml")
 

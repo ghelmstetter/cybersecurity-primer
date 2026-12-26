@@ -1,0 +1,29 @@
+name: Voice patch passages (video-test branch only)
+on:
+  push:
+    branches: [video-test]
+    paths: ["video/patch.json", "tools/voice_patch.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voice-patch
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Voice patches with the course's TTS settings
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_REQUESTS: "4"
+        run: python3 tools/voice_patch.py
+      - name: Save the clips to this branch
+        if: always()
+        run: |
+          git config user.name "course-bot"
+          git config user.email "course-bot@users.noreply.github.com"
+          git add video/patch || true
+          git diff --cached --quiet || (git commit -q -m "Voice patch passages" && git push origin HEAD:video-test)
