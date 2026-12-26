@@ -86,6 +86,16 @@ def chapters(n):
 md = ["# Locks, Keys, and Machines That Think: YouTube titles and descriptions", "",
       "Tagline: **Cybersecurity for people who run businesses**", "",
       "Video files are in this folder (`Outputs/Cybersecurity Primer`). Copy the title and the description block for each upload.", "",
+      "## Channel setup", "",
+      "**Name:** Locks, Keys, and Machines That Think", "",
+      "**Handle ideas** (first one that's free): @LocksKeysMachines · @LocksKeysAndMachines · @LocksKeysMachinesThatThink", "",
+      "**Images** (in this folder): `Channel profile picture.png` (800×800) and `Channel banner.png` (2048×1152; text sits inside YouTube's safe area, so it shows on phones and TVs).", "",
+      "**Channel description:**", "", "```",
+      "Cybersecurity for people who run businesses. Plain-language explanations of how attacks work and what to do about them, for leaders of small and medium-sized businesses. No technical background needed.",
+      "",
+      "Start with The Primer, a fifteen-part course that goes from the foundations to AI-era threats, AI countermeasures and post-quantum cryptography. The podcast adds a security briefing every Monday and a Deep Dive every Wednesday.",
+      "",
+      f"Podcast (RSS): {FEED}", "```", "",
       "## Playlist", "",
       "**Title:** The Primer: Cybersecurity for Business Leaders (Full Course)", "",
       "**Description:**", "", "```",
@@ -96,12 +106,13 @@ md = ["# Locks, Keys, and Machines That Think: YouTube titles and descriptions",
       "## Upload settings (all videos)", "",
       "- Category: Education. Audience: not made for kids.",
       "- Add each video to the playlist in lecture order (0 to 14).",
+      "- Thumbnail: on each video's details screen, click Upload thumbnail and pick its file from the `Thumbnails` folder (needs a phone-verified account).",
       "- Altered or synthetic content: the narration is an AI voice, but it isn't a real person and nothing realistic is depicted, so YouTube's disclosure label likely isn't required. The descriptions say so anyway; delete that line if you prefer.",
       ""]
 for n, title, hook, covers, tags in L:
     num = int(n)
     guide = f"{BASE}guides/Course%20Guide.pdf" if n == "00" else f"{BASE}guides/Lecture%20{n}%20Companion%20Guide.pdf"
-    md += [f"## Lecture {num}", "", f"**File:** {NAMES[n]}", "", f"**Title** ({len(title)} characters):", "", f"`{title}`", "",
+    md += [f"## Lecture {num}", "", f"**File:** {NAMES[n]}", "", f"**Thumbnail:** `Thumbnails/Lecture {n} thumbnail.png`", "", f"**Title** ({len(title)} characters):", "", f"`{title}`", "",
            "**Description:**", "", "```", hook, "",
            f"Part {num + 1} of 15 in The Primer, a course in cybersecurity for people who run businesses, from Locks, Keys, and Machines That Think.", "",
            f"In this lecture: {covers}", ""]
